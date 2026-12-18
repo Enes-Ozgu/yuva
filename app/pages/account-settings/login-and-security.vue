@@ -37,7 +37,7 @@ const resetAll = async (): Promise<void> => {
 
 <template>
   <div class="container-narrow max-w-[760px]! py-12">
-    <Breadcrumb current="Giriş ve güvenlik" />
+    <Breadcrumb :items="[{ label: 'Hesap', to: '/account-settings' }, { label: 'Giriş ve güvenlik' }]" />
     <h1 class="mb-10 text-[32px] font-semibold">Giriş ve güvenlik</h1>
 
     <h2 class="text-[22px] font-semibold">Giriş</h2>

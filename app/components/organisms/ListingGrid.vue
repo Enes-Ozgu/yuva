@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Listing } from '#shared/types'
+import SkeletonBox from '~/components/atoms/SkeletonBox.vue'
 import ListingTile from '~/components/organisms/ListingTile.vue'
 
 withDefaults(defineProps<{ listings: Listing[]; loading?: boolean; cols?: 'full' | 'split'; activeId?: string | null; campaignSlug?: string }>(), {
@@ -19,11 +20,11 @@ defineEmits<{ hover: [id: string | null] }>()
     "
   >
     <template v-if="loading">
-      <div v-for="i in 12" :key="i" class="animate-pulse">
-        <div class="aspect-[20/19] rounded-xl bg-line/60" />
-        <div class="mt-3 h-4 w-2/3 rounded bg-line/60" />
-        <div class="mt-2 h-4 w-1/2 rounded bg-line/60" />
-        <div class="mt-2 h-4 w-1/3 rounded bg-line/60" />
+      <div v-for="i in 12" :key="i">
+        <SkeletonBox class="aspect-[20/19]" rounded="xl" />
+        <SkeletonBox class="mt-3 h-4 w-2/3" rounded="sm" />
+        <SkeletonBox class="mt-2 h-4 w-1/2" rounded="sm" />
+        <SkeletonBox class="mt-2 h-4 w-1/3" rounded="sm" />
       </div>
     </template>
     <ListingTile v-for="l in listings" v-else :key="l.id" :listing="l" :active="activeId === l.id" :campaign-slug="campaignSlug" @hover="$emit('hover', $event)" />

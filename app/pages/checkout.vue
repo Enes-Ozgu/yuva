@@ -4,6 +4,9 @@ import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import BaseInput from '~/components/atoms/BaseInput.vue'
 import BaseSpinner from '~/components/atoms/BaseSpinner.vue'
+import BaseTag from '~/components/atoms/BaseTag.vue'
+import BaseTextarea from '~/components/atoms/BaseTextarea.vue'
+import SkeletonBox from '~/components/atoms/SkeletonBox.vue'
 import FormField from '~/components/molecules/FormField.vue'
 import StepIndicator from '~/components/molecules/StepIndicator.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
@@ -321,9 +324,9 @@ async function completeOrder(): Promise<void> {
       <p class="mt-2 text-sm text-muted">Onay sayfasına yönlendiriliyorsunuz, lütfen bekleyin…</p>
     </div>
 
-    <div v-else-if="!catalogReady || !addresses.ready" class="animate-pulse space-y-6">
-      <div class="h-40 rounded-2xl bg-line/60" />
-      <div class="h-40 rounded-2xl bg-line/60" />
+    <div v-else-if="!catalogReady || !addresses.ready" class="space-y-6">
+      <SkeletonBox class="h-40" rounded="2xl" />
+      <SkeletonBox class="h-40" rounded="2xl" />
     </div>
 
     <div v-else class="grid gap-12 lg:grid-cols-[1fr_380px]">
@@ -372,12 +375,9 @@ async function completeOrder(): Promise<void> {
                 <div class="text-sm">
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="font-semibold text-ink">{{ addr.title }}</span>
-                    <span
-                      v-if="addr.isDefault"
-                      class="rounded-full bg-soft px-2 py-0.5 text-[11px] font-semibold text-ink"
-                    >
+                    <BaseTag v-if="addr.isDefault" variant="default" size="sm">
                       Varsayılan
-                    </span>
+                    </BaseTag>
                   </div>
                   <p class="mt-1 font-medium text-ink">{{ addr.fullName }} · {{ addr.phone }}</p>
                   <p class="mt-0.5 text-muted">{{ addr.line }}</p>
@@ -451,13 +451,13 @@ async function completeOrder(): Promise<void> {
             label="Ev sahibine mesaj (isteğe bağlı)"
             hint="Seyahatiniz veya varış detaylarınız hakkında kısa bir not ekleyebilirsiniz."
           >
-            <template #default="{ id }">
-              <textarea
+            <template #default="{ id, describedBy }">
+              <BaseTextarea
                 :id="id"
                 v-model="delivery.messageToHost"
-                rows="3"
-                maxlength="1000"
-                class="input resize-none"
+                :rows="3"
+                :maxlength="1000"
+                :aria-describedby="describedBy"
                 placeholder="Merhaba! Öğleden sonra varış yapmayı planlıyoruz…"
               />
             </template>

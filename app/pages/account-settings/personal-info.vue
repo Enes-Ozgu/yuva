@@ -40,7 +40,7 @@ const onAvatar = (e: Event): void => {
 
 <template>
   <div v-if="auth.user" class="container-narrow max-w-[1080px]! py-12">
-    <Breadcrumb current="Kişisel bilgiler" />
+    <Breadcrumb :items="[{ label: 'Hesap', to: '/account-settings' }, { label: 'Kişisel bilgiler' }]" />
     <h1 class="mb-10 text-[32px] font-semibold">Kişisel bilgiler</h1>
     <div class="grid gap-16 lg:grid-cols-[1fr_380px]">
       <div class="divide-y divide-line">

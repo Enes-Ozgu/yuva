@@ -16,7 +16,7 @@ const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
 
 <template>
   <div class="container-narrow max-w-[760px]! py-12">
-    <Breadcrumb current="Genel tercihler" />
+    <Breadcrumb :items="[{ label: 'Hesap', to: '/account-settings' }, { label: 'Genel tercihler' }]" />
     <h1 class="mb-10 text-[32px] font-semibold">Genel tercihler</h1>
     <div class="divide-y divide-line">
       <div class="flex justify-between py-6">

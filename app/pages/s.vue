@@ -6,6 +6,7 @@ import ListingGrid from '~/components/organisms/ListingGrid.vue'
 import ListingsMap from '~/components/organisms/ListingsMap.vue'
 import PaginationNav from '~/components/molecules/PaginationNav.vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
+import BaseSelect, { type SelectOption } from '~/components/atoms/BaseSelect.vue'
 import { useSearchStore } from '~/stores/search'
 import { useCatalogStore } from '~/stores/catalog'
 import { usePageSeo } from '~/composables/usePageSeo'
@@ -70,11 +71,11 @@ const heading = computed(() => {
   return loc ? `${loc} bölgesinde ${n} konaklama yeri` : `${n} konaklama yeri`
 })
 
-const sorts: { key: SortKey; label: string }[] = [
-  { key: 'recommended', label: 'Önerilen' },
-  { key: 'price-asc', label: 'Fiyat: düşükten yükseğe' },
-  { key: 'price-desc', label: 'Fiyat: yüksekten düşüğe' },
-  { key: 'rating', label: 'En yüksek puan' },
+const sorts: SelectOption<SortKey>[] = [
+  { value: 'recommended', label: 'Önerilen' },
+  { value: 'price-asc', label: 'Fiyat: düşükten yükseğe' },
+  { value: 'price-desc', label: 'Fiyat: yüksekten düşüğe' },
+  { value: 'rating', label: 'En yüksek puan' },
 ]
 
 function goToPage(p: number): void {
@@ -104,9 +105,11 @@ const toggleMobileMap = async (): Promise<void> => {
           <h1 class="font-semibold">{{ loading ? 'Aranıyor…' : heading }}</h1>
           <label class="flex items-center gap-2 text-sm">
             <span class="text-muted">Sırala:</span>
-            <select v-model="search.sort" class="rounded-lg border border-line px-3 py-2 font-semibold outline-none focus:border-ink">
-              <option v-for="s in sorts" :key="s.key" :value="s.key">{{ s.label }}</option>
-            </select>
+            <BaseSelect
+              v-model="search.sort"
+              :options="sorts"
+              class="w-auto border-line py-2 font-semibold"
+            />
           </label>
         </div>
 

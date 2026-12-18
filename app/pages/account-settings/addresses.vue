@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
+import BaseTag from '~/components/atoms/BaseTag.vue'
 import BaseModal from '~/components/molecules/BaseModal.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
 import AddressModal from '~/components/organisms/modals/AddressModal.vue'
@@ -98,12 +99,9 @@ async function confirmDelete(): Promise<void> {
         <div class="text-sm">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-base font-semibold text-ink">{{ addr.title }}</h2>
-            <span
-              v-if="addr.isDefault"
-              class="rounded-full bg-ink px-2.5 py-0.5 text-[11px] font-semibold text-white"
-            >
+            <BaseTag v-if="addr.isDefault" variant="dark" size="sm">
               Varsayılan
-            </span>
+            </BaseTag>
           </div>
           <p class="mt-2 font-medium text-ink">{{ addr.fullName }}</p>
           <p class="mt-0.5 text-muted">{{ addr.phone }}</p>

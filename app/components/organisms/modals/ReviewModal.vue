@@ -4,6 +4,7 @@ import BaseModal from '~/components/molecules/BaseModal.vue'
 import FormField from '~/components/molecules/FormField.vue'
 import RatingInput from '~/components/molecules/RatingInput.vue'
 import BaseSpinner from '~/components/atoms/BaseSpinner.vue'
+import BaseTextarea from '~/components/atoms/BaseTextarea.vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import { useFormValidation, validationRules } from '~/composables/useFormValidation'
 import { useReviewsStore } from '~/stores/reviews'
@@ -110,16 +111,14 @@ async function submit(): Promise<void> {
         :hint="`${form.text.trim().length} / 1000 karakter (en az 10)`"
       >
         <template #default="{ id, invalid, describedBy }">
-          <textarea
+          <BaseTextarea
             :id="id"
             v-model="form.text"
-            rows="4"
-            maxlength="1000"
+            :rows="4"
+            :maxlength="1000"
             placeholder="Temizlik, konum, iletişim ve genel konaklama deneyiminiz nasıldı?"
-            :aria-invalid="invalid || undefined"
+            :invalid="invalid"
             :aria-describedby="describedBy"
-            class="input resize-none"
-            :class="invalid && 'border-brand focus:border-brand focus:ring-brand'"
             @blur="validation.touch('text')"
           />
         </template>

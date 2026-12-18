@@ -2,6 +2,7 @@
 import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '~/components/atoms/AppIcon.vue'
+import BaseSelect, { type SelectOption } from '~/components/atoms/BaseSelect.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
 import ErrorState from '~/components/molecules/ErrorState.vue'
 import PaginationNav from '~/components/molecules/PaginationNav.vue'
@@ -16,11 +17,11 @@ import type { Category, Listing, SortKey } from '#shared/types'
 definePageMeta({ name: 'category', title: 'Kategori' })
 
 const LIMIT = 12
-const SORTS: { key: SortKey; label: string }[] = [
-  { key: 'recommended', label: 'Önerilen' },
-  { key: 'price-asc', label: 'Fiyat: düşükten yükseğe' },
-  { key: 'price-desc', label: 'Fiyat: yüksekten düşüğe' },
-  { key: 'rating', label: 'En yüksek puan' },
+const SORTS: SelectOption<SortKey>[] = [
+  { value: 'recommended', label: 'Önerilen' },
+  { value: 'price-asc', label: 'Fiyat: düşükten yükseğe' },
+  { value: 'price-desc', label: 'Fiyat: yüksekten düşüğe' },
+  { value: 'rating', label: 'En yüksek puan' },
 ]
 
 const route = useRoute()
@@ -45,7 +46,7 @@ const page = computed(() => {
 const sort = computed<SortKey>({
   get: () => {
     const raw = typeof route.query.sort === 'string' ? route.query.sort : 'recommended'
-    return SORTS.some((s) => s.key === raw) ? (raw as SortKey) : 'recommended'
+    return SORTS.some((s) => s.value === raw) ? (raw as SortKey) : 'recommended'
   },
   set: (v) => {
     void pushQuery(1, v)
@@ -181,9 +182,11 @@ function goToPage(p: number): void {
 
         <label class="flex items-center gap-2 text-sm">
           <span class="text-muted">Sırala:</span>
-          <select v-model="sort" class="h-11 rounded-xl border border-line bg-white px-3 text-sm font-semibold outline-none focus:border-ink">
-            <option v-for="s in SORTS" :key="s.key" :value="s.key">{{ s.label }}</option>
-          </select>
+          <BaseSelect
+            v-model="sort"
+            :options="SORTS"
+            class="h-11 w-auto rounded-xl border-line py-0 text-sm font-semibold"
+          />
         </label>
       </div>
     </header>

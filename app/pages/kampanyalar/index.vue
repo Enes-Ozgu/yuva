@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
+import BaseTag from '~/components/atoms/BaseTag.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
 import ErrorState from '~/components/molecules/ErrorState.vue'
 import { api } from '~/services/api'
@@ -81,9 +82,9 @@ function categoryLabel(key: string | null): string | null {
             <span class="grid h-12 w-12 place-items-center rounded-xl bg-soft text-ink transition group-hover:bg-ink group-hover:text-white">
               <AppIcon :name="c.icon" :size="24" />
             </span>
-            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">
+            <BaseTag variant="success" size="sm">
               %{{ Math.round(c.discountRate * 100) }} indirim
-            </span>
+            </BaseTag>
           </div>
           <h2 class="mt-5 text-xl font-semibold group-hover:underline">{{ c.title }}</h2>
           <p class="mt-1 text-sm font-medium text-ink/80">{{ c.subtitle }}</p>

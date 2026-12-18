@@ -2,6 +2,8 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '~/components/atoms/AppIcon.vue'
+import BaseSelect, { type SelectOption } from '~/components/atoms/BaseSelect.vue'
+import BaseTag from '~/components/atoms/BaseTag.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
 import ErrorState from '~/components/molecules/ErrorState.vue'
 import PaginationNav from '~/components/molecules/PaginationNav.vue'
@@ -15,11 +17,11 @@ import type { Listing, SortKey } from '#shared/types'
 definePageMeta({ name: 'campaign-detail', title: 'Kampanya' })
 
 const LIMIT = 12
-const SORTS: { key: SortKey; label: string }[] = [
-  { key: 'recommended', label: 'Önerilen' },
-  { key: 'price-asc', label: 'Fiyat: düşükten yükseğe' },
-  { key: 'price-desc', label: 'Fiyat: yüksekten düşüğe' },
-  { key: 'rating', label: 'En yüksek puan' },
+const SORTS: SelectOption<SortKey>[] = [
+  { value: 'recommended', label: 'Önerilen' },
+  { value: 'price-asc', label: 'Fiyat: düşükten yükseğe' },
+  { value: 'price-desc', label: 'Fiyat: yüksekten düşüğe' },
+  { value: 'rating', label: 'En yüksek puan' },
 ]
 
 const route = useRoute()
@@ -33,7 +35,7 @@ const page = computed(() => {
 })
 const sort = computed<SortKey>(() => {
   const raw = typeof route.query.sort === 'string' ? route.query.sort : 'recommended'
-  return SORTS.some((s) => s.key === raw) ? (raw as SortKey) : 'recommended'
+  return SORTS.some((s) => s.value === raw) ? (raw as SortKey) : 'recommended'
 })
 
 const { data, status, error, refresh } = await useAsyncData(
@@ -124,9 +126,9 @@ function updateQuery(next: { page?: number; sort?: SortKey }): void {
               <AppIcon :name="campaign.icon" :size="28" />
             </span>
             <div>
-              <span class="inline-flex items-center rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800">
+              <BaseTag variant="success" size="sm">
                 %{{ Math.round(campaign.discountRate * 100) }} kampanya indirimi
-              </span>
+              </BaseTag>
               <h1 class="mt-2 text-2xl font-bold md:text-3xl">{{ campaign.title }}</h1>
               <p class="mt-1 text-base font-medium text-ink/80">{{ campaign.subtitle }}</p>
             </div>
@@ -152,13 +154,12 @@ function updateQuery(next: { page?: number; sort?: SortKey }): void {
         </p>
         <label class="flex items-center gap-2 text-sm">
           <span class="text-muted">Sırala:</span>
-          <select
-            :value="sort"
-            class="rounded-lg border border-line bg-white px-3 py-2 font-semibold outline-none focus:border-ink"
-            @change="updateQuery({ sort: ($event.target as HTMLSelectElement).value as SortKey, page: 1 })"
-          >
-            <option v-for="s in SORTS" :key="s.key" :value="s.key">{{ s.label }}</option>
-          </select>
+          <BaseSelect
+            :model-value="sort"
+            :options="SORTS"
+            class="w-auto border-line py-2 font-semibold"
+            @update:model-value="updateQuery({ sort: $event, page: 1 })"
+          />
         </label>
       </div>
 

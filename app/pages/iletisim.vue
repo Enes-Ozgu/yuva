@@ -2,7 +2,9 @@
 import { reactive, ref } from 'vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import BaseInput from '~/components/atoms/BaseInput.vue'
+import BaseSelect, { type SelectOption } from '~/components/atoms/BaseSelect.vue'
 import BaseSpinner from '~/components/atoms/BaseSpinner.vue'
+import BaseTextarea from '~/components/atoms/BaseTextarea.vue'
 import FormField from '~/components/molecules/FormField.vue'
 import { useFormValidation, validationRules } from '~/composables/useFormValidation'
 import { usePageSeo } from '~/composables/usePageSeo'
@@ -21,6 +23,8 @@ const TOPICS = [
   'Teknik geri bildirim',
   'Diğer',
 ] as const
+
+const TOPIC_OPTIONS: SelectOption<string>[] = TOPICS.map((t) => ({ value: t, label: t }))
 
 const form = reactive({
   name: '',
@@ -131,10 +135,14 @@ function resetAll(): void {
           </div>
 
           <FormField label="Konu" required :error="validation.fieldError('topic')">
-            <template #default="{ id }">
-              <select :id="id" v-model="form.topic" class="input bg-white">
-                <option v-for="t in TOPICS" :key="t" :value="t">{{ t }}</option>
-              </select>
+            <template #default="{ id, invalid, describedBy }">
+              <BaseSelect
+                :id="id"
+                v-model="form.topic"
+                :options="TOPIC_OPTIONS"
+                :invalid="invalid"
+                :aria-describedby="describedBy"
+              />
             </template>
           </FormField>
 
@@ -145,16 +153,14 @@ function resetAll(): void {
             :hint="`${form.message.trim().length} / 1500 karakter (en az 15)`"
           >
             <template #default="{ id, invalid, describedBy }">
-              <textarea
+              <BaseTextarea
                 :id="id"
                 v-model="form.message"
-                rows="5"
-                maxlength="1500"
+                :rows="5"
+                :maxlength="1500"
                 placeholder="Size nasıl yardımcı olabiliriz?"
-                :aria-invalid="invalid || undefined"
+                :invalid="invalid"
                 :aria-describedby="describedBy"
-                class="input resize-none"
-                :class="invalid && 'border-brand focus:border-brand focus:ring-brand'"
                 @blur="validation.touch('message')"
               />
             </template>

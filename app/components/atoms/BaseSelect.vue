@@ -1,21 +1,22 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends string | number = string | number">
 /** ATOM — açılır seçim kutusu. */
-export interface SelectOption {
-  value: string | number
+export interface SelectOption<V extends string | number = string | number> {
+  value: V
   label: string
   disabled?: boolean
 }
 
-const model = defineModel<string | number>({ default: '' })
+const model = defineModel<T>({ required: true })
 
 withDefaults(
   defineProps<{
     id?: string
     name?: string
-    options?: readonly SelectOption[]
+    options?: readonly SelectOption<T>[]
     disabled?: boolean
     required?: boolean
     invalid?: boolean
+    ariaLabel?: string
     ariaDescribedby?: string
   }>(),
   {
@@ -33,6 +34,7 @@ withDefaults(
     :name="name"
     :disabled="disabled"
     :required="required"
+    :aria-label="ariaLabel"
     :aria-invalid="invalid || undefined"
     :aria-describedby="ariaDescribedby"
     class="input bg-white"
