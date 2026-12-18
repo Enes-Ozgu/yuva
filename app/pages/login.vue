@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import AuthModal from '~/components/organisms/modals/AuthModal.vue'
+import { useAuthRedirect } from '~/composables/useAuthRedirect'
 
 definePageMeta({ name: 'login', layout: 'auth', middleware: 'guest', title: 'Giriş yap' })
 
-const route = useRoute()
 const router = useRouter()
+const { target, query: redirectQuery } = useAuthRedirect()
+
 const done = (): void => {
-  const redirect = typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/') ? route.query.redirect : '/'
-  void router.replace(redirect)
+  void router.replace(target.value)
 }
 </script>
 
@@ -16,5 +17,13 @@ const done = (): void => {
   <div>
     <h1 class="border-b border-line py-5 text-center font-bold">Giriş yapın veya kaydolun</h1>
     <AuthModal :open="true" inline @success="done" />
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line px-6 py-4 text-sm text-muted">
+      <RouterLink :to="{ name: 'register', query: redirectQuery }" class="font-semibold text-ink underline">
+        Yeni hesap oluştur
+      </RouterLink>
+      <RouterLink :to="{ name: 'forgot-password', query: redirectQuery }" class="font-semibold text-ink underline">
+        Şifremi unuttum
+      </RouterLink>
+    </div>
   </div>
 </template>

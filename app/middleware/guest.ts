@@ -1,11 +1,5 @@
 import { useAuthStore } from '~/stores/auth'
-
-function safeRedirect(raw: unknown): string {
-  const value = Array.isArray(raw) ? raw[0] : raw
-  if (typeof value !== 'string') return '/'
-  if (!value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\')) return '/'
-  return value
-}
+import { safeRedirect } from '~/utils/redirect'
 
 /** Yalnızca giriş yapmamış kullanıcılar için (ör. /login); girişliyse güvenli redirect'e yönlendirir. */
 export default defineNuxtRouteMiddleware(async (to) => {
