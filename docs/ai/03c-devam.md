@@ -1,6 +1,6 @@
 # Görev 3c — Görev 3'ün kalanı
 
-Görev 3 kota nedeniyle yarım kaldı. Biten: atomlar, molecule'ler, organism'ler, 5 layout, 3 adlandırılmış middleware, 404 düzeltmeleri. `docs/ai/03-atomic-layout-middleware.md` içindeki kurallar geçerli. Yalnızca kalanı yap:
+Görev 3 kota nedeniyle yarım kaldı. Biten: atomlar, molecule'ler, organism'ler, 5 layout, 3 adlandırılmış middleware, 404 düzeltmeleri. `docs/ai/03-atomic-layout-middleware.md` içindeki kurallar geçerli. Yalnızca kalanı yap (1-6 uygulandı, kalan: 7):
 
 1. `AuthModal.vue` satır 43: `useFormValidation` çağrısında TS2345 (`FieldRule` form tipiyle uyuşmuyor). Kök nedeni `app/composables/useFormValidation.ts` genel tiplerinde düzelt (kurallar `FieldRule<T[K], T>` gibi alan tipine bağlansın); `any` veya tip zorlaması yok.
 2. `account-settings/{index,login-and-security,personal-info,preferences}.vue`: `layout: 'account'`, `middleware: 'auth'`.

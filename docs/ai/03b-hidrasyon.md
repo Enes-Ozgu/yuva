@@ -7,3 +7,8 @@ Tarayıcı testinde her SSR sayfasında "Hydration completed but contains mismat
 3. `ListingsMap.vue`: CARTO karoları "API KEY REQUIRED" basıyor. `https://tile.openstreetmap.org/{z}/{x}/{y}.png` kullan; atıf: `&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıda bulunanlar`; `subdomains` kalksın.
 
 Yalnızca gereken dosyaları oku. Son mesaj en çok 8 satır.
+
+## Ek maddeler (3. aşama tarayıcı testi)
+
+4. `AuthModal.vue`: `interface AuthFormState extends Record<string, unknown>` satırından `extends Record<string, unknown>` kalksın. TS2345'in kalan tek nedeni bu; kopyada denendi, tip kontrolü ve derleme geçti. **Önce bunu yap.**
+5. `AppHeader.vue`: ana sayfada büyük arama açıkken header taşıyor. Ölçüm: 768 px'te içerik 821 px, 1024 px'te 1082 px. Sekmeler `lg` altında ikon olmadan ve dar aralıkla, `lg`–`xl` arasında küçük aralıkla gösterilsin; "Ev Sahipliği Yapın" bağlantısı büyük arama açıkken yalnızca `xl` ve üstünde görünsün. 768, 1024 ve 1280 px'te yatay kaydırma olmamalı.
