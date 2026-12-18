@@ -7,8 +7,10 @@ import { useUserDataStore } from '~/stores/user-data'
 import { useAuthStore } from '~/stores/auth'
 import { relativeTime } from '#shared/utils/date'
 import { useCatalogStore } from '~/stores/catalog'
+import { useCatalogReady } from '~/composables/useCatalogReady'
 
 const catalog = useCatalogStore()
+const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 
 definePageMeta({ name: 'inbox', requiresAuth: true, compactHeader: true, hideFooter: true, title: 'Mesajlar' })
 
@@ -25,7 +27,8 @@ watch(
   () => [route.query.listing, data.conversations.length] as const,
   ([lid]) => {
     const byListing = data.conversations.find((c) => c.listingId === lid)
-    selectedId.value = byListing?.id ?? selectedId.value ?? (window.innerWidth >= 768 ? (data.conversations[0]?.id ?? null) : null)
+    const isDesktop = import.meta.client && window.innerWidth >= 768
+    selectedId.value = byListing?.id ?? selectedId.value ?? (isDesktop ? (data.conversations[0]?.id ?? null) : null)
   },
   { immediate: true },
 )
@@ -57,7 +60,18 @@ const time = (iso: string) => new Intl.DateTimeFormat('tr-TR', { hour: '2-digit'
 </script>
 
 <template>
-  <div class="flex h-[calc(100dvh-64px-64px)] border-t border-line md:h-[calc(100vh-80px)]">
+  <div v-if="catalogError && !catalogReady" class="container-narrow py-24 text-center">
+    <AppIcon name="TriangleAlert" :size="40" class="mx-auto text-brand" />
+    <h1 class="mt-4 text-2xl font-semibold">Mesajlar yüklenemedi</h1>
+    <p class="mt-2 text-muted">{{ catalogError }}</p>
+    <button type="button" class="btn-outline mt-6" @click="retryCatalog()">Tekrar dene</button>
+  </div>
+  <div v-else-if="!catalogReady" class="container-page py-10 animate-pulse space-y-4">
+    <div class="h-8 w-40 rounded bg-line/60" />
+    <div class="h-20 rounded-xl bg-line/60" />
+    <div class="h-20 rounded-xl bg-line/60" />
+  </div>
+  <div v-else class="flex h-[calc(100dvh-64px-64px)] border-t border-line md:h-[calc(100vh-80px)]">
     <!-- List -->
     <section class="w-full shrink-0 overflow-y-auto border-r border-line md:w-[380px]" :class="selected ? 'hidden md:block' : ''">
       <div class="p-6">

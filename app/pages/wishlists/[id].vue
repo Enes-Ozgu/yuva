@@ -10,8 +10,10 @@ import { useUserDataStore } from '~/stores/user-data'
 import { useUiStore } from '~/stores/ui'
 import type { Listing } from '#shared/types'
 import { useCatalogStore } from '~/stores/catalog'
+import { useCatalogReady } from '~/composables/useCatalogReady'
 
 const catalog = useCatalogStore()
+const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 
 definePageMeta({ name: 'wishlist', requiresAuth: true, compactHeader: true, hideFooter: true })
 
@@ -47,7 +49,19 @@ const remove = (): void => {
 </script>
 
 <template>
-  <div v-if="!isRecent && !wishlist" class="container-narrow py-24 text-center">
+  <div v-if="catalogError && !catalogReady" class="container-narrow py-24 text-center">
+    <AppIcon name="TriangleAlert" :size="40" class="mx-auto text-brand" />
+    <h1 class="mt-4 text-2xl font-semibold">Liste yüklenemedi</h1>
+    <p class="mt-2 text-muted">{{ catalogError }}</p>
+    <button type="button" class="btn-outline mt-6" @click="retryCatalog()">Tekrar dene</button>
+  </div>
+  <div v-else-if="!catalogReady" class="container-page py-10 animate-pulse">
+    <div class="h-9 w-1/3 rounded bg-line/60" />
+    <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+      <div v-for="i in 3" :key="i" class="aspect-[20/19] rounded-xl bg-line/60" />
+    </div>
+  </div>
+  <div v-else-if="!isRecent && !wishlist" class="container-narrow py-24 text-center">
     <h1 class="text-2xl font-semibold">Liste bulunamadı</h1>
     <RouterLink to="/wishlists" class="btn-outline mt-6">Favorilere dön</RouterLink>
   </div>

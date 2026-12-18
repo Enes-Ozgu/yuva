@@ -7,9 +7,11 @@ import CartSummary from '~/components/organisms/CartSummary.vue'
 import { useCartStore } from '~/stores/cart'
 import { useAuthStore } from '~/stores/auth'
 import { useUiStore } from '~/stores/ui'
+import { useCatalogReady } from '~/composables/useCatalogReady'
 
 definePageMeta({ name: 'cart', compactHeader: true, title: 'Sepetim' })
 
+const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 const cart = useCartStore()
 const auth = useAuthStore()
 const ui = useUiStore()
@@ -43,7 +45,19 @@ const checkout = (): void => {
       <h1 class="text-[32px] font-semibold">Sepetim</h1>
     </div>
 
-    <div v-if="cart.isEmpty" class="grid place-items-center gap-3 py-24 text-center">
+    <div v-if="catalogError && !catalogReady" class="py-24 text-center">
+      <AppIcon name="TriangleAlert" :size="40" class="mx-auto text-brand" />
+      <h2 class="mt-4 text-xl font-semibold">Sepet verileri yüklenemedi</h2>
+      <p class="mt-1 text-muted">{{ catalogError }}</p>
+      <button type="button" class="btn-outline mt-6" @click="retryCatalog()">Tekrar dene</button>
+    </div>
+
+    <div v-else-if="!catalogReady" class="space-y-4 py-8 animate-pulse">
+      <div class="h-24 rounded-xl bg-line/60" />
+      <div class="h-24 rounded-xl bg-line/60" />
+    </div>
+
+    <div v-else-if="cart.isEmpty" class="grid place-items-center gap-3 py-24 text-center">
       <AppIcon name="ShoppingBag" :size="48" :stroke-width="1.2" class="text-muted" />
       <h2 class="text-[22px] font-semibold">Sepetiniz şu an boş</h2>
       <p class="max-w-md text-muted">İlan sayfasında tarih seçip <b>Sepete ekle</b>'ye basın; birden fazla konaklama ve deneyimi tek seferde rezerve edebilirsiniz.</p>

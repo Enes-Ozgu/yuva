@@ -16,8 +16,10 @@ import { formatPrice, formatRating, guestsLabel } from '#shared/utils/format'
 import { addDays, formatRange, formatShort, overlaps } from '#shared/utils/date'
 import type { GuestCounts } from '#shared/types'
 import { useCatalogStore } from '~/stores/catalog'
+import { useCatalogReady } from '~/composables/useCatalogReady'
 
 const catalog = useCatalogStore()
+const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 
 definePageMeta({ name: 'checkout', compactHeader: true, hideMobileNav: true, title: 'Onayla ve öde' })
 
@@ -68,7 +70,17 @@ async function confirm(): Promise<void> {
 </script>
 
 <template>
-  <div v-if="!listing" class="container-narrow py-24 text-center">
+  <div v-if="catalogError && !catalogReady" class="container-narrow py-24 text-center">
+    <AppIcon name="TriangleAlert" :size="40" class="mx-auto text-brand" />
+    <h1 class="mt-4 text-2xl font-semibold">İlan bilgileri yüklenemedi</h1>
+    <p class="mt-2 text-muted">{{ catalogError }}</p>
+    <button type="button" class="btn-outline mt-6" @click="retryCatalog()">Tekrar dene</button>
+  </div>
+  <div v-else-if="!catalogReady" class="container-narrow animate-pulse space-y-6 py-10">
+    <div class="h-9 w-1/3 rounded bg-line/60" />
+    <div class="h-64 rounded-xl bg-line/60" />
+  </div>
+  <div v-else-if="!listing" class="container-narrow py-24 text-center">
     <h1 class="text-2xl font-semibold">İlan bulunamadı</h1>
   </div>
   <div v-else class="container-narrow max-w-[1120px] py-10">

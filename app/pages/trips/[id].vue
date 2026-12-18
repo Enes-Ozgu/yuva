@@ -11,8 +11,10 @@ import { useUiStore } from '~/stores/ui'
 import { formatLong } from '#shared/utils/date'
 import { formatPrice, guestsLabel } from '#shared/utils/format'
 import { useCatalogStore } from '~/stores/catalog'
+import { useCatalogReady } from '~/composables/useCatalogReady'
 
 const catalog = useCatalogStore()
+const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 
 definePageMeta({ name: 'trip', requiresAuth: true, compactHeader: true })
 
@@ -40,7 +42,17 @@ const cancel = (): void => {
 </script>
 
 <template>
-  <div v-if="!trip || !listing || !host" class="container-narrow py-24 text-center">
+  <div v-if="catalogError && !catalogReady" class="container-narrow py-24 text-center">
+    <AppIcon name="TriangleAlert" :size="40" class="mx-auto text-brand" />
+    <h1 class="mt-4 text-2xl font-semibold">Rezervasyon bilgileri yüklenemedi</h1>
+    <p class="mt-2 text-muted">{{ catalogError }}</p>
+    <button type="button" class="btn-outline mt-6" @click="retryCatalog()">Tekrar dene</button>
+  </div>
+  <div v-else-if="!catalogReady" class="container-narrow animate-pulse space-y-6 py-10">
+    <div class="aspect-[16/9] rounded-xl bg-line/60" />
+    <div class="h-8 w-1/2 rounded bg-line/60" />
+  </div>
+  <div v-else-if="!trip || !listing || !host" class="container-narrow py-24 text-center">
     <h1 class="text-2xl font-semibold">Rezervasyon bulunamadı</h1>
     <RouterLink to="/trips" class="btn-outline mt-6">Seyahatlere dön</RouterLink>
   </div>

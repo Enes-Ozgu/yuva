@@ -8,8 +8,10 @@ import { useUiStore } from '~/stores/ui'
 import { formatRange } from '#shared/utils/date'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import { useCatalogStore } from '~/stores/catalog'
+import { useCatalogReady } from '~/composables/useCatalogReady'
 
 const catalog = useCatalogStore()
+const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 
 definePageMeta({ name: 'trips', requiresAuth: true, compactHeader: true, title: 'Seyahatler' })
 
@@ -52,7 +54,18 @@ const items = computed(() =>
       </button>
     </div>
 
-    <template v-if="tab === 'experiences'">
+    <div v-if="catalogError && !catalogReady" class="py-16 text-center">
+      <AppIcon name="TriangleAlert" :size="40" class="mx-auto text-brand" />
+      <h2 class="mt-4 text-xl font-semibold">Seyahatler yüklenemedi</h2>
+      <p class="mt-1 text-muted">{{ catalogError }}</p>
+      <button type="button" class="btn-outline mt-6" @click="retryCatalog()">Tekrar dene</button>
+    </div>
+
+    <div v-else-if="!catalogReady" class="grid gap-6 animate-pulse md:grid-cols-2 xl:grid-cols-3">
+      <div v-for="i in 3" :key="i" class="aspect-[16/9] rounded-xl bg-line/60" />
+    </div>
+
+    <template v-else-if="tab === 'experiences'">
       <div v-if="!expItems.length" class="border-b border-line pb-12">
         <h2 class="text-[22px] font-semibold">Henüz deneyim rezervasyonunuz yok</h2>
         <RouterLink to="/experiences" class="btn-outline mt-6">Deneyimleri keşfedin</RouterLink>
