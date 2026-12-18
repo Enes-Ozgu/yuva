@@ -100,3 +100,11 @@ Roller: **Claude Code (Opus 5.5)** mimari, görev tanımı, kod incelemesi, test
 - **Değerlendirme:** Puan modelin tahminidir, gerçek not değildir; kodu yazan ve denetleyen aynı modeldir. Raporun doğrulayamadığı temiz kurulum ayrıca denendi: `npm ci`, 69 test, tip kontrolü, `generate` ve `build` geçti.
 - **Düzeltme:** `docs/ai/05e-atom-kullanimi.md`
 - **Öğrenci:**
+
+## 14. Tablet genişliğinde arama hapı — 2026-12-18 · Gemini 4 Neon
+
+- **İstem:** `docs/ai/05f-arama-hapi.md`
+- **Sorun:** Arama sayfasının üst menüsü 768–1024 px arasında 13–87 px taşıyordu. Önceki taşma ölçümü yalnızca kısa bir sorguyla yapıldığı için bunu kaçırmıştı.
+- **Çıktı:** Hap ve metinleri küçülebilir hale geldi (`min-w-0`, `truncate`), düğmeler sabitlendi.
+- **Değerlendirme:** Ölçüm bu kez uzun sorgu ve varsayılan metinle, beş genişlikte tekrarlandı.
+- **Öğrenci:**
