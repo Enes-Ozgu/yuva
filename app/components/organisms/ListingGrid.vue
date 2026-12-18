@@ -2,7 +2,7 @@
 import type { Listing } from '#shared/types'
 import ListingTile from '~/components/organisms/ListingTile.vue'
 
-withDefaults(defineProps<{ listings: Listing[]; loading?: boolean; cols?: 'full' | 'split'; activeId?: string | null }>(), {
+withDefaults(defineProps<{ listings: Listing[]; loading?: boolean; cols?: 'full' | 'split'; activeId?: string | null; campaignSlug?: string }>(), {
   cols: 'full',
   activeId: null,
 })
@@ -26,6 +26,6 @@ defineEmits<{ hover: [id: string | null] }>()
         <div class="mt-2 h-4 w-1/3 rounded bg-line/60" />
       </div>
     </template>
-    <ListingTile v-for="l in listings" v-else :key="l.id" :listing="l" :active="activeId === l.id" @hover="$emit('hover', $event)" />
+    <ListingTile v-for="l in listings" v-else :key="l.id" :listing="l" :active="activeId === l.id" :campaign-slug="campaignSlug" @hover="$emit('hover', $event)" />
   </div>
 </template>

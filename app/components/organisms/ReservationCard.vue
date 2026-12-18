@@ -8,12 +8,12 @@ import { useClickOutside } from '~/composables/useClickOutside'
 import { useSearchStore } from '~/stores/search'
 import { useCartStore } from '~/stores/cart'
 import { useUiStore } from '~/stores/ui'
-import { priceBreakdown, hasWeeklyDiscount } from '~/utils/pricing'
+import { priceBreakdown, hasWeeklyDiscount, hasCampaignDiscount } from '~/utils/pricing'
 import { formatPrice, formatRating, guestsLabel } from '#shared/utils/format'
 import { formatShort } from '#shared/utils/date'
-import type { Listing } from '#shared/types'
+import type { Campaign, Listing } from '#shared/types'
 
-const props = defineProps<{ listing: Listing }>()
+const props = defineProps<{ listing: Listing; campaign?: Campaign | null }>()
 const router = useRouter()
 const search = useSearchStore()
 const cart = useCartStore()
@@ -26,16 +26,20 @@ const guests = computed({
   get: () => (search.query.guests.adults ? search.query.guests : { ...search.query.guests, adults: 1 }),
   set: (v) => (search.query.guests = v),
 })
-const breakdown = computed(() => priceBreakdown(props.listing, search.query.checkIn, search.query.checkOut))
+const breakdown = computed(() => priceBreakdown(props.listing, search.query.checkIn, search.query.checkOut, props.campaign))
 const reserve = (): void => {
   if (!breakdown.value) {
     panel.value = 'dates'
     return
   }
   void router.push({
-    name: 'checkout',
+    name: 'book',
     params: { id: props.listing.id },
-    query: { ...search.toRouteQuery(), adults: String(guests.value.adults) },
+    query: {
+      ...search.toRouteQuery(),
+      adults: String(guests.value.adults),
+      ...(props.campaign ? { campaign: props.campaign.slug } : {}),
+    },
   })
 }
 
@@ -48,7 +52,13 @@ const addToCart = (): void => {
   }
   try {
     const updating = cart.hasListing(props.listing.id)
-    cart.addStay({ listingId: props.listing.id, checkIn: search.query.checkIn, checkOut: search.query.checkOut, guests: guests.value })
+    cart.addStay({
+      listingId: props.listing.id,
+      checkIn: search.query.checkIn,
+      checkOut: search.query.checkOut,
+      guests: guests.value,
+      campaignSlug: props.campaign?.slug,
+    })
     ui.toast(updating ? 'Sepetteki konaklama güncellendi' : 'Sepete eklendi', 'success')
     cart.drawerOpen = true
   } catch (e) {
@@ -124,9 +134,13 @@ const addToCart = (): void => {
           <dt class="underline">{{ formatPrice(breakdown.nightly) }} x {{ breakdown.nights }} gece</dt>
           <dd>{{ formatPrice(breakdown.nightly * breakdown.nights) }}</dd>
         </div>
-        <div v-if="hasWeeklyDiscount(breakdown)" class="flex justify-between text-emerald-700">
+        <div v-if="hasWeeklyDiscount(breakdown) && breakdown.weeklyDiscount" class="flex justify-between text-emerald-700">
           <dt>Haftalık konaklama indirimi</dt>
-          <dd>-{{ formatPrice(breakdown.nightly * breakdown.nights - breakdown.subtotal) }}</dd>
+          <dd>-{{ formatPrice(breakdown.weeklyDiscount) }}</dd>
+        </div>
+        <div v-if="hasCampaignDiscount(breakdown) && breakdown.campaignDiscount" class="flex justify-between text-emerald-700">
+          <dt>Kampanya indirimi (%{{ Math.round((breakdown.campaignRate ?? 0) * 100) }})</dt>
+          <dd>-{{ formatPrice(breakdown.campaignDiscount) }}</dd>
         </div>
         <div class="flex justify-between"><dt class="underline">Temizlik ücreti</dt><dd>{{ formatPrice(breakdown.cleaningFee) }}</dd></div>
         <div class="flex justify-between"><dt class="underline">Hizmet bedeli</dt><dd>{{ formatPrice(breakdown.serviceFee) }}</dd></div>

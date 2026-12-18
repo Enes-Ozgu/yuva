@@ -1,6 +1,7 @@
 import { useSearchStore } from '~/stores/search'
 
-const SEARCH_ROUTES = new Set(['search', 'home', 'listing', 'checkout', 'book'])
+const SEARCH_ROUTES = new Set(['search', 'home', 'listing', 'checkout', 'book', 'category'])
+const FILTER_ROUTES = new Set(['search', 'category'])
 
 /**
  * Evrensel global rota ara yazılımı:
@@ -12,5 +13,5 @@ export default defineNuxtRouteMiddleware((to) => {
   if (!SEARCH_ROUTES.has(name)) return
 
   const search = useSearchStore()
-  search.hydrateFromRoute(to.query, { includeFilters: name === 'search' })
+  search.hydrateFromRoute(to.query, { includeFilters: FILTER_ROUTES.has(name) })
 })

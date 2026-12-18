@@ -8,7 +8,7 @@ import { useUiStore } from '~/stores/ui'
 import { useWishlistToggle } from '~/composables/useWishlistToggle'
 
 /** ORGANISM — ListingCard molecule'ünü search, favori ve ui store'larına bağlar. */
-const props = withDefaults(defineProps<{ listing: Listing; active?: boolean }>(), { active: false })
+const props = withDefaults(defineProps<{ listing: Listing; active?: boolean; campaignSlug?: string }>(), { active: false })
 const emit = defineEmits<{ hover: [id: string | null] }>()
 
 const search = useSearchStore()
@@ -20,7 +20,10 @@ const saved = computed(() => favorites.isSaved(props.listing.id))
 const to = computed(() => ({
   name: 'listing',
   params: { id: props.listing.id },
-  query: search.toRouteQuery(),
+  query: {
+    ...search.toRouteQuery(),
+    ...(props.campaignSlug ? { campaign: props.campaignSlug } : {}),
+  },
 }))
 
 function onQuickView(): void {
