@@ -10,10 +10,29 @@ import { useCatalogStore } from '~/stores/catalog'
 import type { AmenityKey, PlaceType, PropertyType, SearchFilters } from '#shared/types'
 import { formatPrice } from '#shared/utils/format'
 
-defineProps<{ open: boolean }>()
+const props = defineProps<{ open: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 const search = useSearchStore()
 const catalog = useCatalogStore()
+
+const loading = ref(false)
+async function ensureCatalog(): Promise<void> {
+  if (catalog.ready) return
+  loading.value = true
+  try {
+    await catalog.init()
+  } finally {
+    loading.value = false
+  }
+}
+
+watch(
+  () => props.open,
+  (isOpen) => {
+    if (isOpen && !catalog.ready) void ensureCatalog()
+  },
+  { immediate: true },
+)
 
 const draft = reactive<SearchFilters>(defaultFilters())
 watch(
@@ -23,11 +42,25 @@ watch(
 )
 
 /** Katalog (yerel API'den yüklenen ilanlar) üzerinden fiyat histogramı ve canlı sonuç sayısı. */
-const hist = priceHistogram(catalog.listings)
-const priceMin = computed({ get: () => draft.priceMin ?? hist.min, set: (v) => (draft.priceMin = v <= hist.min ? null : v) })
-const priceMax = computed({ get: () => draft.priceMax ?? hist.max, set: (v) => (draft.priceMax = v >= hist.max ? null : v) })
-const peak = Math.max(...hist.counts)
-const step = (hist.max - hist.min) / hist.counts.length
+const hist = computed(() => {
+  if (!catalog.listings.length) return { min: 0, max: 0, counts: [] as number[] }
+  return priceHistogram(catalog.listings)
+})
+const hasPriceRange = computed(() => hist.value.counts.length > 0 && hist.value.max > hist.value.min)
+const priceMin = computed({
+  get: () => draft.priceMin ?? hist.value.min,
+  set: (v) => {
+    draft.priceMin = v <= hist.value.min ? null : v
+  },
+})
+const priceMax = computed({
+  get: () => draft.priceMax ?? hist.value.max,
+  set: (v) => {
+    draft.priceMax = v >= hist.value.max ? null : v
+  },
+})
+const peak = computed(() => Math.max(1, ...hist.value.counts))
+const step = computed(() => (hist.value.counts.length > 0 ? (hist.value.max - hist.value.min) / hist.value.counts.length : 1))
 
 const resultCount = computed(() =>
   filterListings(catalog.listings, { ...search.query, category: search.category, filters: draft }, catalog.getHost).length,
@@ -64,7 +97,17 @@ const rooms = [
 
 <template>
   <BaseModal :open="open" title="Filtreler" size="lg" @close="emit('close')">
-    <div class="divide-y divide-line px-6">
+    <div v-if="!catalog.ready" class="flex flex-col items-center justify-center gap-4 px-6 py-16 text-center">
+      <template v-if="catalog.error && !loading">
+        <p class="text-sm text-muted">Filtre verileri yüklenemedi: {{ catalog.error }}</p>
+        <button class="rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-black" @click="ensureCatalog">
+          Tekrar dene
+        </button>
+      </template>
+      <p v-else class="text-sm text-muted">Filtreler yükleniyor...</p>
+    </div>
+
+    <div v-else class="divide-y divide-line px-6">
       <section class="py-8">
         <h3 class="text-[22px] font-semibold">Yer türü</h3>
         <div class="mt-6 grid grid-cols-3 rounded-xl border border-line p-1">
@@ -80,7 +123,7 @@ const rooms = [
         </div>
       </section>
 
-      <section class="py-8">
+      <section v-if="hasPriceRange" class="py-8">
         <h3 class="text-[22px] font-semibold">Fiyat aralığı</h3>
         <p class="text-sm text-muted">Ücretler dahil, vergiler hariç gecelik fiyatlar</p>
         <div class="mt-8 flex h-16 items-end gap-[2px] px-3">
@@ -175,8 +218,12 @@ const rooms = [
     <template #footer>
       <div class="flex items-center justify-between">
         <button class="btn-ghost" @click="clear">Tümünü temizle</button>
-        <button class="rounded-lg bg-ink px-6 py-3.5 font-semibold text-white hover:bg-black" @click="apply">
-          {{ resultCount > 1000 ? '1.000+' : resultCount }} yeri göster
+        <button
+          class="rounded-lg bg-ink px-6 py-3.5 font-semibold text-white hover:bg-black disabled:opacity-50"
+          :disabled="!catalog.ready"
+          @click="apply"
+        >
+          {{ catalog.ready ? `${resultCount > 1000 ? '1.000+' : resultCount} yeri göster` : 'Yükleniyor...' }}
         </button>
       </div>
     </template>

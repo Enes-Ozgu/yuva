@@ -11,8 +11,9 @@ const catalog = useCatalogStore()
 defineProps<{ open: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 const ui = useUiStore()
+const route = useRoute()
 const listing = computed(() => catalog.getListing(String(ui.modalPayload.listingId ?? '')))
-const url = computed(() => window.location.href)
+const url = computed(() => (import.meta.client ? window.location.href : route.fullPath))
 
 const copy = async (): Promise<void> => {
   try {

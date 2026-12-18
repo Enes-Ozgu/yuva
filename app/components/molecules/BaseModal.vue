@@ -1,5 +1,9 @@
+<script lang="ts">
+let openModalCount = 0
+</script>
+
 <script setup lang="ts">
-import { onBeforeUnmount, watch } from 'vue'
+import { onBeforeUnmount, onMounted, watch } from 'vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 
 const props = withDefaults(
@@ -14,18 +18,44 @@ const onKey = (e: KeyboardEvent): void => {
   if (e.key === 'Escape') emit('close')
 }
 
+let mounted = false
+let locked = false
+
+function lock(): void {
+  if (locked || !mounted) return
+  locked = true
+  openModalCount++
+  document.body.style.overflow = 'hidden'
+  window.addEventListener('keydown', onKey)
+}
+
+function unlock(): void {
+  if (!locked) return
+  locked = false
+  openModalCount = Math.max(0, openModalCount - 1)
+  if (openModalCount === 0) {
+    document.body.style.overflow = ''
+  }
+  window.removeEventListener('keydown', onKey)
+}
+
+onMounted(() => {
+  mounted = true
+  if (props.open) lock()
+})
+
 watch(
   () => props.open,
   (v) => {
-    document.body.style.overflow = v ? 'hidden' : ''
-    if (v) window.addEventListener('keydown', onKey)
-    else window.removeEventListener('keydown', onKey)
+    if (!mounted) return
+    if (v) lock()
+    else unlock()
   },
-  { immediate: true },
 )
+
 onBeforeUnmount(() => {
-  document.body.style.overflow = ''
-  window.removeEventListener('keydown', onKey)
+  unlock()
+  mounted = false
 })
 </script>
 

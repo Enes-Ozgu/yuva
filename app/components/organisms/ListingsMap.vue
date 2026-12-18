@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
-import L from 'leaflet'
+import type * as Leaflet from 'leaflet'
 import type { Listing } from '#shared/types'
 import { formatPrice } from '#shared/utils/format'
 import { photosReady } from '~/services/hydratePhotos'
@@ -13,32 +13,29 @@ const props = withDefaults(defineProps<{ listings: Listing[]; activeId?: string 
 const emit = defineEmits<{ select: [id: string] }>()
 
 const el = ref<HTMLElement | null>(null)
-const map = shallowRef<L.Map | null>(null)
-const markers = new Map<string, L.Marker>()
+const map = shallowRef<Leaflet.Map | null>(null)
+const markers = new Map<string, Leaflet.Marker>()
+let L: typeof Leaflet | null = null
+let homeIcon: Leaflet.DivIcon | null = null
+let unmounted = false
 
-const priceIcon = (l: Listing, active: boolean) =>
-  L.divIcon({
+const priceIcon = (leaflet: typeof Leaflet, l: Listing, active: boolean): Leaflet.DivIcon =>
+  leaflet.divIcon({
     className: '',
     html: `<div class="price-marker ${active ? 'is-active' : ''}">${formatPrice(l.pricePerNight)}</div>`,
     iconSize: [0, 0],
     iconAnchor: [0, 0],
   })
 
-const homeIcon = L.divIcon({
-  className: '',
-  html: `<div style="width:56px;height:56px;border-radius:9999px;background:rgba(255,56,92,.18);display:grid;place-items:center"><div style="width:40px;height:40px;border-radius:9999px;background:#FF385C;display:grid;place-items:center;color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div></div>`,
-  iconSize: [56, 56],
-  iconAnchor: [28, 28],
-})
-
 function render(): void {
   const m = map.value
-  if (!m) return
+  const leaflet = L
+  if (!m || !leaflet) return
   markers.forEach((mk) => mk.remove())
   markers.clear()
   props.listings.forEach((l) => {
-    const mk = L.marker([l.coords.lat, l.coords.lng], {
-      icon: props.single ? homeIcon : priceIcon(l, l.id === props.activeId),
+    const mk = leaflet.marker([l.coords.lat, l.coords.lng], {
+      icon: props.single && homeIcon ? homeIcon : priceIcon(leaflet, l, l.id === props.activeId),
       riseOnHover: true,
     }).addTo(m)
     if (!props.single) {
@@ -56,17 +53,27 @@ function render(): void {
     markers.set(l.id, mk)
   })
   if (props.listings.length) {
-    const bounds = L.latLngBounds(props.listings.map((l) => [l.coords.lat, l.coords.lng] as [number, number]))
+    const bounds = leaflet.latLngBounds(props.listings.map((l) => [l.coords.lat, l.coords.lng] as [number, number]))
     if (props.single || props.listings.length === 1) m.setView(bounds.getCenter(), props.zoom)
     else m.fitBounds(bounds, { padding: [48, 48], maxZoom: 12 })
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
   if (!el.value) return
-  map.value = L.map(el.value, { zoomControl: false, scrollWheelZoom: !props.single, attributionControl: true }).setView([39, 35], 5)
-  L.control.zoom({ position: 'topright' }).addTo(map.value)
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  const mod = await import('leaflet')
+  if (unmounted || !el.value) return
+  const leaflet = mod.default ?? mod
+  L = leaflet
+  homeIcon = leaflet.divIcon({
+    className: '',
+    html: `<div style="width:56px;height:56px;border-radius:9999px;background:rgba(255,56,92,.18);display:grid;place-items:center"><div style="width:40px;height:40px;border-radius:9999px;background:#FF385C;display:grid;place-items:center;color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div></div>`,
+    iconSize: [56, 56],
+    iconAnchor: [28, 28],
+  })
+  map.value = leaflet.map(el.value, { zoomControl: false, scrollWheelZoom: !props.single, attributionControl: true }).setView([39, 35], 5)
+  leaflet.control.zoom({ position: 'topright' }).addTo(map.value)
+  leaflet.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
     attribution: '&copy; OpenStreetMap &copy; CARTO',
     subdomains: 'abcd',
     maxZoom: 19,
@@ -79,19 +86,23 @@ watch(photosReady, render)
 watch(
   () => props.activeId,
   (id, prev) => {
-    if (props.single) return
+    const leaflet = L
+    if (props.single || !leaflet) return
     ;[id, prev].forEach((x) => {
       const l = props.listings.find((y) => y.id === x)
       const mk = x ? markers.get(x) : undefined
       if (l && mk) {
-        mk.setIcon(priceIcon(l, x === id))
+        mk.setIcon(priceIcon(leaflet, l, x === id))
         mk.setZIndexOffset(x === id ? 1000 : 0)
       }
     })
   },
 )
 
-onBeforeUnmount(() => map.value?.remove())
+onBeforeUnmount(() => {
+  unmounted = true
+  map.value?.remove()
+})
 defineExpose({ invalidate: () => map.value?.invalidateSize() })
 </script>
 

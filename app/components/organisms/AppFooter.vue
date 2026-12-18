@@ -16,26 +16,27 @@ const langLabel = computed(() => LANGUAGES.find((l) => l.code === settings.langu
 const cur = computed(() => CURRENCIES.find((c) => c.code === settings.currency) ?? CURRENCIES[0])
 
 const catLink = (city: string, category?: string) => ({ name: 'search', query: { location: city, ...(category ? { category } : {}) } })
-const count = (city: string): number => catalog.listings.filter((l) => l.city === city).length
+const count = (c: { listingCount?: number }): number => c.listingCount ?? 0
 const byCats = (cats: string[]) =>
   catalog.cities.filter((c) => c.cats.some((k) => cats.includes(k))).map((c) => ({
     key: c.city,
     title: c.city,
-    sub: `${c.variants[0]?.noun ?? 'Konaklama'} · ${count(c.city)} ilan`,
+    sub: `${c.variants[0]?.noun ?? 'Konaklama'} · ${count(c)} ilan`,
     to: catLink(c.city),
   }))
 
-const inspirations = {
-  Popüler: catalog.cities.filter((c) => c.country === 'Türkiye').map((c) => ({ key: c.city, title: c.city, sub: `${count(c.city)} konaklama yeri`, to: catLink(c.city) })),
+const tabs = ['Popüler', 'Sanat ve kültür', 'Sahil', 'Dağlar', 'Kırsal ve göl', 'Yapılacak şeyler'] as const
+type Tab = (typeof tabs)[number]
+const tab = ref<Tab>('Popüler')
+
+const inspirations = computed(() => ({
+  Popüler: catalog.cities.filter((c) => c.country === 'Türkiye').map((c) => ({ key: c.city, title: c.city, sub: `${count(c)} konaklama yeri`, to: catLink(c.city) })),
   'Sanat ve kültür': byCats(['design', 'icons', 'castles']),
   Sahil: byCats(['beach']),
   Dağlar: byCats(['skiing', 'cabins']),
   'Kırsal ve göl': byCats(['countryside', 'lakefront']),
   'Yapılacak şeyler': catalog.experiences.map((e) => ({ key: e.id, title: e.title, sub: e.city, to: { name: 'experience', params: { id: e.id } } })),
-}
-type Tab = keyof typeof inspirations
-const tabs = Object.keys(inspirations) as Tab[]
-const tab = ref<Tab>('Popüler')
+}))
 
 const info = (group: string) => INFO_PAGES.filter((p) => p.group === group).map((p) => ({ label: p.title, to: `/info/${p.slug}` }))
 const columns = [
