@@ -76,3 +76,19 @@ Roller: **Claude Code (Opus 5.5)** mimari, görev tanımı, kod incelemesi, test
 - **Düzeltme:** `docs/ai/04b-firestore-duzeltmeleri.md`, `docs/ai/04c-yukleme-sirasi.md`
 - **Sınır:** Akışlar yerel modda (localStorage) denendi. Firebase modu ve güvenlik kuralları bu aşamada çalıştırılarak test edilmedi.
 - **Öğrenci:**
+
+## 11. Eksik sayfalar ve çok adımlı ödeme — 2026-12-18 · Gemini 4 Neon
+
+- **İstem:** `docs/ai/05-sayfalar-ve-odeme.md`
+- **Çıktı:** Kampanya, kategori, kayıt, şifre sıfırlama, üç adımlı ödeme, sipariş onayı, adres, yorum ve bilgi sayfaları; mobil menü, adres ve yorum pencereleri.
+- **Değerlendirme:** İlk sürüm dört dosyada tip hatası verdi; aynı kod dört yere kopyalanmıştı ve yönlendirme denetimi `//baska-site` değerini geçiriyordu.
+- **Düzeltme:** `docs/ai/05b-duzeltmeler.md`
+- **Öğrenci:**
+
+## 12. Testlerin yakalamadığı çökme — 2026-12-18 · Gemini 4 Neon
+
+- **İstem:** `docs/ai/06-testler.md`, ardından `docs/ai/05c-tarih-ve-dogrulayicilar.md`
+- **Çıktı:** Vitest ile API, fiyat, filtre, doğrulama, tarih ve yönlendirme testleri (68 test).
+- **Değerlendirme:** 58 testin tamamı geçerken, yorum yazılan ilanın sayfası tarayıcıda `Invalid time value` ile boş kaldı: saatli tarih, yalnızca gün bekleyen ayrıştırıcıya gidiyordu. Ayrıca ilk doğrulama testleri uygulama kodunu değil, test dosyasına kopyalanmış halini sınıyordu.
+- **Düzeltme:** Ayrıştırıcı düzeltildi, doğrulayıcılar ortak dosyaya taşındı, testler gerçek koda bağlandı.
+- **Öğrenci:**
