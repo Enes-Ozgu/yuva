@@ -15,7 +15,7 @@ export function formatFirestoreError(error: unknown, fallback: string): string {
       return 'Bu işlem için yetkiniz yok.'
     case 'unavailable':
     case 'deadline-exceeded':
-      return 'Bulut sunucusuna ulaşılamadı; yerel kopya korundu.'
+      return fallback
     case 'unauthenticated':
       return 'Devam etmek için oturum açmanız gerekiyor.'
     default:

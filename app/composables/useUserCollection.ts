@@ -1,5 +1,5 @@
 import { ref, watch, type Ref } from 'vue'
-import { collection, deleteDoc, doc, getDocs, query, setDoc, where } from 'firebase/firestore'
+import { collection, doc, getDocsFromServer, query, runTransaction, where } from 'firebase/firestore'
 import { useAfterHydration } from './useAfterHydration'
 import { useFirebase } from './useFirebase'
 import { useAuthStore } from '~/stores/auth'
@@ -71,7 +71,7 @@ export function useUserCollection<T extends { id: string }>(name: string): UseUs
 
     try {
       const q = query(collection(firebase.db, name), where('uid', '==', uid))
-      const snap = await getDocs(q)
+      const snap = await getDocsFromServer(q)
       if (myToken !== loadToken) return
       const loaded = snap.docs.map((d) => ({ ...(d.data() as Omit<T, 'id'>), id: d.id }) as T)
       items.value = loaded
@@ -141,15 +141,17 @@ export function useUserCollection<T extends { id: string }>(name: string): UseUs
 
     if (firebase) {
       try {
-        await setDoc(doc(firebase.db, name, clean.id), {
-          ...clean,
-          uid,
+        await runTransaction(firebase.db, async (tx) => {
+          tx.set(doc(firebase.db, name, clean.id), {
+            ...clean,
+            uid,
+          })
         })
         error.value = null
       } catch (e) {
         if (auth.user?.id === uid) items.value = prevItems
         writeLocalJson(userKey(uid), prevItems)
-        const msg = formatFirestoreError(e, 'Kayıt buluta yazılamadı.')
+        const msg = formatFirestoreError(e, 'Sunucuya ulaşılamadı, kaydedilemedi. Lütfen tekrar deneyin.')
         error.value = msg
         ui.toast(msg, 'error')
         console.warn(`[yuva] ${name}/${clean.id} yazılamadı.`, e)
@@ -173,12 +175,14 @@ export function useUserCollection<T extends { id: string }>(name: string): UseUs
 
     if (firebase) {
       try {
-        await deleteDoc(doc(firebase.db, name, id))
+        await runTransaction(firebase.db, async (tx) => {
+          tx.delete(doc(firebase.db, name, id))
+        })
         error.value = null
       } catch (e) {
         if (auth.user?.id === uid) items.value = prevItems
         writeLocalJson(userKey(uid), prevItems)
-        const msg = formatFirestoreError(e, 'Kayıt buluttan silinemedi.')
+        const msg = formatFirestoreError(e, 'Sunucuya ulaşılamadı, kaydedilemedi. Lütfen tekrar deneyin.')
         error.value = msg
         ui.toast(msg, 'error')
         console.warn(`[yuva] ${name}/${id} silinemedi.`, e)

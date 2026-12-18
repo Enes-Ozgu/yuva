@@ -1,5 +1,5 @@
-import { nextTick, ref, watch, type Ref } from 'vue'
-import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
+import { getCurrentScope, nextTick, onScopeDispose, ref, watch, type Ref } from 'vue'
+import { doc, getDocFromServer, serverTimestamp, setDoc } from 'firebase/firestore'
 import { useAfterHydration } from './useAfterHydration'
 import { useFirebase } from './useFirebase'
 import { useAuthStore } from '~/stores/auth'
@@ -69,6 +69,9 @@ export function useUserDoc<T extends object>(
   let loadedUid: string | null | undefined = undefined
   let activeLoadUid: string | null | undefined = undefined
   let activeLoadPromise: Promise<void> | null = null
+  let remoteKnown = false
+  let retryPromise: Promise<void> | null = null
+  let retryUid: string | null = null
   let applyingRemote = false
   let dirtyWhileLoading = false
   let loadToken = 0
@@ -113,7 +116,7 @@ export function useUserDoc<T extends object>(
     pendingUid = null
     pendingSnapshot = null
     writeLocalJson(userKey(targetUid), payload)
-    if (firebase) await writeRemote(targetUid, payload)
+    if (firebase && remoteKnown) await writeRemote(targetUid, payload)
   }
 
   auth.onBeforeLogout(() => flushPending())
@@ -125,6 +128,52 @@ export function useUserDoc<T extends object>(
     applyingRemote = false
   }
 
+  async function retryRemoteSync(targetUid: string): Promise<void> {
+    if (!firebase || remoteKnown || activeUid !== targetUid || !ready.value) return
+    if (retryPromise && retryUid === targetUid) return retryPromise
+
+    const myToken = loadToken
+    retryUid = targetUid
+    syncing.value = true
+
+    const run = async (): Promise<void> => {
+      try {
+        const snap = await getDocFromServer(doc(firebase.db, collectionName, targetUid))
+        if (myToken !== loadToken || activeUid !== targetUid) return
+
+        const remote = snap.exists() ? stripMeta<T>(snap.data()) : null
+        const localCurrent = toPlainObject(data.value)
+        const merged = options.merge ? options.merge(localCurrent, remote) : localCurrent
+
+        remoteKnown = true
+        error.value = null
+
+        await applyValue(merged)
+        if (myToken !== loadToken || activeUid !== targetUid) return
+        writeLocalJson(userKey(targetUid), merged)
+        if (options.merge && guestStorageKey) writeLocalJson(guestStorageKey, createInitial(initial))
+
+        if (JSON.stringify(merged) !== JSON.stringify(remote)) {
+          await writeRemote(targetUid, toPlainObject(merged))
+        }
+      } catch {
+        // Uzak belge hâlâ okunamıyor; yerel kopya korunur, uzak yazma yapılmaz.
+      } finally {
+        if (myToken === loadToken) syncing.value = false
+      }
+    }
+
+    const p = run().finally(() => {
+      if (retryPromise === p) {
+        retryPromise = null
+        retryUid = null
+      }
+    })
+
+    retryPromise = p
+    return p
+  }
+
   async function loadForUser(newUid: string | null, prevUid: string | null): Promise<void> {
     // Kullanıcı değişmeden önce eski uid için bekleyen yazmayı gönder.
     void flushPending()
@@ -132,6 +181,7 @@ export function useUserDoc<T extends object>(
     const myToken = ++loadToken
     const localBeforeLoad = toPlainObject(data.value)
     activeUid = newUid
+    remoteKnown = false
     dirtyWhileLoading = false
     ready.value = false
     error.value = null
@@ -175,9 +225,10 @@ export function useUserDoc<T extends object>(
 
     syncing.value = true
     try {
-      const snap = await getDoc(doc(firebase.db, collectionName, newUid))
+      const snap = await getDocFromServer(doc(firebase.db, collectionName, newUid))
       if (myToken !== loadToken) return
 
+      remoteKnown = true
       const remote = snap.exists() ? stripMeta<T>(snap.data()) : null
       const cached = readLocalJson<T>(userKey(newUid))
       const localCurrent = dirtyWhileLoading ? toPlainObject(data.value) : localBeforeLoad
@@ -198,6 +249,7 @@ export function useUserDoc<T extends object>(
       }
     } catch (e) {
       if (myToken !== loadToken) return
+      remoteKnown = false
       const cached = readLocalJson<T>(userKey(newUid))
       const localCurrent = dirtyWhileLoading ? toPlainObject(data.value) : localBeforeLoad
       const fallback = options.merge
@@ -239,6 +291,20 @@ export function useUserDoc<T extends object>(
   }
 
   useAfterHydration(() => {
+    if (firebase) {
+      const onOnline = (): void => {
+        if (activeUid && ready.value && !remoteKnown) {
+          void retryRemoteSync(activeUid)
+        }
+      }
+      window.addEventListener('online', onOnline)
+      if (getCurrentScope()) {
+        onScopeDispose(() => {
+          window.removeEventListener('online', onOnline)
+        })
+      }
+    }
+
     watch(
       () => auth.user?.id ?? null,
       (newUid) => {
@@ -268,6 +334,15 @@ export function useUserDoc<T extends object>(
         writeLocalJson(userKey(targetUid), snapshot)
 
         if (!firebase) return
+
+        if (!remoteKnown) {
+          clearTimeout(pendingTimer)
+          pendingTimer = undefined
+          pendingUid = null
+          pendingSnapshot = null
+          void retryRemoteSync(targetUid)
+          return
+        }
 
         clearTimeout(pendingTimer)
         pendingUid = targetUid

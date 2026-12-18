@@ -3,23 +3,23 @@ import { computed } from 'vue'
 import type { ID, Wishlist } from '#shared/types'
 import { uid } from '#shared/utils/random'
 import { useUserDoc } from '~/composables/useUserDoc'
+import { mergeFavoritesDocs, RECENTLY_VIEWED_LIMIT, type FavoritesDoc } from '~/utils/merge'
 import { migrateLegacyUserData } from '~/utils/migrateUserData'
 import { useAuthStore } from './auth'
-
-interface FavoritesDoc {
-  wishlists: Wishlist[]
-  recentlyViewed: ID[]
-}
 
 /** Favori listeleri ve son görüntülenen ilanlar (`favorites/{uid}`). */
 export const useFavoritesStore = defineStore('favorites', () => {
   migrateLegacyUserData()
 
   const auth = useAuthStore()
-  const { data, ready, syncing, error: syncError, whenReady } = useUserDoc<FavoritesDoc>('favorites', () => ({
-    wishlists: [],
-    recentlyViewed: [],
-  }))
+  const { data, ready, syncing, error: syncError, whenReady } = useUserDoc<FavoritesDoc>(
+    'favorites',
+    () => ({
+      wishlists: [],
+      recentlyViewed: [],
+    }),
+    { merge: mergeFavoritesDocs },
+  )
 
   const requireUser = (): void => {
     if (!auth.user) throw new Error('AUTH_REQUIRED')
@@ -78,7 +78,7 @@ export const useFavoritesStore = defineStore('favorites', () => {
     data.value.recentlyViewed = [
       listingId,
       ...data.value.recentlyViewed.filter((x) => x !== listingId),
-    ].slice(0, 20)
+    ].slice(0, RECENTLY_VIEWED_LIMIT)
   }
 
   return {

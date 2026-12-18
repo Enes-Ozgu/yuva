@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { collection, getDocs, query, where } from 'firebase/firestore'
+import { collection, getDocsFromServer, query, where } from 'firebase/firestore'
 import type { ID, UserReview } from '#shared/types'
 import { today } from '#shared/utils/date'
 import { useFirebase } from '~/composables/useFirebase'
@@ -115,44 +115,52 @@ export const useReviewsStore = defineStore('reviews', () => {
     }
   }
 
+  function readLocalListingReviews(listingId: ID): UserReview[] {
+    const collected = new Map<ID, UserReview>()
+    try {
+      for (const key of Object.keys(localStorage)) {
+        if (!key.startsWith('yuva:reviews:')) continue
+        const list = readLocalJson<UserReview[]>(key) ?? []
+        for (const r of list) {
+          if (r.listingId === listingId) collected.set(r.id, r)
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+    for (const r of items.value) {
+      if (r.listingId === listingId) collected.set(r.id, r)
+    }
+    return [...collected.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  }
+
   async function loadForListing(listingId: ID): Promise<UserReview[]> {
     if (import.meta.server) return []
 
     if (!firebase) {
-      const collected = new Map<ID, UserReview>()
-      try {
-        for (const key of Object.keys(localStorage)) {
-          if (!key.startsWith('yuva:reviews:')) continue
-          const list = readLocalJson<UserReview[]>(key) ?? []
-          for (const r of list) {
-            if (r.listingId === listingId) collected.set(r.id, r)
-          }
-        }
-      } catch {
-        /* ignore */
-      }
-      for (const r of items.value) {
-        if (r.listingId === listingId) collected.set(r.id, r)
-      }
-      const sorted = [...collected.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      const sorted = readLocalListingReviews(listingId)
       byListing.value[listingId] = sorted
       return sorted
     }
 
     try {
       const q = query(collection(firebase.db, 'reviews'), where('listingId', '==', listingId))
-      const snap = await getDocs(q)
+      const snap = await getDocsFromServer(q)
       const loaded = snap.docs
         .map((d) => ({ ...(d.data() as Omit<UserReview, 'id'>), id: d.id }))
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
       byListing.value[listingId] = loaded
       return loaded
     } catch (e) {
+      const local = byListing.value[listingId] ?? readLocalListingReviews(listingId)
+      if (!byListing.value[listingId] && local.length > 0) {
+        byListing.value[listingId] = local
+      }
       const msg = formatFirestoreError(e, 'Değerlendirmeler yüklenemedi.')
       syncError.value = msg
       ui.toast(msg, 'error')
       console.warn(`[yuva] reviews (${listingId}) okunamadı.`, e)
-      return byListing.value[listingId] ?? []
+      return local
     }
   }
 

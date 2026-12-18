@@ -12,6 +12,7 @@ import type {
   Trip,
 } from '#shared/types'
 import { useUserDoc } from '~/composables/useUserDoc'
+import { mergeCartDocs, type CartDoc } from '~/utils/merge'
 import { useAuthStore } from './auth'
 import { useCatalogStore } from './catalog'
 import { useOrdersStore } from './orders'
@@ -28,10 +29,6 @@ export interface CheckoutOptions {
   checkInPreference?: CheckInPreference
   cardLast4?: string
   messageToHost?: string
-}
-
-interface CartDoc {
-  items: CartItem[]
 }
 
 const SERVICE_FEE_RATE = 0.12
@@ -61,15 +58,7 @@ export const useCartStore = defineStore('cart', () => {
     guestKey: 'cart',
     resetOnLogout: true,
     parseGuest: parseGuestCart,
-    merge: (local, remote) => {
-      const remoteItems = remote?.items ?? []
-      return {
-        items: [
-          ...local.items,
-          ...remoteItems.filter((r) => !local.items.some((l) => l.id === r.id)),
-        ],
-      }
-    },
+    merge: mergeCartDocs,
   })
 
   const items = computed<CartItem[]>({

@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed } from 'vue'
-import { doc, writeBatch } from 'firebase/firestore'
+import { doc, runTransaction } from 'firebase/firestore'
 import type {
   CheckInPreference,
   ExperienceBooking,
@@ -206,7 +206,7 @@ export const useOrdersStore = defineStore('orders', () => {
   }
 
   /**
-   * Sepet ödemesi gibi çoklu siparişleri tek Firestore `writeBatch` ile atomik yazar.
+   * Sepet ödemesi gibi çoklu siparişleri tek Firestore `runTransaction` ile atomik yazar.
    * Yazma başarısız olursa yerel state değiştirilmez ve hata fırlatılır.
    */
   async function commitBatch(newOrders: Order[]): Promise<{ trips: Trip[]; bookings: ExperienceBooking[] }> {
@@ -226,15 +226,15 @@ export const useOrdersStore = defineStore('orders', () => {
     const cleanOrders = newOrders.map((o) => toPlainObject({ ...o, uid: userId }))
 
     if (firebase) {
-      const batch = writeBatch(firebase.db)
-      for (const order of cleanOrders) {
-        batch.set(doc(firebase.db, 'orders', order.id), order)
-      }
       try {
-        await batch.commit()
+        await runTransaction(firebase.db, async (tx) => {
+          for (const order of cleanOrders) {
+            tx.set(doc(firebase.db, 'orders', order.id), order)
+          }
+        })
         syncError.value = null
       } catch (e) {
-        const msg = formatFirestoreError(e, 'Siparişler kaydedilemedi. Lütfen tekrar deneyin.')
+        const msg = formatFirestoreError(e, 'Sunucuya ulaşılamadı, kaydedilemedi. Lütfen tekrar deneyin.')
         syncError.value = msg
         ui.toast(msg, 'error')
         console.warn('[yuva] Sipariş batch yazımı başarısız.', e)

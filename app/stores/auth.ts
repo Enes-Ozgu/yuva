@@ -9,7 +9,7 @@ import {
   updateProfile as fbUpdateProfile,
   type User as FbUser,
 } from 'firebase/auth'
-import { doc, getDoc, setDoc } from 'firebase/firestore'
+import { doc, getDocFromServer, setDoc } from 'firebase/firestore'
 import type { User } from '#shared/types'
 import { usePersisted } from '~/composables/usePersisted'
 import { useAfterHydration } from '~/composables/useAfterHydration'
@@ -106,9 +106,13 @@ export const useAuthStore = defineStore('auth', () => {
   async function loadProfile(u: FbUser): Promise<User> {
     const email = (u.email ?? '').toLowerCase()
     let profile: User | undefined = profiles.value[u.uid]
+    let readSucceeded = false
+    let remoteExists = false
     try {
-      const snap = await getDoc(doc(firebase!.db, 'users', u.uid))
-      if (snap.exists()) profile = { ...(snap.data() as User), id: u.uid }
+      const snap = await getDocFromServer(doc(firebase!.db, 'users', u.uid))
+      readSucceeded = true
+      remoteExists = snap.exists()
+      if (remoteExists) profile = { ...(snap.data() as User), id: u.uid }
       syncError.value = null
     } catch (e) {
       const msg = formatFirestoreError(e, 'Profil buluttan okunamadı; yerel önbellek kullanılıyor.')
@@ -122,10 +126,14 @@ export const useAuthStore = defineStore('auth', () => {
         email === DEMO_EMAIL
           ? demoProfile(u.uid)
           : { id: u.uid, firstName: first || email.split('@')[0] || 'Misafir', lastName: rest.join(' '), email, avatar: '', joinedYear: new Date().getFullYear(), isHost: false }
-      // Çevrimdışıyken setDoc sonuçlanmayabileceği için init()'i bekletmeden arka planda yaz.
-      void saveProfile(profile)
+      if (readSucceeded && !remoteExists) {
+        // Çevrimdışıyken setDoc sonuçlanmayabileceği için init()'i bekletmeden arka planda yaz.
+        void saveProfile(profile)
+      }
     }
-    profiles.value[u.uid] = profile
+    if (readSucceeded) {
+      profiles.value[u.uid] = profile
+    }
     if (!knownEmails.value.includes(email)) knownEmails.value.push(email)
     return profile
   }
