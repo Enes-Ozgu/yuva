@@ -80,7 +80,7 @@ const activeTab = computed(() => tabs.find((t) => (t.match as readonly string[])
     <!-- Desktop -->
     <div class="hidden md:block" :class="compactByRoute ? 'container-narrow max-w-[1280px]!' : 'container-page'">
       <div class="flex h-[88px] items-center justify-between gap-2 lg:gap-4">
-        <div class="flex flex-1 basis-0">
+        <div class="flex shrink-0 grow basis-0">
           <RouterLink to="/" class="flex items-center" aria-label="Yuva ana sayfa" @click="goHome">
             <Logo />
           </RouterLink>
@@ -100,16 +100,19 @@ const activeTab = computed(() => tabs.find((t) => (t.match as readonly string[])
           </RouterLink>
         </nav>
 
-        <div v-else-if="showSearchModule" class="flex h-12 items-center rounded-full border border-line bg-white text-sm shadow-search transition hover:shadow-card">
-          <button type="button" class="flex items-center gap-2 truncate pr-4 pl-2 font-semibold" @click="openFrom('where')">
-            <NavTabIcon :name="activeTab ?? 'homes'" class="h-8! w-8!" /> {{ pillWhere }}
+        <div v-else-if="showSearchModule" class="flex h-12 min-w-0 items-center rounded-full border border-line bg-white text-sm shadow-search transition hover:shadow-card">
+          <button type="button" class="flex min-w-0 items-center gap-2 pr-3 pl-2 font-semibold lg:pr-4" @click="openFrom('where')">
+            <NavTabIcon :name="activeTab ?? 'homes'" class="h-8! w-8! shrink-0" />
+            <span class="truncate">{{ pillWhere }}</span>
           </button>
-          <span class="h-6 w-px bg-line" />
-          <button type="button" class="truncate px-5 font-semibold" @click="openFrom('checkin')">{{ pillWhen }}</button>
-          <span class="h-6 w-px bg-line" />
-          <button type="button" class="flex items-center gap-3 truncate pr-2 pl-5" :class="guestsLabel(search.query.guests) ? 'font-semibold' : 'text-muted'" @click="openFrom('who')">
-            {{ pillWho }}
-            <span class="grid h-8 w-8 place-items-center rounded-full bg-brand text-white">
+          <span class="h-6 w-px shrink-0 bg-line" />
+          <button type="button" class="flex min-w-0 items-center px-3 font-semibold lg:px-5" @click="openFrom('checkin')">
+            <span class="truncate">{{ pillWhen }}</span>
+          </button>
+          <span class="h-6 w-px shrink-0 bg-line" />
+          <button type="button" class="flex min-w-0 items-center gap-2 pr-2 pl-3 lg:gap-3 lg:pl-5" :class="guestsLabel(search.query.guests) ? 'font-semibold' : 'text-muted'" @click="openFrom('who')">
+            <span class="truncate">{{ pillWho }}</span>
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-white">
               <AppIcon name="Search" :size="14" :stroke-width="3" />
             </span>
           </button>
@@ -121,14 +124,14 @@ const activeTab = computed(() => tabs.find((t) => (t.match as readonly string[])
           </RouterLink>
         </nav>
 
-        <div class="flex flex-1 basis-0 items-center justify-end gap-2">
+        <div class="flex shrink-0 grow basis-0 items-center justify-end gap-2">
           <RouterLink
             to="/host"
             class="hidden whitespace-nowrap rounded-full px-4 py-3 text-[15px] font-semibold hover:bg-soft"
-            :class="expanded ? 'xl:block' : 'lg:block'"
+            :class="showSearchModule ? 'xl:block' : 'lg:block'"
             active-class="bg-soft"
           >Ev Sahipliği Yapın</RouterLink>
-          <button type="button" class="grid h-12 w-12 place-items-center rounded-full bg-[#f2f2f2] transition hover:bg-[#e8e8e8]" aria-label="Dil ve para birimi" @click="ui.open('locale')">
+          <button type="button" class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#f2f2f2] transition hover:bg-[#e8e8e8]" aria-label="Dil ve para birimi" @click="ui.open('locale')">
             <AppIcon name="Globe" :size="20" />
           </button>
           <CartButton :count="cart.count" @open="cart.drawerOpen = true" />
