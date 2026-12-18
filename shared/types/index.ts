@@ -229,6 +229,62 @@ export interface Trip {
   messageToHost?: string
 }
 
+export type OrderStatus = 'confirmed' | 'cancelled'
+
+export interface StayOrder {
+  id: ID
+  uid: ID
+  kind: 'stay'
+  listingId: ID
+  checkIn: string
+  checkOut: string
+  guests: GuestCounts
+  total: number
+  status: OrderStatus
+  createdAt: string
+  confirmationCode: string
+  messageToHost?: string
+}
+
+export interface ExperienceOrder {
+  id: ID
+  uid: ID
+  kind: 'experience'
+  experienceId: ID
+  date: string
+  time: string
+  guests: number
+  total: number
+  status: OrderStatus
+  createdAt: string
+  confirmationCode: string
+}
+
+export type Order = StayOrder | ExperienceOrder
+
+export interface Address {
+  id: ID
+  title: string
+  fullName: string
+  phone: string
+  city: string
+  district: string
+  line: string
+  postalCode: string
+  isDefault: boolean
+}
+
+export interface UserReview {
+  id: ID
+  listingId: ID
+  orderId: ID
+  rating: number
+  text: string
+  authorName: string
+  createdAt: string
+  updatedAt: string
+}
+
 export interface Wishlist {
   id: ID
   name: string
