@@ -22,7 +22,9 @@ const category = computed<CategoryKey | null>({
   set: (v) => void router.replace({ query: v ? { category: v } : {} }),
 })
 
-const { data, loading, run } = useAsync(() => catalog.search({ category: category.value, filters: search.filters }))
+const { data, loading, run } = useAsync(() =>
+  catalog.search({ category: category.value, filters: search.filters }).then((r) => r.items),
+)
 watch([category, () => search.filters], run, { immediate: true, deep: true })
 
 const visible = ref(PAGE)

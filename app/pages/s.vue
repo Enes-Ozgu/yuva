@@ -22,7 +22,7 @@ const map = ref<InstanceType<typeof ListingsMap> | null>(null)
 watch(() => route.query, (q) => search.hydrateFromRoute(q), { immediate: true })
 
 const { data, loading, run } = useAsync(() =>
-  catalog.search({ ...search.query, category: search.category, filters: search.filters, sort: search.sort }),
+  catalog.search({ ...search.query, category: search.category, filters: search.filters, sort: search.sort }).then((r) => r.items),
 )
 watch([() => route.query, () => search.filters, () => search.sort], run, { immediate: true, deep: true })
 

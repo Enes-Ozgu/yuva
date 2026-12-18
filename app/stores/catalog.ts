@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import type { CitySeed, Experience, Host, ID, Listing, PhotoQueries, Service } from '#shared/types'
-import { api, type ListingQuery } from '~/services/api'
+import type { CitySeed, Experience, Host, ID, Listing, PaginationMeta, PhotoQueries, Service } from '#shared/types'
+import { api, type SearchListingsQuery, type SearchOptions } from '~/services/api'
 
 /**
  * Katalog store'u — yerel API'den (/api/*) gelen ilan, ev sahibi, deneyim, şehir ve hizmet verisinin
@@ -62,9 +62,13 @@ export const useCatalogStore = defineStore('catalog', () => {
   const getHost = (id: ID): Host | undefined => hostsById.value[id]
   const getExperience = (id: ID): Experience | undefined => experiences.value.find((e) => e.id === id)
 
-  /** POST /api/listings/search */
-  async function search(query: ListingQuery): Promise<Listing[]> {
-    return upsertListings(await api.search(query))
+  /** GET /api/listings */
+  async function search(
+    query: SearchListingsQuery,
+    opts: SearchOptions = { page: 1, limit: 100 },
+  ): Promise<{ items: Listing[]; meta: PaginationMeta }> {
+    const res = await api.search(query, opts)
+    return { items: upsertListings(res.items), meta: res.meta }
   }
 
   async function detail(id: ID) {
