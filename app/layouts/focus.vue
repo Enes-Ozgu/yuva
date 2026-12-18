@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import FocusTemplate from '~/components/templates/FocusTemplate.vue'
+import GlobalOverlays from '~/components/organisms/GlobalOverlays.vue'
 </script>
 
-<!-- Header/footer olmadan tam ekran akışlar (ör. ilan oluşturma sihirbazı). -->
+<!-- Odak layout'u: header/footer olmadan tam ekran akışlar (ör. ilan oluşturma sihirbazı). -->
 <template>
-  <FocusTemplate>
+  <main class="min-h-screen">
     <slot />
-  </FocusTemplate>
+  </main>
+  <GlobalOverlays />
 </template>
