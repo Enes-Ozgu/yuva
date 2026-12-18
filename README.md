@@ -53,7 +53,9 @@ npm run dev
 3. `.env.example` dosyasını `.env` olarak kopyalayıp SDK değerlerini yazın. `.env` commit edilmez.
 4. `firestore.rules` içeriğini Firestore → Rules bölümünde yayımlayın. Test modunu kullanmayın.
 
-`NUXT_PUBLIC_FIREBASE_USE_EMULATOR=true` ile uygulama yerel Firebase Emulator Suite'e bağlanır.
+`NUXT_PUBLIC_FIREBASE_USE_EMULATOR=true` ile uygulama yerel Firebase Emulator Suite'e bağlanır; bu durumda gerçek anahtarlar kullanılmaz. Güncel Firestore emülatörü Java 25 ister.
+
+Statik sayfalar ayarları derleme anında alır: `.env` değişince yeniden derleyin.
 
 ## Mimari
 
@@ -140,7 +142,7 @@ Modlar `nuxt.config.ts` içindeki `routeRules` ile belirlenir.
 | `ui` | Açık pencere, bildirim, giriş sonrası işlem | Bellek |
 | `settings` | Dil, para birimi, ilan taslağı | localStorage |
 
-**Sepet.** Misafirin sepeti localStorage'da durur, girişte hesabın sepetiyle birleşir. Geçmiş veya dolu tarihler ödeme öncesi uyarı verir. Ödeme, bütün siparişleri tek Firestore `writeBatch` ile yazar; yazma başarısız olursa sepet boşaltılmaz.
+**Sepet.** Misafirin sepeti localStorage'da durur, girişte hesabın sepetiyle birleşir. Geçmiş veya dolu tarihler ödeme öncesi uyarı verir. Ödeme, bütün siparişleri tek Firestore işlemiyle (`runTransaction`) yazar; sunucuya ulaşılamazsa hata gösterilir, sepet boşaltılmaz.
 
 ## Express API
 
@@ -179,4 +181,4 @@ Kodun büyük bölümünü Gemini 4 Neon yazdı; görev tanımları, inceleme ve
 - Dil seçimi arayüzü çevirmez; metinler yalnızca Türkçedir.
 - Fiyat tarayıcıda hesaplanır. Gerçek bir üründe tutar sunucuda doğrulanmalıdır.
 - `npm run generate` yalnızca SSG sayfalarını HTML'e çevirir; SSR sayfaları için Nuxt sunucusu ve Express gerekir.
-- Firebase modu ve `firestore.rules` gerçek proje veya emülatörle henüz test edilmedi; akışlar yerel modda denendi.
+- Firebase Auth emülatörle denendi. Firestore'un açık olduğu durum ve `firestore.rules` henüz test edilmedi; yalnızca Firestore'a ulaşılamayan durum denendi.

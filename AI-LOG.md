@@ -108,3 +108,12 @@ Roller: **Claude Code (Opus 5.5)** mimari, görev tanımı, kod incelemesi, test
 - **Çıktı:** Hap ve metinleri küçülebilir hale geldi (`min-w-0`, `truncate`), düğmeler sabitlendi.
 - **Değerlendirme:** Ölçüm bu kez uzun sorgu ve varsayılan metinle, beş genişlikte tekrarlandı.
 - **Öğrenci:**
+
+## 15. Firebase modunun ilk kez çalıştırılması — 2026-12-18 · Gemini 4 Neon
+
+- **İstem:** `docs/ai/04d-emulator-ayari.md`, `04e-ulasilamayan-firestore.md`, `04f-okuma-hatasi.md`
+- **Yöntem:** Auth emülatörü açık, Firestore kapalı. Firestore emülatörü Java 25 istediği için açılamadı.
+- **Bulgu:** Kod incelemesinin ve testlerin kaçırdığı dört hata çıktı: emülatör ayarı hiç okunmuyordu ve gerçek projeye düşebiliyordu; adres kaydı süresiz bekliyordu; `getDocs` sunucuya ulaşamayınca boş liste döndürdüğü için yerel adresler siliniyordu; okunamayan profil varsayılanla ezilebiliyordu.
+- **Değerlendirme:** Zaman aşımı önerilmedi, çünkü kuyruktaki yazma sonradan gerçekleşip çift sipariş doğurabilirdi. Yazmalar `runTransaction`, okumalar sunucudan okuma ile değiştirildi. Aynı senaryoda adres ve sepet korundu, ödeme hata verip sipariş oluşturmadı. 101 test geçti.
+- **Sınır:** Güvenlik kuralları ve başarılı Firestore yazması henüz denenmedi.
+- **Öğrenci:**
