@@ -3,7 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import UserAvatar from '~/components/atoms/UserAvatar.vue'
-import { useUserDataStore } from '~/stores/user-data'
+import { useInboxStore } from '~/stores/inbox'
 import { useAuthStore } from '~/stores/auth'
 import { relativeTime } from '#shared/utils/date'
 import { useCatalogStore } from '~/stores/catalog'
@@ -16,7 +16,7 @@ definePageMeta({ name: 'inbox', middleware: 'auth', compactHeader: true, hideFoo
 
 const route = useRoute()
 const router = useRouter()
-const data = useUserDataStore()
+const inbox = useInboxStore()
 const auth = useAuthStore()
 const draft = ref('')
 const scroller = ref<HTMLElement | null>(null)
@@ -24,23 +24,23 @@ const filter = ref<'all' | 'unread'>('all')
 
 const selectedId = ref<string | null>(null)
 watch(
-  () => [route.query.listing, data.conversations.length] as const,
+  () => [route.query.listing, inbox.conversations.length] as const,
   ([lid]) => {
-    const byListing = data.conversations.find((c) => c.listingId === lid)
+    const byListing = inbox.conversations.find((c) => c.listingId === lid)
     const isDesktop = import.meta.client && window.innerWidth >= 768
-    selectedId.value = byListing?.id ?? selectedId.value ?? (isDesktop ? (data.conversations[0]?.id ?? null) : null)
+    selectedId.value = byListing?.id ?? selectedId.value ?? (isDesktop ? (inbox.conversations[0]?.id ?? null) : null)
   },
   { immediate: true },
 )
-const list = computed(() => data.conversations.filter((c) => filter.value === 'all' || c.unread))
-const selected = computed(() => data.conversations.find((c) => c.id === selectedId.value))
+const list = computed(() => inbox.conversations.filter((c) => filter.value === 'all' || c.unread))
+const selected = computed(() => inbox.conversations.find((c) => c.id === selectedId.value))
 const selectedHost = computed(() => (selected.value ? catalog.getHost(selected.value.hostId) : undefined))
 const selectedListing = computed(() => (selected.value ? catalog.getListing(selected.value.listingId) : undefined))
 
 watch(
   () => [selectedId.value, selected.value?.messages.length],
   async () => {
-    if (selected.value?.unread) data.markRead(selected.value.id)
+    if (selected.value?.unread) inbox.markRead(selected.value.id)
     await nextTick()
     scroller.value?.scrollTo({ top: scroller.value.scrollHeight, behavior: 'smooth' })
   },
@@ -49,7 +49,7 @@ watch(
 
 const send = (): void => {
   if (!selected.value || !draft.value.trim()) return
-  data.sendMessage(selected.value.id, draft.value)
+  inbox.sendMessage(selected.value.id, draft.value)
   draft.value = ''
 }
 const select = (id: string): void => {

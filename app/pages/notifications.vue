@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
-import { useUserDataStore } from '~/stores/user-data'
+import { useInboxStore } from '~/stores/inbox'
 import { relativeTime } from '#shared/utils/date'
 
 definePageMeta({ name: 'notifications', middleware: 'auth', compactHeader: true, title: 'Bildirimler' })
 
-const data = useUserDataStore()
-onMounted(() => setTimeout(() => data.markAllNotificationsRead(), 1500))
+const inbox = useInboxStore()
+onMounted(() => setTimeout(() => inbox.markAllNotificationsRead(), 1500))
 </script>
 
 <template>
   <div class="container-narrow max-w-[760px]! py-10">
     <h1 class="mb-8 text-[32px] font-semibold">Bildirimler</h1>
-    <p v-if="!data.notifications.length" class="text-muted">Yeni bildiriminiz yok.</p>
+    <p v-if="!inbox.notifications.length" class="text-muted">Yeni bildiriminiz yok.</p>
     <ul class="divide-y divide-line">
-      <li v-for="n in data.notifications" :key="n.id" class="flex gap-4 py-5">
+      <li v-for="n in inbox.notifications" :key="n.id" class="flex gap-4 py-5">
         <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-soft"><AppIcon name="Bell" :size="20" /></span>
         <div class="flex-1">
           <div class="flex items-center gap-2 font-semibold">

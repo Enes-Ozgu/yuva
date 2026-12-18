@@ -6,7 +6,7 @@ import AppIcon from '~/components/atoms/AppIcon.vue'
 import CounterRow from '~/components/molecules/CounterRow.vue'
 import { useAuthStore } from '~/stores/auth'
 import { useUiStore } from '~/stores/ui'
-import { useUserDataStore } from '~/stores/user-data'
+import { useOrdersStore } from '~/stores/orders'
 import { useCartStore } from '~/stores/cart'
 import { addDays, formatLong, parseISODate, today } from '#shared/utils/date'
 import { formatPrice, formatRating } from '#shared/utils/format'
@@ -22,7 +22,7 @@ const catalog = useCatalogStore()
 const router = useRouter()
 const auth = useAuthStore()
 const ui = useUiStore()
-const data = useUserDataStore()
+const orders = useOrdersStore()
 const cart = useCartStore()
 
 const { data: expData, status, error, refresh } = await useAsyncData(
@@ -79,17 +79,22 @@ const book = (): void => {
   if (!current || !selectedTime) return
   ui.requireAuth(auth.isLoggedIn, async () => {
     booking.value = true
-    await new Promise((r) => setTimeout(r, 800))
-    data.bookExperience({ experienceId: current.id, date: date.value, time: selectedTime, guests: guests.value, total: total.value })
-    booking.value = false
-    ui.toast('Deneyim rezervasyonunuz onaylandı!', 'success')
-    void router.push({ name: 'trips', query: { tab: 'experiences' } })
+    try {
+      await new Promise((r) => setTimeout(r, 800))
+      await orders.bookExperience({ experienceId: current.id, date: date.value, time: selectedTime, guests: guests.value, total: total.value })
+      ui.toast('Deneyim rezervasyonunuz onaylandı!', 'success')
+      void router.push({ name: 'trips', query: { tab: 'experiences' } })
+    } catch {
+      if (!orders.syncError) ui.toast('Deneyim rezervasyonu tamamlanamadı.', 'error')
+    } finally {
+      booking.value = false
+    }
   })
 }
 
 /** Deneyimi (gün + saat + kişi) sepete ekler. */
 const addToCart = (): void => {
-  if (!exp.value || !time.value) return
+  if (!cart.ready || !exp.value || !time.value) return
   cart.addExperience({ experienceId: exp.value.id, date: date.value, time: time.value, guests: guests.value })
   ui.toast('Deneyim sepete eklendi', 'success')
   cart.drawerOpen = true
@@ -195,7 +200,7 @@ const addToCart = (): void => {
             <span v-if="booking" class="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
             <span v-else>{{ time ? `${formatPrice(total)} · Rezervasyon yapın` : 'Saat seçin' }}</span>
           </button>
-          <button type="button" class="btn-outline mt-3 w-full gap-2" :disabled="!time" @click="addToCart">
+          <button type="button" class="btn-outline mt-3 w-full gap-2" :disabled="!time || !cart.ready" @click="addToCart">
             <AppIcon name="ShoppingBag" :size="18" /> Sepete ekle
           </button>
           <p v-if="time" class="mt-3 text-center text-sm text-muted">{{ formatLong(date) }} · {{ time }}</p>

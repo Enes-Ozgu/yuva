@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import type { ID } from '#shared/types'
 import HeartButton from '~/components/atoms/HeartButton.vue'
-import { useUserDataStore } from '~/stores/user-data'
+import { useFavoritesStore } from '~/stores/favorites'
 import { useWishlistToggle } from '~/composables/useWishlistToggle'
 
 /** ORGANISM — HeartButton atomunu favori store'una ve auth kapısına bağlar. */
@@ -14,11 +14,11 @@ const props = withDefaults(
   { variant: 'overlay' },
 )
 
-const userData = useUserDataStore()
+const favorites = useFavoritesStore()
 const toggle = useWishlistToggle()
-const saved = computed(() => userData.isSaved(props.listingId))
+const saved = computed(() => favorites.isSaved(props.listingId))
 </script>
 
 <template>
-  <HeartButton :saved="saved" :variant="variant" @toggle="toggle(listingId)" />
+  <HeartButton :saved="saved" :variant="variant" :disabled="!favorites.ready" @toggle="toggle(listingId)" />
 </template>

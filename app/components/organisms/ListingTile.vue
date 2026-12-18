@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import type { Listing } from '#shared/types'
 import ListingCard from '~/components/molecules/ListingCard.vue'
 import { useSearchStore } from '~/stores/search'
-import { useUserDataStore } from '~/stores/user-data'
+import { useFavoritesStore } from '~/stores/favorites'
 import { useUiStore } from '~/stores/ui'
 import { useWishlistToggle } from '~/composables/useWishlistToggle'
 
@@ -12,11 +12,11 @@ const props = withDefaults(defineProps<{ listing: Listing; active?: boolean }>()
 const emit = defineEmits<{ hover: [id: string | null] }>()
 
 const search = useSearchStore()
-const userData = useUserDataStore()
+const favorites = useFavoritesStore()
 const ui = useUiStore()
 const toggleWishlist = useWishlistToggle()
 
-const saved = computed(() => userData.isSaved(props.listing.id))
+const saved = computed(() => favorites.isSaved(props.listing.id))
 const to = computed(() => ({
   name: 'listing',
   params: { id: props.listing.id },
@@ -33,6 +33,7 @@ function onQuickView(): void {
     :listing="listing"
     :active="active"
     :saved="saved"
+    :save-disabled="!favorites.ready"
     :check-in="search.query.checkIn"
     :check-out="search.query.checkOut"
     :show-total-price="search.showTotalPrice"

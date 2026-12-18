@@ -15,6 +15,7 @@ const props = withDefaults(
     listing: Listing
     active?: boolean
     saved?: boolean
+    saveDisabled?: boolean
     checkIn?: string | null
     checkOut?: string | null
     showTotalPrice?: boolean
@@ -23,6 +24,7 @@ const props = withDefaults(
   {
     active: false,
     saved: false,
+    saveDisabled: false,
     checkIn: null,
     checkOut: null,
     showTotalPrice: false,
@@ -61,7 +63,7 @@ const linkTo = computed<RouteLocationRaw>(() => props.to ?? { name: 'listing', p
   >
     <ImageCarousel :images="listing.images.slice(0, 6)" :alt="listing.title" :class="active ? 'ring-2 ring-ink ring-offset-2' : ''">
       <div class="absolute top-3 right-3">
-        <HeartButton :saved="saved" @toggle="emit('toggle-save')" />
+        <HeartButton :saved="saved" :disabled="saveDisabled" @toggle="emit('toggle-save')" />
       </div>
       <span
         v-if="listing.isGuestFavorite"

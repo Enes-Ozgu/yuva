@@ -4,8 +4,9 @@ withDefaults(
   defineProps<{
     saved: boolean
     variant?: 'overlay' | 'inline'
+    disabled?: boolean
   }>(),
-  { variant: 'overlay' },
+  { variant: 'overlay', disabled: false },
 )
 const emit = defineEmits<{ toggle: [] }>()
 </script>
@@ -14,7 +15,8 @@ const emit = defineEmits<{ toggle: [] }>()
   <button
     v-if="variant === 'overlay'"
     type="button"
-    class="grid h-8 w-8 place-items-center transition active:scale-90"
+    class="grid h-8 w-8 place-items-center transition active:scale-90 disabled:opacity-50"
+    :disabled="disabled"
     :aria-label="saved ? 'Favorilerden kaldır' : 'Favorilere ekle'"
     :aria-pressed="saved"
     @click.prevent.stop="emit('toggle')"
@@ -33,7 +35,8 @@ const emit = defineEmits<{ toggle: [] }>()
   <button
     v-else
     type="button"
-    class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold underline hover:bg-soft"
+    class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold underline hover:bg-soft disabled:opacity-50"
+    :disabled="disabled"
     :aria-pressed="saved"
     @click="emit('toggle')"
   >

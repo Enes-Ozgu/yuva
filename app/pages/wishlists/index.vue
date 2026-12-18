@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useUserDataStore } from '~/stores/user-data'
+import { useFavoritesStore } from '~/stores/favorites'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import { useCatalogStore } from '~/stores/catalog'
 import { useCatalogReady } from '~/composables/useCatalogReady'
@@ -10,9 +10,9 @@ const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCat
 
 definePageMeta({ name: 'wishlists', middleware: 'auth', compactHeader: true, title: 'Favoriler' })
 
-const data = useUserDataStore()
+const favorites = useFavoritesStore()
 const covers = (ids: string[]) => ids.slice(0, 3).map((id) => catalog.getListing(id)?.images[0]).filter(Boolean) as string[]
-const recent = computed(() => data.recentlyViewed.map((id) => catalog.getListing(id)).filter((l) => !!l))
+const recent = computed(() => favorites.recentlyViewed.map((id) => catalog.getListing(id)).filter((l) => !!l))
 </script>
 
 <template>
@@ -37,7 +37,7 @@ const recent = computed(() => data.recentlyViewed.map((id) => catalog.getListing
         <div class="text-sm text-muted">{{ recent.length }} ilan</div>
       </RouterLink>
 
-      <RouterLink v-for="w in data.wishlists" :key="w.id" :to="{ name: 'wishlist', params: { id: w.id } }" class="group">
+      <RouterLink v-for="w in favorites.wishlists" :key="w.id" :to="{ name: 'wishlist', params: { id: w.id } }" class="group">
         <div class="grid aspect-square grid-cols-[2fr_1fr] grid-rows-2 gap-0.5 overflow-hidden rounded-xl bg-soft shadow-[0_2px_8px_rgba(0,0,0,0.12)]">
           <template v-if="covers(w.listingIds).length">
             <img v-for="(c, i) in covers(w.listingIds)" :key="c" :src="c" alt="" class="h-full w-full object-cover" :class="i === 0 ? 'row-span-2' : ''" />
@@ -49,7 +49,7 @@ const recent = computed(() => data.recentlyViewed.map((id) => catalog.getListing
       </RouterLink>
     </div>
 
-    <div v-if="!data.wishlists.length && !recent.length" class="max-w-md py-8">
+    <div v-if="!favorites.wishlists.length && !recent.length" class="max-w-md py-8">
       <h2 class="text-[22px] font-semibold">İlk favori listenizi oluşturun</h2>
       <p class="mt-2 text-muted">Arama yaparken beğendiğiniz yerleri ve deneyimleri kaydetmek için kalp simgesine dokunun.</p>
       <RouterLink to="/" class="mt-6 inline-block rounded-lg bg-ink px-6 py-3 font-semibold text-white">Keşfetmeye başlayın</RouterLink>

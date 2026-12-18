@@ -7,7 +7,7 @@ import AppIcon from '~/components/atoms/AppIcon.vue'
 import UserAvatar from '~/components/atoms/UserAvatar.vue'
 import ListingTile from '~/components/organisms/ListingTile.vue'
 import { useAuthStore } from '~/stores/auth'
-import { useUserDataStore } from '~/stores/user-data'
+import { useOrdersStore } from '~/stores/orders'
 import { formatMonthYear } from '#shared/utils/date'
 import { useCatalogStore } from '~/stores/catalog'
 import { usePageSeo } from '~/composables/usePageSeo'
@@ -17,7 +17,7 @@ definePageMeta({ name: 'profile', compactHeader: true, title: 'Profil' })
 const props = usePageParams<{ id: string }>()
 const catalog = useCatalogStore()
 const auth = useAuthStore()
-const data = useUserDataStore()
+const orders = useOrdersStore()
 
 const isMe = computed(() => props.id === 'me' || props.id === auth.user?.id)
 
@@ -56,7 +56,7 @@ const reviews = computed(() => hostData.value?.reviews ?? [])
 
 const profile = computed(() =>
   isMe.value && auth.user
-    ? { name: auth.user.firstName, last: auth.user.lastName, avatar: auth.user.avatar, about: auth.user.about, years: new Date().getFullYear() - auth.user.joinedYear, trips: data.trips.length }
+    ? { name: auth.user.firstName, last: auth.user.lastName, avatar: auth.user.avatar, about: auth.user.about, years: new Date().getFullYear() - auth.user.joinedYear, trips: orders.trips.length }
     : host.value
       ? { name: host.value.name, last: '', avatar: host.value.avatar, about: host.value.bio, years: host.value.yearsHosting, trips: 0 }
       : null,

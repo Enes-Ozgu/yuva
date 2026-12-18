@@ -9,7 +9,7 @@ import GuestPicker from '~/components/molecules/GuestPicker.vue'
 import AuthModal from '~/components/organisms/modals/AuthModal.vue'
 import { useSearchStore } from '~/stores/search'
 import { useAuthStore } from '~/stores/auth'
-import { useUserDataStore } from '~/stores/user-data'
+import { useOrdersStore } from '~/stores/orders'
 import { useUiStore } from '~/stores/ui'
 import { priceBreakdown, hasWeeklyDiscount } from '~/utils/pricing'
 import { formatPrice, formatRating, guestsLabel } from '#shared/utils/format'
@@ -27,7 +27,7 @@ const props = usePageParams<{ id: string }>()
 const router = useRouter()
 const search = useSearchStore()
 const auth = useAuthStore()
-const data = useUserDataStore()
+const orders = useOrdersStore()
 const ui = useUiStore()
 
 const listing = computed(() => catalog.getListing(props.id))
@@ -52,18 +52,23 @@ const freeCancelUntil = computed(() => (checkIn.value ? formatShort(addDays(chec
 async function confirm(): Promise<void> {
   if (!listing.value || !breakdown.value || !checkIn.value || !checkOut.value) return
   submitting.value = true
-  await new Promise((r) => setTimeout(r, 1200))
-  const trip = data.book({
-    listingId: listing.value.id,
-    checkIn: checkIn.value,
-    checkOut: checkOut.value,
-    guests: guests.value,
-    total: breakdown.value.total,
-    messageToHost: message.value.trim() || undefined,
-  })
-  submitting.value = false
-  ui.toast('Rezervasyonunuz onaylandı!', 'success')
-  void router.replace({ name: 'trip', params: { id: trip.id }, query: { new: '1' } })
+  try {
+    await new Promise((r) => setTimeout(r, 1200))
+    const trip = await orders.book({
+      listingId: listing.value.id,
+      checkIn: checkIn.value,
+      checkOut: checkOut.value,
+      guests: guests.value,
+      total: breakdown.value.total,
+      messageToHost: message.value.trim() || undefined,
+    })
+    ui.toast('Rezervasyonunuz onaylandı!', 'success')
+    void router.replace({ name: 'trip', params: { id: trip.id }, query: { new: '1' } })
+  } catch {
+    if (!orders.syncError) ui.toast('Rezervasyon tamamlanamadı.', 'error')
+  } finally {
+    submitting.value = false
+  }
 }
 </script>
 

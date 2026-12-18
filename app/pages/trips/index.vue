@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useUserDataStore } from '~/stores/user-data'
+import { useOrdersStore } from '~/stores/orders'
 import { useRoute } from 'vue-router'
 import { formatLong } from '#shared/utils/date'
 import { formatPrice } from '#shared/utils/format'
@@ -15,7 +15,7 @@ const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCat
 
 definePageMeta({ name: 'trips', middleware: 'auth', compactHeader: true, title: 'Seyahatler' })
 
-const data = useUserDataStore()
+const orders = useOrdersStore()
 const route = useRoute()
 const ui = useUiStore()
 const tab = ref<'upcoming' | 'past' | 'cancelled' | 'experiences'>(route.query.tab === 'experiences' ? 'experiences' : 'upcoming')
@@ -25,14 +25,18 @@ const tabs = [
   { key: 'cancelled', label: 'İptal edilen' },
   { key: 'experiences', label: 'Deneyimler' },
 ] as const
-const expItems = computed(() => data.experienceBookings.map((b) => ({ b, e: catalog.getExperience(b.experienceId) })).filter((x) => x.e))
-const cancelExp = (id: string): void => {
-  data.cancelExperience(id)
-  ui.toast('Deneyim rezervasyonu iptal edildi')
+const expItems = computed(() => orders.experienceBookings.map((b) => ({ b, e: catalog.getExperience(b.experienceId) })).filter((x) => x.e))
+const cancelExp = async (id: string): Promise<void> => {
+  try {
+    await orders.cancelExperience(id)
+    ui.toast('Deneyim rezervasyonu iptal edildi')
+  } catch {
+    if (!orders.syncError) ui.toast('Deneyim rezervasyonu iptal edilemedi.', 'error')
+  }
 }
 
 const items = computed(() =>
-  data.trips
+  orders.trips
     .filter((t) => t.status === tab.value)
     .map((t) => ({ trip: t, listing: catalog.getListing(t.listingId), host: catalog.getHost(catalog.getListing(t.listingId)?.hostId ?? '') }))
     .filter((x) => x.listing),

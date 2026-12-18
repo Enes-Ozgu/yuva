@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { usePageParams } from '~/composables/usePageParams'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import UserAvatar from '~/components/atoms/UserAvatar.vue'
@@ -14,8 +14,10 @@ import { useCatalogStore } from '~/stores/catalog'
 import { useSearchStore } from '~/stores/search'
 import { useUiStore } from '~/stores/ui'
 import { useAuthStore } from '~/stores/auth'
-import { useUserDataStore } from '~/stores/user-data'
+import { useFavoritesStore } from '~/stores/favorites'
+import { useInboxStore } from '~/stores/inbox'
 import { usePageSeo } from '~/composables/usePageSeo'
+import { useAfterHydration } from '~/composables/useAfterHydration'
 import { ApiError } from '~/services/api'
 import { AMENITIES, AMENITY_GROUP_LABELS } from '~/constants/catalog'
 import { formatPrice, formatRating } from '#shared/utils/format'
@@ -31,7 +33,8 @@ const router = useRouter()
 const search = useSearchStore()
 const ui = useUiStore()
 const auth = useAuthStore()
-const data = useUserDataStore()
+const favorites = useFavoritesStore()
+const inbox = useInboxStore()
 
 const { data: roomData, status, error, refresh } = await useAsyncData(
   () => `room:${props.id}`,
@@ -78,13 +81,35 @@ usePageSeo({
   type: 'article',
 })
 
-onMounted(() => {
-  data.trackView(props.id)
+let active = true
+let viewToken = 0
+
+async function recordView(id: string): Promise<void> {
+  const token = ++viewToken
+  await auth.init()
+  if (!active || token !== viewToken || props.id !== id) return
+  const uid = auth.user?.id
+  if (!uid) return
+  await favorites.whenReady()
+  if (!active || token !== viewToken || props.id !== id || auth.user?.id !== uid) return
+  favorites.trackView(id)
+}
+
+onUnmounted(() => {
+  active = false
 })
+
+if (import.meta.client) {
+  useAfterHydration(() => {
+    if (!active) return
+    void recordView(props.id)
+  })
+}
+
 watch(
   () => props.id,
   (id) => {
-    if (import.meta.client) data.trackView(id)
+    if (import.meta.client) void recordView(id)
   },
 )
 
@@ -121,7 +146,7 @@ const breakdown = computed(() => (listing.value ? priceBreakdown(listing.value, 
 const contactHost = (): void => {
   ui.requireAuth(auth.isLoggedIn, () => {
     if (!listing.value) return
-    data.ensureConversation(listing.value.id, listing.value.hostId)
+    inbox.ensureConversation(listing.value.id, listing.value.hostId)
     void router.push({ name: 'inbox', query: { listing: listing.value.id } })
   })
 }

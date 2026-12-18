@@ -9,14 +9,14 @@ import AppIcon from '~/components/atoms/AppIcon.vue'
 import { useFormValidation, validationRules } from '~/composables/useFormValidation'
 import { useAuthStore, AuthError, DEMO_EMAIL, DEMO_PASSWORD } from '~/stores/auth'
 import { useUiStore } from '~/stores/ui'
-import { useUserDataStore } from '~/stores/user-data'
+import { useOrdersStore } from '~/stores/orders'
 
 const props = withDefaults(defineProps<{ open: boolean; inline?: boolean }>(), { inline: false })
 const emit = defineEmits<{ close: []; success: [] }>()
 
 const auth = useAuthStore()
 const ui = useUiStore()
-const data = useUserDataStore()
+const orders = useOrdersStore()
 
 type Step = 'email' | 'login' | 'signup'
 const step = ref<Step>('email')
@@ -125,7 +125,7 @@ async function run(fn: () => Promise<void>): Promise<void> {
   try {
     await new Promise((r) => setTimeout(r, 400))
     await fn()
-    if (auth.user?.email === DEMO_EMAIL) data.seedDemo()
+    if (auth.user?.email === DEMO_EMAIL) void orders.seedDemo().catch(() => undefined)
     ui.toast(`Hoş geldiniz, ${auth.user?.firstName}!`, 'success')
     emit('success')
     emit('close')
@@ -163,6 +163,15 @@ function demo(): void {
 
 const social = (name: string) =>
   ui.toast(`${name} ile giriş bu demoda devre dışı. Demo hesabı kullanın.`)
+
+async function forgotPassword(): Promise<void> {
+  try {
+    await auth.resetPassword(form.email)
+    ui.toast('Eğer bu e-posta adresine kayıtlı bir hesap varsa şifre sıfırlama bağlantısı gönderildi.', 'info')
+  } catch (e) {
+    ui.toast(e instanceof Error ? e.message : 'Şifre sıfırlama isteği gönderilemedi.', 'error')
+  }
+}
 </script>
 
 <template>
@@ -260,7 +269,7 @@ const social = (name: string) =>
         <button
           type="button"
           class="mt-4 text-sm font-semibold underline"
-          @click="ui.toast('Şifre sıfırlama bu demoda devre dışı.')"
+          @click="forgotPassword"
         >
           Şifrenizi mi unuttunuz?
         </button>

@@ -6,7 +6,7 @@ import AppIcon from '~/components/atoms/AppIcon.vue'
 import BaseModal from '~/components/molecules/BaseModal.vue'
 import ListingTile from '~/components/organisms/ListingTile.vue'
 import ListingsMap from '~/components/organisms/ListingsMap.vue'
-import { useUserDataStore } from '~/stores/user-data'
+import { useFavoritesStore } from '~/stores/favorites'
 import { useUiStore } from '~/stores/ui'
 import type { Listing } from '#shared/types'
 import { useCatalogStore } from '~/stores/catalog'
@@ -19,13 +19,13 @@ definePageMeta({ name: 'wishlist', middleware: 'auth', compactHeader: true, hide
 
 const props = usePageParams<{ id: string }>()
 const router = useRouter()
-const data = useUserDataStore()
+const favorites = useFavoritesStore()
 const ui = useUiStore()
 const isRecent = computed(() => props.id === 'recent')
-const wishlist = computed(() => data.wishlists.find((w) => w.id === props.id))
+const wishlist = computed(() => favorites.wishlists.find((w) => w.id === props.id))
 const title = computed(() => (isRecent.value ? 'Son görüntülenenler' : (wishlist.value?.name ?? '')))
 const listings = computed<Listing[]>(() =>
-  (isRecent.value ? data.recentlyViewed : (wishlist.value?.listingIds ?? [])).map((id) => catalog.getListing(id)).filter((l): l is Listing => !!l),
+  (isRecent.value ? favorites.recentlyViewed : (wishlist.value?.listingIds ?? [])).map((id) => catalog.getListing(id)).filter((l): l is Listing => !!l),
 )
 const activeId = ref<string | null>(null)
 const settings = ref(false)
@@ -37,12 +37,13 @@ const openSettings = (): void => {
   settings.value = true
 }
 const save = (): void => {
-  if (wishlist.value && name.value.trim()) data.renameWishlist(wishlist.value.id, name.value)
+  if (!favorites.ready) return
+  if (wishlist.value && name.value.trim()) favorites.renameWishlist(wishlist.value.id, name.value)
   settings.value = false
 }
 const remove = (): void => {
-  if (!wishlist.value) return
-  data.deleteWishlist(wishlist.value.id)
+  if (!favorites.ready || !wishlist.value) return
+  favorites.deleteWishlist(wishlist.value.id)
   ui.toast('Liste silindi')
   void router.replace({ name: 'wishlists' })
 }
@@ -69,7 +70,7 @@ const remove = (): void => {
     <section class="w-full px-6 py-8 md:px-10 lg:w-[58%]">
       <div class="mb-6 flex items-center justify-between">
         <button class="rounded-full p-2 hover:bg-soft" aria-label="Geri" @click="router.push('/wishlists')"><AppIcon name="ChevronLeft" /></button>
-        <button v-if="!isRecent" class="rounded-full p-2 hover:bg-soft" aria-label="Ayarlar" @click="openSettings"><AppIcon name="Ellipsis" /></button>
+        <button v-if="!isRecent" class="rounded-full p-2 hover:bg-soft disabled:opacity-40" :disabled="!favorites.ready" aria-label="Ayarlar" @click="openSettings"><AppIcon name="Ellipsis" /></button>
       </div>
       <h1 class="mb-8 text-[32px] font-semibold">{{ title }}</h1>
       <div v-if="listings.length" class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
@@ -77,9 +78,10 @@ const remove = (): void => {
           <ListingTile :listing="l" :active="activeId === l.id" @hover="activeId = $event" />
           <button
             v-if="!isRecent"
-            class="absolute top-3 left-3 grid h-8 w-8 place-items-center rounded-full bg-white/90 shadow hover:bg-white"
+            class="absolute top-3 left-3 grid h-8 w-8 place-items-center rounded-full bg-white/90 shadow hover:bg-white disabled:opacity-40"
+            :disabled="!favorites.ready"
             aria-label="Listeden çıkar"
-            @click="data.removeFromWishlist(props.id, l.id)"
+            @click="favorites.removeFromWishlist(props.id, l.id)"
           >
             <AppIcon name="X" :size="14" :stroke-width="2.5" />
           </button>
@@ -99,7 +101,7 @@ const remove = (): void => {
       <template #footer>
         <div class="flex justify-between">
           <button class="btn-ghost text-brand" @click="confirmDelete = true; settings = false">Bu listeyi sil</button>
-          <button class="rounded-lg bg-ink px-6 py-3 font-semibold text-white" @click="save">Kaydet</button>
+          <button class="rounded-lg bg-ink px-6 py-3 font-semibold text-white disabled:opacity-30" :disabled="!favorites.ready || !name.trim()" @click="save">Kaydet</button>
         </div>
       </template>
     </BaseModal>
@@ -108,7 +110,7 @@ const remove = (): void => {
       <template #footer>
         <div class="flex justify-between">
           <button class="btn-ghost" @click="confirmDelete = false">İptal</button>
-          <button class="rounded-lg bg-ink px-6 py-3 font-semibold text-white" @click="remove">Sil</button>
+          <button class="rounded-lg bg-ink px-6 py-3 font-semibold text-white disabled:opacity-30" :disabled="!favorites.ready" @click="remove">Sil</button>
         </div>
       </template>
     </BaseModal>

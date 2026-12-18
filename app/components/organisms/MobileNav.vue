@@ -4,12 +4,12 @@ import { useRoute } from 'vue-router'
 import { useWindowScroll } from '@vueuse/core'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import { useAuthStore } from '~/stores/auth'
-import { useUserDataStore } from '~/stores/user-data'
+import { useInboxStore } from '~/stores/inbox'
 import { useCartStore } from '~/stores/cart'
 
 const route = useRoute()
 const auth = useAuthStore()
-const data = useUserDataStore()
+const inbox = useInboxStore()
 const cart = useCartStore()
 const { y } = useWindowScroll()
 const hidden = ref(false)
@@ -22,7 +22,7 @@ const items = computed(() =>
         { to: '/wishlists', label: 'Favoriler', icon: 'Heart', match: ['wishlists', 'wishlist'] },
         { to: '/cart', label: 'Sepet', icon: 'ShoppingBag', match: ['cart'], badge: cart.count > 0 },
         { to: '/trips', label: 'Seyahatler', icon: 'Tent', match: ['trips', 'trip'] },
-        { to: '/inbox', label: 'Mesajlar', icon: 'MessageSquare', match: ['inbox'], badge: data.unreadCount > 0 },
+        { to: '/inbox', label: 'Mesajlar', icon: 'MessageSquare', match: ['inbox'], badge: inbox.unreadCount > 0 },
         { to: '/account-settings', label: 'Profil', icon: 'CircleUserRound', match: ['account'] },
       ]
     : [

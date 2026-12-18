@@ -6,7 +6,8 @@ import AppIcon from '~/components/atoms/AppIcon.vue'
 import BaseModal from '~/components/molecules/BaseModal.vue'
 import UserAvatar from '~/components/atoms/UserAvatar.vue'
 import ListingsMap from '~/components/organisms/ListingsMap.vue'
-import { useUserDataStore } from '~/stores/user-data'
+import { useOrdersStore } from '~/stores/orders'
+import { useInboxStore } from '~/stores/inbox'
 import { useUiStore } from '~/stores/ui'
 import { formatLong } from '#shared/utils/date'
 import { formatPrice, guestsLabel } from '#shared/utils/format'
@@ -21,9 +22,10 @@ definePageMeta({ name: 'trip', middleware: 'auth', compactHeader: true })
 const props = usePageParams<{ id: string }>()
 const route = useRoute()
 const router = useRouter()
-const data = useUserDataStore()
+const orders = useOrdersStore()
+const inbox = useInboxStore()
 const ui = useUiStore()
-const trip = computed(() => data.trips.find((t) => t.id === props.id))
+const trip = computed(() => orders.trips.find((t) => t.id === props.id))
 const listing = computed(() => (trip.value ? catalog.getListing(trip.value.listingId) : undefined))
 const host = computed(() => (listing.value ? catalog.getHost(listing.value.hostId) : undefined))
 const isNew = computed(() => route.query.new === '1')
@@ -31,13 +33,17 @@ const confirmCancel = ref(false)
 
 const message = (): void => {
   if (!listing.value) return
-  data.ensureConversation(listing.value.id, listing.value.hostId)
+  inbox.ensureConversation(listing.value.id, listing.value.hostId)
   void router.push({ name: 'inbox', query: { listing: listing.value.id } })
 }
-const cancel = (): void => {
-  data.cancelTrip(props.id)
-  confirmCancel.value = false
-  ui.toast('Rezervasyon iptal edildi')
+const cancel = async (): Promise<void> => {
+  try {
+    await orders.cancelTrip(props.id)
+    confirmCancel.value = false
+    ui.toast('Rezervasyon iptal edildi')
+  } catch {
+    if (!orders.syncError) ui.toast('Rezervasyon iptal edilemedi.', 'error')
+  }
 }
 </script>
 
