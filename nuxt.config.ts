@@ -83,6 +83,7 @@ export default defineNuxtConfig({
         storageBucket: '',
         messagingSenderId: '',
         appId: '',
+        useEmulator: '',
       },
     },
   },
