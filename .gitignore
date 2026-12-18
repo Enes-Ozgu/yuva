@@ -1,0 +1,16 @@
+node_modules
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
+.env
+*.local
+.DS_Store
+.denetim
+.claude/settings.local.json
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+*.log

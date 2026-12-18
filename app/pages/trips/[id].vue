@@ -1,0 +1,102 @@
+<script setup lang="ts">
+import { usePageParams } from '~/composables/usePageParams'
+import { computed, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import AppIcon from '~/components/atoms/AppIcon.vue'
+import BaseModal from '~/components/molecules/BaseModal.vue'
+import UserAvatar from '~/components/atoms/UserAvatar.vue'
+import ListingsMap from '~/components/organisms/ListingsMap.vue'
+import { useUserDataStore } from '~/stores/user-data'
+import { useUiStore } from '~/stores/ui'
+import { formatLong } from '#shared/utils/date'
+import { formatPrice, guestsLabel } from '#shared/utils/format'
+import { useCatalogStore } from '~/stores/catalog'
+
+const catalog = useCatalogStore()
+
+definePageMeta({ name: 'trip', requiresAuth: true, compactHeader: true })
+
+const props = usePageParams<{ id: string }>()
+const route = useRoute()
+const router = useRouter()
+const data = useUserDataStore()
+const ui = useUiStore()
+const trip = computed(() => data.trips.find((t) => t.id === props.id))
+const listing = computed(() => (trip.value ? catalog.getListing(trip.value.listingId) : undefined))
+const host = computed(() => (listing.value ? catalog.getHost(listing.value.hostId) : undefined))
+const isNew = computed(() => route.query.new === '1')
+const confirmCancel = ref(false)
+
+const message = (): void => {
+  if (!listing.value) return
+  data.ensureConversation(listing.value.id, listing.value.hostId)
+  void router.push({ name: 'inbox', query: { listing: listing.value.id } })
+}
+const cancel = (): void => {
+  data.cancelTrip(props.id)
+  confirmCancel.value = false
+  ui.toast('Rezervasyon iptal edildi')
+}
+</script>
+
+<template>
+  <div v-if="!trip || !listing || !host" class="container-narrow py-24 text-center">
+    <h1 class="text-2xl font-semibold">Rezervasyon bulunamadı</h1>
+    <RouterLink to="/trips" class="btn-outline mt-6">Seyahatlere dön</RouterLink>
+  </div>
+  <div v-else class="grid lg:grid-cols-[minmax(380px,560px)_1fr]">
+    <section class="px-6 py-8 md:px-10">
+      <button class="mb-4 rounded-full p-2 hover:bg-soft" aria-label="Geri" @click="router.push('/trips')"><AppIcon name="ChevronLeft" /></button>
+      <div v-if="isNew" class="mb-6 flex items-center gap-3 rounded-xl bg-emerald-50 p-4 text-emerald-800">
+        <AppIcon name="PartyPopper" /> <span><b>Rezervasyonunuz tamam!</b> {{ host.name }} ile iletişime geçebilirsiniz.</span>
+      </div>
+      <img :src="listing.images[0]" :alt="listing.title" class="aspect-[16/9] w-full rounded-xl object-cover" :class="trip.status === 'cancelled' && 'grayscale'" />
+      <h1 class="mt-6 text-[26px] font-semibold">{{ listing.city }} seyahatiniz</h1>
+      <p v-if="trip.status === 'cancelled'" class="mt-1 font-semibold text-brand">İptal edildi</p>
+
+      <div class="mt-6 grid grid-cols-2 divide-x divide-line rounded-xl border border-line">
+        <div class="p-4"><div class="font-semibold">Giriş</div><div class="text-sm">{{ formatLong(trip.checkIn) }}</div><div class="text-sm text-muted">15:00</div></div>
+        <div class="p-4"><div class="font-semibold">Çıkış</div><div class="text-sm">{{ formatLong(trip.checkOut) }}</div><div class="text-sm text-muted">11:00</div></div>
+      </div>
+
+      <div class="divide-y divide-line">
+        <button class="row" @click="message"><AppIcon name="MessageSquare" /> <span>Ev sahibine mesaj gönderin<small>{{ host.name }}</small></span></button>
+        <RouterLink :to="{ name: 'listing', params: { id: listing.id } }" class="row"><AppIcon name="House" /> <span>İlanı görüntüleyin<small>{{ listing.title }}</small></span></RouterLink>
+        <div class="row"><AppIcon name="Users" /> <span>Kimler geliyor<small>{{ guestsLabel(trip.guests) }}</small></span></div>
+        <div class="row"><AppIcon name="Hash" /> <span>Onay kodu<small class="font-mono">{{ trip.confirmationCode }}</small></span></div>
+        <div class="row"><AppIcon name="Receipt" /> <span>Ödenen toplam tutar<small>{{ formatPrice(trip.total) }}</small></span></div>
+        <div class="row"><AppIcon name="KeyRound" /> <span>Giriş talimatları<small>Akıllı kilit kodu girişten 24 saat önce paylaşılacak.</small></span></div>
+      </div>
+
+      <div class="mt-6 flex items-center gap-4 rounded-xl border border-line p-4">
+        <UserAvatar :src="host.avatar" :first-name="host.name" :size="48" :badge="host.isSuperhost" />
+        <div><div class="font-semibold">Ev sahibiniz {{ host.name }}</div><div class="text-sm text-muted">{{ host.yearsHosting }} yıldır ev sahibi</div></div>
+      </div>
+
+      <button v-if="trip.status === 'upcoming'" class="btn-outline mt-8 w-full" @click="confirmCancel = true">Rezervasyonu iptal et</button>
+    </section>
+    <aside class="sticky top-20 hidden h-[calc(100vh-80px)] lg:block">
+      <ListingsMap :listings="[listing]" single :zoom="12" />
+    </aside>
+
+    <BaseModal :open="confirmCancel" title="Rezervasyonu iptal et" size="sm" :full-on-mobile="false" @close="confirmCancel = false">
+      <p class="p-6 text-muted">İptal politikası kapsamında iade tutarı belirlenecektir. Devam etmek istiyor musunuz?</p>
+      <template #footer>
+        <div class="flex justify-between">
+          <button class="btn-ghost" @click="confirmCancel = false">Vazgeç</button>
+          <button class="rounded-lg bg-ink px-6 py-3 font-semibold text-white" @click="cancel">İptal et</button>
+        </div>
+      </template>
+    </BaseModal>
+  </div>
+</template>
+
+<style scoped>
+@reference '~/assets/css/main.css';
+.row {
+  @apply flex w-full items-center gap-4 py-5 text-left;
+}
+.row small {
+  @apply block text-sm text-muted;
+}
+</style>

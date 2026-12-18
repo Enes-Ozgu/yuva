@@ -1,0 +1,89 @@
+<script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
+import { themedPhoto } from '~/services/hydratePhotos'
+import { PLACEHOLDER } from '~/services/photos'
+import AppIcon from '~/components/atoms/AppIcon.vue'
+import { formatPrice } from '#shared/utils/format'
+import { useCatalogStore } from '~/stores/catalog'
+
+const catalog = useCatalogStore()
+
+definePageMeta({ name: 'host-landing', compactHeader: true, title: 'Ev sahibi olun' })
+
+const cities = [...new Set(catalog.listings.map((l) => l.city))]
+const city = ref(cities[0] ?? 'İstanbul')
+const nights = ref(7)
+const avgNight = computed(() => {
+  const ls = catalog.listings.filter((l) => l.city === city.value)
+  return ls.reduce((s, l) => s + l.pricePerNight, 0) / Math.max(1, ls.length)
+})
+const estimate = computed(() => Math.round(avgNight.value * nights.value))
+
+const faqs = [
+  ['Yerim Yuva için uygun mu?', 'Daireler, evler, odalar ve benzersiz mekanlar dahil hemen her tür alan ilan edilebilir.'],
+  ['Misafir ağırlamak zorunda mıyım?', 'Hayır. Takviminizi siz kontrol edersiniz; uygun olmadığınız tarihleri kapatabilirsiniz.'],
+  ['Yuva\'nın ev sahiplerinden aldığı ücretler nedir?', 'Bu demoda varsayımsal olarak her rezervasyondan %3 hizmet bedeli kesilir.'],
+  ['Misafirlerle nasıl iletişim kurarım?', 'Uygulama içi mesajlaşma ile rezervasyon öncesi ve sonrasında iletişimde kalırsınız.'],
+]
+const open = ref<number | null>(0)
+const hero = ref(PLACEHOLDER)
+onMounted(async () => {
+  hero.value = (await themedPhoto(['holiday villa terrace sea'])) ?? PLACEHOLDER
+})
+</script>
+
+<template>
+  <div>
+    <section class="container-narrow grid items-center gap-12 py-16 md:grid-cols-2">
+      <div class="text-center md:text-left">
+        <h1 class="text-5xl leading-tight font-bold">
+          Yerinizi Yuva'ya taşıyın.<br /><span class="text-brand">Kazanmaya başlayın.</span>
+        </h1>
+        <p class="mt-6 text-lg">
+          <b>{{ city }}</b> bölgesinde <b>{{ nights }} gece</b> için tahmini kazanç
+        </p>
+        <p class="mt-2 text-6xl font-bold">{{ formatPrice(estimate) }}</p>
+        <label class="mx-auto mt-8 block max-w-sm md:mx-0">
+          <input v-model.number="nights" type="range" min="1" max="30" class="w-full accent-ink" aria-label="Gece sayısı" />
+          <span class="text-sm text-muted">Ortalama {{ formatPrice(avgNight) }} gecelik fiyatla</span>
+        </label>
+        <select v-model="city" class="mt-6 rounded-full border border-line px-6 py-3 font-semibold outline-none">
+          <option v-for="c in cities" :key="c">{{ c }}</option>
+        </select>
+      </div>
+      <div class="overflow-hidden rounded-3xl">
+        <img :src="hero" alt="Tatil evi terası" class="aspect-square w-full object-cover" />
+      </div>
+    </section>
+
+    <section class="container-narrow py-16">
+      <h2 class="mb-10 text-center text-4xl font-bold">Yuva Kurulumu ile kolayca ilan verin</h2>
+      <div class="grid gap-8 md:grid-cols-3">
+        <div v-for="(s, i) in [
+          ['House', 'Yerinizi tanıtın', 'Konum, misafir sayısı ve temel bilgiler.'],
+          ['Camera', 'Öne çıkmasını sağlayın', 'Fotoğraf, başlık ve açıklama ekleyin.'],
+          ['Rocket', 'Bitirin ve yayınlayın', 'Fiyat belirleyin ve ilanınızı yayınlayın.'],
+        ]" :key="i" class="rounded-2xl bg-soft p-8">
+          <AppIcon :name="s[0]!" :size="36" :stroke-width="1.3" />
+          <h3 class="mt-6 text-lg font-semibold">{{ i + 1 }}. {{ s[1] }}</h3>
+          <p class="mt-2 text-muted">{{ s[2] }}</p>
+        </div>
+      </div>
+      <div class="mt-12 text-center">
+        <RouterLink to="/become-a-host" class="btn-brand gap-2"><AppIcon name="Plus" :size="18" /> Yuva Kurulumu</RouterLink>
+      </div>
+    </section>
+
+    <section class="container-narrow max-w-[760px]! py-16">
+      <h2 class="mb-8 text-4xl font-bold">Sıkça sorulan sorular</h2>
+      <div class="divide-y divide-line border-y border-line">
+        <div v-for="([q, a], i) in faqs" :key="q">
+          <button class="flex w-full items-center justify-between py-6 text-left text-lg font-semibold" :aria-expanded="open === i" @click="open = open === i ? null : i">
+            {{ q }} <AppIcon :name="open === i ? 'ChevronUp' : 'ChevronDown'" :size="20" />
+          </button>
+          <p v-if="open === i" class="pb-6 text-muted">{{ a }}</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
