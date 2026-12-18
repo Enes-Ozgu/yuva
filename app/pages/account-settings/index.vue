@@ -18,8 +18,8 @@ const cards = [
   { to: '/trips', icon: 'Luggage', title: 'Seyahatler', desc: 'Geçmiş ve yaklaşan rezervasyonlarınızı yönetin' },
   { to: '/host', icon: 'House', title: 'Ev sahipliği', desc: 'Yerinizi listeleyin ve ek gelir elde edin' },
 ]
-const logout = (): void => {
-  auth.logout()
+const logout = async (): Promise<void> => {
+  await auth.logout()
   ui.toast('Çıkış yapıldı')
   void router.push('/')
 }

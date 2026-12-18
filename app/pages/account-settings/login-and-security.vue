@@ -24,9 +24,13 @@ const savePw = (): void => {
   editingPw.value = false
   pw.value = { current: '', next: '', confirm: '' }
 }
-const resetAll = (): void => {
+const signOutDevice = async (): Promise<void> => {
+  await auth.logout()
+  void router.push('/')
+}
+const resetAll = async (): Promise<void> => {
   clearPersisted()
-  auth.logout()
+  await auth.logout()
   void router.push('/').then(() => location.reload())
 }
 </script>
@@ -56,7 +60,7 @@ const resetAll = (): void => {
     <h2 class="mt-10 text-[22px] font-semibold">Cihaz geçmişi</h2>
     <div class="flex items-center justify-between border-b border-line py-6">
       <div><div>{{ device }} · Tarayıcı</div><div class="text-sm text-muted">Oturum açık</div></div>
-      <button class="font-semibold underline" @click="auth.logout(); router.push('/')">Cihazdan çıkış yap</button>
+      <button class="font-semibold underline" @click="signOutDevice">Cihazdan çıkış yap</button>
     </div>
 
     <h2 class="mt-10 text-[22px] font-semibold">Hesap</h2>

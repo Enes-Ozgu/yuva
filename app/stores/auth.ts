@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
   updateProfile as fbUpdateProfile,
@@ -11,7 +12,10 @@ import {
 import { doc, getDoc, setDoc } from 'firebase/firestore'
 import type { User } from '#shared/types'
 import { usePersisted } from '~/composables/usePersisted'
+import { useAfterHydration } from '~/composables/useAfterHydration'
 import { useFirebase } from '~/composables/useFirebase'
+import { useUiStore } from './ui'
+import { formatFirestoreError } from '~/utils/firestore'
 import { uid } from '#shared/utils/random'
 
 interface StoredAccount {
@@ -78,6 +82,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   // ----- firebase modu -----
   const fbUser = ref<User | null>(null)
+  const syncError = ref<string | null>(null)
   /** Bu cihazda daha önce görülen e-postalar (Firebase e-posta numaralandırma koruması nedeniyle). */
   const knownEmails = usePersisted<string[]>('known-emails', [DEMO_EMAIL])
   /** Profil önbelleği — Firestore kapalı/erişilemez olsa bile profil düzenleme çalışır. */
@@ -104,7 +109,11 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       const snap = await getDoc(doc(firebase!.db, 'users', u.uid))
       if (snap.exists()) profile = { ...(snap.data() as User), id: u.uid }
+      syncError.value = null
     } catch (e) {
+      const msg = formatFirestoreError(e, 'Profil buluttan okunamadı; yerel önbellek kullanılıyor.')
+      syncError.value = msg
+      useUiStore().toast(msg, 'error')
       console.warn('[yuva] Firestore profili okunamadı, yerel önbellek kullanılıyor.', e)
     }
     if (!profile) {
@@ -113,7 +122,8 @@ export const useAuthStore = defineStore('auth', () => {
         email === DEMO_EMAIL
           ? demoProfile(u.uid)
           : { id: u.uid, firstName: first || email.split('@')[0] || 'Misafir', lastName: rest.join(' '), email, avatar: '', joinedYear: new Date().getFullYear(), isHost: false }
-      await saveProfile(profile)
+      // Çevrimdışıyken setDoc sonuçlanmayabileceği için init()'i bekletmeden arka planda yaz.
+      void saveProfile(profile)
     }
     profiles.value[u.uid] = profile
     if (!knownEmails.value.includes(email)) knownEmails.value.push(email)
@@ -125,28 +135,40 @@ export const useAuthStore = defineStore('auth', () => {
     if (!firebase) return
     try {
       await setDoc(doc(firebase.db, 'users', p.id), JSON.parse(JSON.stringify(p)), { merge: true })
+      syncError.value = null
     } catch (e) {
+      const msg = formatFirestoreError(e, 'Profil buluta kaydedilemedi; yerel kopya korundu.')
+      syncError.value = msg
+      useUiStore().toast(msg, 'error')
       console.warn('[yuva] Firestore profili yazılamadı.', e)
     }
   }
 
+  const ready = ref(false)
   let initPromise: Promise<void> | null = null
 
   /** Uygulama açılışında oturumu geri yükler; tek seferliktir, tekrar çağrılabilir. */
   function init(): Promise<void> {
+    if (import.meta.server) return Promise.resolve()
     if (initPromise) return initPromise
-    if (mode === 'local') {
-      initPromise = ensureDemoAccount()
-      return initPromise
-    }
     initPromise = new Promise<void>((resolve) => {
-      let first = true
-      onAuthStateChanged(firebase!.auth, async (u) => {
-        fbUser.value = u ? await loadProfile(u) : null
-        if (first) {
-          first = false
-          resolve()
+      useAfterHydration(() => {
+        if (mode === 'local') {
+          void ensureDemoAccount().finally(() => {
+            ready.value = true
+            resolve()
+          })
+          return
         }
+        let first = true
+        onAuthStateChanged(firebase!.auth, async (u) => {
+          fbUser.value = u ? await loadProfile(u) : null
+          if (first) {
+            first = false
+            ready.value = true
+            resolve()
+          }
+        })
       })
     })
     return initPromise
@@ -193,7 +215,7 @@ export const useAuthStore = defineStore('auth', () => {
       const cred = await createUserWithEmailAndPassword(firebase!.auth, key, data.password)
       await fbUpdateProfile(cred.user, { displayName: `${base.firstName} ${base.lastName}` })
       const profile: User = { id: cred.user.uid, ...base }
-      await saveProfile(profile)
+      void saveProfile(profile)
       if (!knownEmails.value.includes(key)) knownEmails.value.push(key)
       fbUser.value = profile
     } catch (e) {
@@ -215,13 +237,76 @@ export const useAuthStore = defineStore('auth', () => {
     void saveProfile(fbUser.value)
   }
 
-  function logout(): void {
-    if (mode === 'local') currentEmail.value = null
-    else {
-      fbUser.value = null
-      void signOut(firebase!.auth)
+  /**
+   * Şifre sıfırlama bağlantısı gönderir (yerel modda simüle eder).
+   * Güvenlik gereği hesabın var olup olmadığını açığa vurmaz.
+   */
+  async function resetPassword(email: string): Promise<void> {
+    const key = email.toLowerCase().trim()
+    if (!key || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(key)) {
+      throw new AuthError('Geçerli bir e-posta adresi girin.', 'INVALID')
+    }
+    if (mode === 'local') {
+      await new Promise((r) => setTimeout(r, 300))
+      return
+    }
+    try {
+      await sendPasswordResetEmail(firebase!.auth, key)
+    } catch (e) {
+      const code = errCode(e)
+      if (code === 'auth/user-not-found') return
+      if (code === 'auth/invalid-email') throw new AuthError('Geçerli bir e-posta adresi girin.', 'INVALID')
+      if (code === 'auth/too-many-requests' || code === 'auth/network-request-failed') {
+        throw new AuthError(fbMessage(code), 'OTHER')
+      }
     }
   }
 
-  return { mode, user, isLoggedIn, emailExists, init, ensureDemoAccount, login, signup, updateProfile, logout }
+  const beforeLogoutHooks = new Set<() => Promise<void>>()
+
+  /** Çıkış yapılmadan önce bekleyen yazmaları tamamlamak için kanca kaydeder. */
+  function onBeforeLogout(fn: () => Promise<void>): () => void {
+    beforeLogoutHooks.add(fn)
+    return () => {
+      beforeLogoutHooks.delete(fn)
+    }
+  }
+
+  async function logout(): Promise<void> {
+    if (beforeLogoutHooks.size > 0) {
+      const tasks = [...beforeLogoutHooks].map((fn) => fn().catch(() => undefined))
+      let timer: ReturnType<typeof setTimeout> | undefined
+      await Promise.race([
+        Promise.allSettled(tasks),
+        new Promise<void>((resolve) => {
+          timer = setTimeout(resolve, 2000)
+        }),
+      ])
+      if (timer !== undefined) clearTimeout(timer)
+    }
+
+    if (mode === 'local') {
+      currentEmail.value = null
+    } else {
+      fbUser.value = null
+      await signOut(firebase!.auth)
+    }
+  }
+
+  return {
+    mode,
+    user,
+    isLoggedIn,
+    ready,
+    syncError,
+    emailExists,
+    init,
+    ensureDemoAccount,
+    login,
+    signup,
+    resetPassword,
+    updateProfile,
+    onBeforeLogout,
+    logout,
+  }
 })
