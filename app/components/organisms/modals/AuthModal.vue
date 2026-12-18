@@ -90,8 +90,14 @@ watch(
   },
 )
 
+let preserveNextError = false
+
 watch(step, () => {
-  submitError.value = ''
+  if (preserveNextError) {
+    preserveNextError = false
+  } else {
+    submitError.value = ''
+  }
   validation.reset()
 })
 
@@ -126,7 +132,12 @@ const title = computed(
 function continueEmail(): void {
   submitError.value = ''
   if (!validation.validate(['email'])) return
-  step.value = auth.emailExists(form.email) ? 'login' : 'signup'
+  step.value = auth.mode === 'firebase' || auth.emailExists(form.email) ? 'login' : 'signup'
+}
+
+function switchStep(next: 'login' | 'signup'): void {
+  form.password = ''
+  step.value = next
 }
 
 async function run(fn: () => Promise<void>): Promise<void> {
@@ -142,7 +153,10 @@ async function run(fn: () => Promise<void>): Promise<void> {
     ui.flushPending()
   } catch (e) {
     submitError.value = e instanceof Error ? e.message : 'Bir hata oluştu.'
-    if (e instanceof AuthError && e.code === 'EXISTS') step.value = 'login'
+    if (e instanceof AuthError && e.code === 'EXISTS' && step.value !== 'login') {
+      preserveNextError = true
+      step.value = 'login'
+    }
   } finally {
     loading.value = false
   }
@@ -275,13 +289,22 @@ const social = (name: string) =>
           <BaseSpinner v-if="loading" size="sm" />
           <span v-else>Giriş yap</span>
         </button>
-        <button
-          type="button"
-          class="mt-4 text-sm font-semibold underline"
-          @click="goAuthPage('forgot-password', form.email ? { email: form.email } : {})"
-        >
-          Şifrenizi mi unuttunuz?
-        </button>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            class="text-sm font-semibold underline"
+            @click="goAuthPage('forgot-password', form.email ? { email: form.email } : {})"
+          >
+            Şifrenizi mi unuttunuz?
+          </button>
+          <button
+            type="button"
+            class="text-sm font-semibold underline"
+            @click="switchStep('signup')"
+          >
+            Hesabınız yok mu? Kaydolun
+          </button>
+        </div>
       </form>
 
       <!-- STEP: SIGNUP -->
@@ -372,6 +395,13 @@ const social = (name: string) =>
         <button type="submit" class="btn-brand w-full" :disabled="loading || !signupValid">
           <BaseSpinner v-if="loading" size="sm" />
           <span v-else>Kabul et ve devam et</span>
+        </button>
+        <button
+          type="button"
+          class="text-sm font-semibold underline"
+          @click="switchStep('login')"
+        >
+          Zaten hesabınız var mı? Giriş yapın
         </button>
       </form>
     </div>
