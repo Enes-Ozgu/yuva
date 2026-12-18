@@ -349,3 +349,47 @@ export interface ExperienceCartItem {
 }
 
 export type CartItem = StayCartItem | ExperienceCartItem
+
+// ---------- Kampanya, banner ve Express API zarf tipleri ----------
+
+export interface Campaign {
+  slug: string
+  title: string
+  subtitle: string
+  description: string
+  /** 0 ile 1 arasında indirim oranı (ör. 0.15 = %15) */
+  discountRate: number
+  icon: string
+  category: CategoryKey | null
+  cities: string[]
+}
+
+export interface Banner {
+  id: string
+  title: string
+  text: string
+  cta: string
+  to: string
+  icon: string
+}
+
+export interface PaginationMeta {
+  page: number
+  limit: number
+  total: number
+  totalPages: number
+}
+
+export interface ApiResponse<T> {
+  data: T
+  meta?: PaginationMeta
+}
+
+export type ApiErrorCode = 'BAD_REQUEST' | 'NOT_FOUND' | 'INTERNAL'
+
+export interface ApiErrorBody {
+  error: {
+    code: ApiErrorCode
+    message: string
+  }
+}
