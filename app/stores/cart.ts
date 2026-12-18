@@ -1,16 +1,34 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import type { CartItem, CartLine, ExperienceBooking, GuestCounts, ID, Order, Trip } from '#shared/types'
+import type {
+  CartItem,
+  CartLine,
+  CheckInPreference,
+  ExperienceBooking,
+  GuestCounts,
+  ID,
+  Order,
+  OrderAddressSnapshot,
+  Trip,
+} from '#shared/types'
 import { useUserDoc } from '~/composables/useUserDoc'
 import { useAuthStore } from './auth'
 import { useCatalogStore } from './catalog'
 import { useOrdersStore } from './orders'
-import { priceBreakdown } from '~/utils/pricing'
+import { priceBreakdown, isListingEligibleForCampaign } from '~/utils/pricing'
 import { nightsBetween, overlaps, today, formatRange, formatShort } from '#shared/utils/date'
 import { guestsLabel } from '#shared/utils/format'
 import { uid } from '#shared/utils/random'
 
 export type { CartLine }
+
+export interface CheckoutOptions {
+  addressId?: ID
+  addressSnapshot?: OrderAddressSnapshot
+  checkInPreference?: CheckInPreference
+  cardLast4?: string
+  messageToHost?: string
+}
 
 interface CartDoc {
   items: CartItem[]
@@ -75,7 +93,8 @@ export const useCartStore = defineStore('cart', () => {
       if (item.kind === 'stay') {
         const l = catalog.getListing(item.listingId)
         if (!l) return []
-        const b = priceBreakdown(l, item.checkIn, item.checkOut)
+        const campaign = item.campaignSlug ? catalog.getCampaign(item.campaignSlug) : undefined
+        const b = priceBreakdown(l, item.checkIn, item.checkOut, campaign)
         let problem: string | null = null
         if (item.checkIn < today()) problem = 'Giriş tarihi geçmiş — lütfen tarihleri güncelleyin.'
         else if (overlaps(item.checkIn, item.checkOut, l.bookedRanges)) problem = 'Bu tarihler artık müsait değil.'
@@ -87,7 +106,13 @@ export const useCartStore = defineStore('cart', () => {
             image: l.images[0] ?? '',
             detail: `${formatRange(item.checkIn, item.checkOut)} · ${b?.nights ?? 0} gece · ${guestsLabel(item.guests)}`,
             total: b?.total ?? 0,
-            to: { name: 'listing', params: { id: l.id } },
+            campaignDiscount: b?.campaignDiscount || undefined,
+            campaignTitle: b?.campaignTitle,
+            to: {
+              name: 'listing',
+              params: { id: l.id },
+              ...(item.campaignSlug ? { query: { campaign: item.campaignSlug } } : {}),
+            },
             problem,
           },
         ]
@@ -116,14 +141,39 @@ export const useCartStore = defineStore('cart', () => {
   const hasListing = (listingId: ID): boolean => items.value.some((i) => i.kind === 'stay' && i.listingId === listingId)
 
   // ---------- ACTIONS ----------
-  function addStay(input: { listingId: ID; checkIn: string; checkOut: string; guests: GuestCounts }): void {
+  function addStay(input: {
+    listingId: ID
+    checkIn: string
+    checkOut: string
+    guests: GuestCounts
+    campaignSlug?: string
+  }): void {
     const listing = catalog.getListing(input.listingId)
     if (!listing) throw new Error('İlan bulunamadı.')
     if (nightsBetween(input.checkIn, input.checkOut) < 1) throw new Error('Lütfen giriş ve çıkış tarihi seçin.')
     if (overlaps(input.checkIn, input.checkOut, listing.bookedRanges)) throw new Error('Seçtiğiniz tarihler müsait değil.')
+    const campaign = input.campaignSlug ? catalog.getCampaign(input.campaignSlug) : undefined
+    const validCampaignSlug = campaign && isListingEligibleForCampaign(listing, campaign) ? campaign.slug : undefined
     const existing = items.value.find((i) => i.kind === 'stay' && i.listingId === input.listingId)
-    if (existing && existing.kind === 'stay') Object.assign(existing, { ...input, guests: { ...input.guests } })
-    else items.value.unshift({ id: uid('ci'), kind: 'stay', ...input, guests: { ...input.guests }, addedAt: new Date().toISOString() })
+    if (existing && existing.kind === 'stay') {
+      Object.assign(existing, {
+        checkIn: input.checkIn,
+        checkOut: input.checkOut,
+        guests: { ...input.guests },
+        campaignSlug: validCampaignSlug,
+      })
+    } else {
+      items.value.unshift({
+        id: uid('ci'),
+        kind: 'stay',
+        listingId: input.listingId,
+        checkIn: input.checkIn,
+        checkOut: input.checkOut,
+        guests: { ...input.guests },
+        ...(validCampaignSlug ? { campaignSlug: validCampaignSlug } : {}),
+        addedAt: new Date().toISOString(),
+      })
+    }
   }
 
   function addExperience(input: { experienceId: ID; date: string; time: string; guests: number }): void {
@@ -153,9 +203,21 @@ export const useCartStore = defineStore('cart', () => {
    * Sepetteki her kalemi tek `writeBatch` ile siparişe dönüştürür.
    * Yazma başarısızsa sepet boşaltılmaz ve hata fırlatılır.
    */
-  async function checkout(messageToHost?: string): Promise<{ trips: Trip[]; bookings: ExperienceBooking[] }> {
+  async function checkout(
+    input?: string | CheckoutOptions,
+  ): Promise<{ checkoutId: ID; trips: Trip[]; bookings: ExperienceBooking[] }> {
     if (!auth.user) throw new Error('AUTH_REQUIRED')
     if (hasProblems.value) throw new Error('Sepette güncellenmesi gereken kalemler var.')
+
+    const opts: CheckoutOptions = typeof input === 'string' ? { messageToHost: input } : (input ?? {})
+    const checkoutId = uid('chk')
+    const sharedMeta = {
+      checkoutId,
+      addressId: opts.addressId,
+      addressSnapshot: opts.addressSnapshot,
+      checkInPreference: opts.checkInPreference,
+      cardLast4: opts.cardLast4,
+    }
 
     const ordersStore = useOrdersStore()
     const newOrders: Order[] = lines.value.map((line) => {
@@ -167,7 +229,9 @@ export const useCartStore = defineStore('cart', () => {
           checkOut: it.checkOut,
           guests: it.guests,
           total: line.total,
-          messageToHost,
+          messageToHost: opts.messageToHost,
+          campaignSlug: it.campaignSlug,
+          ...sharedMeta,
         })
       }
       return ordersStore.buildExperienceOrder({
@@ -176,12 +240,13 @@ export const useCartStore = defineStore('cart', () => {
         time: it.time,
         guests: it.guests,
         total: line.total,
+        ...sharedMeta,
       })
     })
 
     const result = await ordersStore.commitBatch(newOrders)
     clear()
-    return result
+    return { checkoutId, ...result }
   }
 
   return {

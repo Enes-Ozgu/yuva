@@ -2,11 +2,13 @@ import { defineStore } from 'pinia'
 import { computed } from 'vue'
 import { doc, writeBatch } from 'firebase/firestore'
 import type {
+  CheckInPreference,
   ExperienceBooking,
   ExperienceOrder,
   GuestCounts,
   ID,
   Order,
+  OrderAddressSnapshot,
   StayOrder,
   Trip,
 } from '#shared/types'
@@ -21,16 +23,25 @@ import { useCatalogStore } from './catalog'
 import { useInboxStore } from './inbox'
 import { useUiStore } from './ui'
 
-export interface BookStayInput {
+export interface OrderCheckoutMeta {
+  checkoutId?: ID
+  addressId?: ID
+  addressSnapshot?: OrderAddressSnapshot
+  checkInPreference?: CheckInPreference
+  cardLast4?: string
+}
+
+export interface BookStayInput extends OrderCheckoutMeta {
   listingId: ID
   checkIn: string
   checkOut: string
   guests: GuestCounts
   total: number
   messageToHost?: string
+  campaignSlug?: string
 }
 
-export interface BookExperienceInput {
+export interface BookExperienceInput extends OrderCheckoutMeta {
   experienceId: ID
   date: string
   time: string
@@ -116,6 +127,12 @@ export const useOrdersStore = defineStore('orders', () => {
       createdAt: new Date().toISOString(),
       confirmationCode: confirmationCode(),
       ...(input.messageToHost ? { messageToHost: input.messageToHost } : {}),
+      ...(input.campaignSlug ? { campaignSlug: input.campaignSlug } : {}),
+      ...(input.checkoutId ? { checkoutId: input.checkoutId } : {}),
+      ...(input.addressId ? { addressId: input.addressId } : {}),
+      ...(input.addressSnapshot ? { addressSnapshot: { ...input.addressSnapshot } } : {}),
+      ...(input.checkInPreference ? { checkInPreference: { ...input.checkInPreference } } : {}),
+      ...(input.cardLast4 ? { cardLast4: input.cardLast4 } : {}),
     }
   }
 
@@ -133,7 +150,16 @@ export const useOrdersStore = defineStore('orders', () => {
       status: 'confirmed',
       createdAt: new Date().toISOString(),
       confirmationCode: confirmationCode(),
+      ...(input.checkoutId ? { checkoutId: input.checkoutId } : {}),
+      ...(input.addressId ? { addressId: input.addressId } : {}),
+      ...(input.addressSnapshot ? { addressSnapshot: { ...input.addressSnapshot } } : {}),
+      ...(input.checkInPreference ? { checkInPreference: { ...input.checkInPreference } } : {}),
+      ...(input.cardLast4 ? { cardLast4: input.cardLast4 } : {}),
     }
+  }
+
+  function getByCheckoutId(checkoutId: ID): Order[] {
+    return orders.value.filter((o) => o.checkoutId === checkoutId)
   }
 
   function notifyOrderBooked(order: Order): void {
@@ -276,6 +302,8 @@ export const useOrdersStore = defineStore('orders', () => {
     experienceBookings,
     ready,
     syncError,
+    whenReady,
+    getByCheckoutId,
     buildStayOrder,
     buildExperienceOrder,
     commitBatch,

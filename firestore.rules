@@ -37,7 +37,27 @@ service cloud.firestore {
       allow read, write: if isOwner(uid);
     }
 
-    // Siparişler: sahibi okur; oluştururken uid, total >= 0, status == 'confirmed';
+    function validOrderCheckoutFields(data) {
+      return !('cardNumber' in data)
+        && !('cvv' in data)
+        && !('cardExpiry' in data)
+        && (!('checkoutId' in data) || (data.checkoutId is string && data.checkoutId.size() > 0))
+        && (!('addressId' in data) || (data.addressId is string && data.addressId.size() > 0))
+        && (!('addressSnapshot' in data) || (
+          data.addressSnapshot is map
+          && data.addressSnapshot.fullName is string
+          && data.addressSnapshot.city is string
+          && data.addressSnapshot.line is string
+        ))
+        && (!('checkInPreference' in data) || (
+          data.checkInPreference is map
+          && data.checkInPreference.method in ['smart-lock', 'host-greets', 'reception']
+          && data.checkInPreference.arrivalWindow is string
+        ))
+        && (!('cardLast4' in data) || (data.cardLast4 is string && data.cardLast4.matches('^[0-9]{4}$')));
+    }
+
+    // Siparişler: sahibi okur; oluştururken uid, total >= 0, status == 'confirmed' ve ödeme alan doğrulaması;
     // güncellemede yalnızca status -> 'cancelled'; silme yok
     match /orders/{orderId} {
       allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
@@ -45,7 +65,8 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.total is number
         && request.resource.data.total >= 0
-        && request.resource.data.status == 'confirmed';
+        && request.resource.data.status == 'confirmed'
+        && validOrderCheckoutFields(request.resource.data);
       allow update: if isSignedIn()
         && resource.data.uid == request.auth.uid
         && request.resource.data.uid == resource.data.uid
