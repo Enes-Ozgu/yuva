@@ -1,0 +1,82 @@
+[
+  {
+    "key": "icons",
+    "label": "İkonik",
+    "icon": "Crown"
+  },
+  {
+    "key": "trending",
+    "label": "Trend",
+    "icon": "Flame"
+  },
+  {
+    "key": "amazing-views",
+    "label": "Muhteşem manzara",
+    "icon": "Mountain"
+  },
+  {
+    "key": "beach",
+    "label": "Sahil",
+    "icon": "Waves"
+  },
+  {
+    "key": "pools",
+    "label": "Harika havuzlar",
+    "icon": "WavesLadder"
+  },
+  {
+    "key": "cabins",
+    "label": "Kulübeler",
+    "icon": "TreePine"
+  },
+  {
+    "key": "countryside",
+    "label": "Kırsal",
+    "icon": "Tractor"
+  },
+  {
+    "key": "tiny-homes",
+    "label": "Mini evler",
+    "icon": "House"
+  },
+  {
+    "key": "lakefront",
+    "label": "Göl kenarı",
+    "icon": "Sailboat"
+  },
+  {
+    "key": "design",
+    "label": "Tasarım",
+    "icon": "Gem"
+  },
+  {
+    "key": "omg",
+    "label": "İnanılmaz!",
+    "icon": "Sparkles"
+  },
+  {
+    "key": "castles",
+    "label": "Şatolar",
+    "icon": "Castle"
+  },
+  {
+    "key": "skiing",
+    "label": "Kayak",
+    "icon": "MountainSnow"
+  },
+  {
+    "key": "tropical",
+    "label": "Tropik",
+    "icon": "Palmtree"
+  },
+  {
+    "key": "camping",
+    "label": "Kamp",
+    "icon": "Tent"
+  },
+  {
+    "key": "mansions",
+    "label": "Malikaneler",
+    "icon": "Landmark"
+  }
+]

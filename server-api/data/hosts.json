@@ -1,0 +1,313 @@
+[
+  {
+    "id": "h1",
+    "name": "Elif",
+    "avatar": "https://i.pravatar.cc/150?img=4",
+    "joinedYear": 2020,
+    "isSuperhost": true,
+    "responseRate": 95,
+    "responseTime": "bir gün içinde",
+    "languages": [
+      "Almanca",
+      "Türkçe"
+    ],
+    "bio": "Merhaba, ben Elif! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 170,
+    "rating": 4.99,
+    "yearsHosting": 6,
+    "work": "Fotoğrafçı",
+    "livesIn": "İstanbul"
+  },
+  {
+    "id": "h2",
+    "name": "Mert",
+    "avatar": "https://i.pravatar.cc/150?img=5",
+    "joinedYear": 2014,
+    "isSuperhost": false,
+    "responseRate": 97,
+    "responseTime": "birkaç saat içinde",
+    "languages": [
+      "Türkçe"
+    ],
+    "bio": "Merhaba, ben Mert! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 306,
+    "rating": 4.63,
+    "yearsHosting": 12,
+    "work": "Şef",
+    "livesIn": "Bodrum"
+  },
+  {
+    "id": "h3",
+    "name": "Zeynep",
+    "avatar": "https://i.pravatar.cc/150?img=6",
+    "joinedYear": 2018,
+    "isSuperhost": true,
+    "responseRate": 91,
+    "responseTime": "bir gün içinde",
+    "languages": [
+      "Türkçe",
+      "Fransızca",
+      "İngilizce"
+    ],
+    "bio": "Merhaba, ben Zeynep! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 179,
+    "rating": 4.8,
+    "yearsHosting": 8,
+    "work": "Öğretmen",
+    "livesIn": "Kaş"
+  },
+  {
+    "id": "h4",
+    "name": "Can",
+    "avatar": "https://i.pravatar.cc/150?img=7",
+    "joinedYear": 2015,
+    "isSuperhost": false,
+    "responseRate": 94,
+    "responseTime": "bir gün içinde",
+    "languages": [
+      "Almanca"
+    ],
+    "bio": "Merhaba, ben Can! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 150,
+    "rating": 4.82,
+    "yearsHosting": 11,
+    "work": "Yazılım geliştirici",
+    "livesIn": "Kapadokya"
+  },
+  {
+    "id": "h5",
+    "name": "Ayşe",
+    "avatar": "https://i.pravatar.cc/150?img=8",
+    "joinedYear": 2014,
+    "isSuperhost": true,
+    "responseRate": 96,
+    "responseTime": "birkaç saat içinde",
+    "languages": [
+      "Türkçe",
+      "İngilizce",
+      "İtalyanca"
+    ],
+    "bio": "Merhaba, ben Ayşe! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 98,
+    "rating": 4.99,
+    "yearsHosting": 12,
+    "work": "Yazılım geliştirici",
+    "livesIn": "Uludağ"
+  },
+  {
+    "id": "h6",
+    "name": "Burak",
+    "avatar": "https://i.pravatar.cc/150?img=9",
+    "joinedYear": 2020,
+    "isSuperhost": true,
+    "responseRate": 95,
+    "responseTime": "bir saat içinde",
+    "languages": [
+      "Yunanca",
+      "Türkçe",
+      "İspanyolca"
+    ],
+    "bio": "Merhaba, ben Burak! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 485,
+    "rating": 4.7,
+    "yearsHosting": 6,
+    "work": "Öğretmen",
+    "livesIn": "Rize"
+  },
+  {
+    "id": "h7",
+    "name": "Deniz",
+    "avatar": "https://i.pravatar.cc/150?img=10",
+    "joinedYear": 2023,
+    "isSuperhost": true,
+    "responseRate": 93,
+    "responseTime": "bir saat içinde",
+    "languages": [
+      "Türkçe",
+      "Yunanca",
+      "Fransızca"
+    ],
+    "bio": "Merhaba, ben Deniz! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 407,
+    "rating": 4.8,
+    "yearsHosting": 3,
+    "work": "Seyahat yazarı",
+    "livesIn": "Sapanca"
+  },
+  {
+    "id": "h8",
+    "name": "Ece",
+    "avatar": "https://i.pravatar.cc/150?img=11",
+    "joinedYear": 2012,
+    "isSuperhost": true,
+    "responseRate": 97,
+    "responseTime": "birkaç saat içinde",
+    "languages": [
+      "İspanyolca",
+      "İtalyanca",
+      "Fransızca"
+    ],
+    "bio": "Merhaba, ben Ece! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 176,
+    "rating": 4.64,
+    "yearsHosting": 14,
+    "work": "Seyahat yazarı",
+    "livesIn": "Alaçatı"
+  },
+  {
+    "id": "h9",
+    "name": "Kerem",
+    "avatar": "https://i.pravatar.cc/150?img=12",
+    "joinedYear": 2017,
+    "isSuperhost": true,
+    "responseRate": 99,
+    "responseTime": "bir gün içinde",
+    "languages": [
+      "Fransızca",
+      "İngilizce"
+    ],
+    "bio": "Merhaba, ben Kerem! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 384,
+    "rating": 4.75,
+    "yearsHosting": 9,
+    "work": "Şef",
+    "livesIn": "Fethiye"
+  },
+  {
+    "id": "h10",
+    "name": "Selin",
+    "avatar": "https://i.pravatar.cc/150?img=13",
+    "joinedYear": 2019,
+    "isSuperhost": false,
+    "responseRate": 100,
+    "responseTime": "birkaç saat içinde",
+    "languages": [
+      "Türkçe",
+      "İspanyolca",
+      "Almanca"
+    ],
+    "bio": "Merhaba, ben Selin! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 614,
+    "rating": 4.76,
+    "yearsHosting": 7,
+    "work": "Yazılım geliştirici",
+    "livesIn": "İstanbul"
+  },
+  {
+    "id": "h11",
+    "name": "Luca",
+    "avatar": "https://i.pravatar.cc/150?img=14",
+    "joinedYear": 2023,
+    "isSuperhost": false,
+    "responseRate": 90,
+    "responseTime": "bir gün içinde",
+    "languages": [
+      "Almanca",
+      "Türkçe",
+      "İtalyanca"
+    ],
+    "bio": "Merhaba, ben Luca! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 275,
+    "rating": 4.64,
+    "yearsHosting": 3,
+    "work": "Şef",
+    "livesIn": "Toskana"
+  },
+  {
+    "id": "h12",
+    "name": "Camille",
+    "avatar": "https://i.pravatar.cc/150?img=15",
+    "joinedYear": 2022,
+    "isSuperhost": true,
+    "responseRate": 96,
+    "responseTime": "bir saat içinde",
+    "languages": [
+      "İspanyolca",
+      "İtalyanca"
+    ],
+    "bio": "Merhaba, ben Camille! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 871,
+    "rating": 4.68,
+    "yearsHosting": 4,
+    "work": "Fotoğrafçı",
+    "livesIn": "Paris"
+  },
+  {
+    "id": "h13",
+    "name": "Nikos",
+    "avatar": "https://i.pravatar.cc/150?img=16",
+    "joinedYear": 2014,
+    "isSuperhost": false,
+    "responseRate": 93,
+    "responseTime": "bir saat içinde",
+    "languages": [
+      "İngilizce",
+      "İtalyanca",
+      "Fransızca"
+    ],
+    "bio": "Merhaba, ben Nikos! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 749,
+    "rating": 4.76,
+    "yearsHosting": 12,
+    "work": "Fotoğrafçı",
+    "livesIn": "Santorini"
+  },
+  {
+    "id": "h14",
+    "name": "Made",
+    "avatar": "https://i.pravatar.cc/150?img=17",
+    "joinedYear": 2020,
+    "isSuperhost": true,
+    "responseRate": 97,
+    "responseTime": "bir saat içinde",
+    "languages": [
+      "İngilizce",
+      "Fransızca",
+      "Yunanca"
+    ],
+    "bio": "Merhaba, ben Made! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 560,
+    "rating": 4.64,
+    "yearsHosting": 6,
+    "work": "Öğretmen",
+    "livesIn": "Bali"
+  },
+  {
+    "id": "h15",
+    "name": "Anna",
+    "avatar": "https://i.pravatar.cc/150?img=18",
+    "joinedYear": 2022,
+    "isSuperhost": true,
+    "responseRate": 97,
+    "responseTime": "bir gün içinde",
+    "languages": [
+      "İtalyanca"
+    ],
+    "bio": "Merhaba, ben Anna! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 459,
+    "rating": 4.75,
+    "yearsHosting": 4,
+    "work": "Mimar",
+    "livesIn": "Zermatt"
+  },
+  {
+    "id": "h16",
+    "name": "Diego",
+    "avatar": "https://i.pravatar.cc/150?img=19",
+    "joinedYear": 2018,
+    "isSuperhost": true,
+    "responseRate": 98,
+    "responseTime": "bir saat içinde",
+    "languages": [
+      "İngilizce",
+      "Türkçe",
+      "Fransızca"
+    ],
+    "bio": "Merhaba, ben Diego! Misafirlerimi ağırlamayı ve onlara bölgenin saklı köşelerini göstermeyi seviyorum. Konaklamanız boyunca her ihtiyacınızda bana ulaşabilirsiniz.",
+    "reviewsCount": 55,
+    "rating": 4.6,
+    "yearsHosting": 8,
+    "work": "Fotoğrafçı",
+    "livesIn": "Tulum"
+  }
+]

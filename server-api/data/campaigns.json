@@ -1,0 +1,85 @@
+[
+  {
+    "slug": "ege-erken-rezervasyon",
+    "title": "Ege & Akdeniz Erken Rezervasyon",
+    "subtitle": "Yaz tatilini şimdiden planla, %15 avantaj yakala",
+    "description": "Bodrum, Kaş, Alaçatı ve Fethiye kıyılarındaki seçili sahil evlerinde erken rezervasyona özel %15 indirim fırsatı.",
+    "discountRate": 0.15,
+    "icon": "Sun",
+    "category": "beach",
+    "cities": [
+      "Bodrum",
+      "Kaş",
+      "Alaçatı",
+      "Fethiye"
+    ]
+  },
+  {
+    "slug": "kis-kayak-kacamagi",
+    "title": "Kış ve Kayak Kaçamağı",
+    "subtitle": "Pistlere sıfır şömineli dağ evlerinde %20 indirim",
+    "description": "Uludağ ve Zermatt pistlerine yürüme mesafesindeki şömineli dağ evleri ve ahşap şalelerde sezon indirimi.",
+    "discountRate": 0.2,
+    "icon": "MountainSnow",
+    "category": "skiing",
+    "cities": [
+      "Uludağ",
+      "Zermatt"
+    ]
+  },
+  {
+    "slug": "doga-ve-gol-huzuru",
+    "title": "Doğa ve Göl Kenarı Huzuru",
+    "subtitle": "Hafta sonu orman ve yayla kaçamaklarında %12 fırsat",
+    "description": "Sapanca göl kenarı bungalovları ve Rize yayla evlerinde şehirden uzak, doğayla baş başa konaklama.",
+    "discountRate": 0.12,
+    "icon": "TreePine",
+    "category": "cabins",
+    "cities": [
+      "Sapanca",
+      "Rize"
+    ]
+  },
+  {
+    "slug": "kapadokya-balon-sezonu",
+    "title": "Kapadokya Balon Sezonu",
+    "subtitle": "Mağara oteller ve teraslı taş evlerde %18 indirim",
+    "description": "Gün doğumunda peri bacalarını ve sıcak hava balonlarını terasınızdan izleyin; seçili Kapadokya evlerinde özel fiyatlar.",
+    "discountRate": 0.18,
+    "icon": "Sparkles",
+    "category": "omg",
+    "cities": [
+      "Kapadokya"
+    ]
+  },
+  {
+    "slug": "avrupa-kultur-rotasi",
+    "title": "Avrupa Kültür ve Tasarım Durakları",
+    "subtitle": "Paris, Toskana, Loire ve Santorini seçkisinde %10 indirim",
+    "description": "Tarihi sokaklar, şatolar ve Akdeniz manzaralarıyla Avrupa’nın en sevilen duraklarında unutulmaz konaklamalar.",
+    "discountRate": 0.1,
+    "icon": "Landmark",
+    "category": null,
+    "cities": [
+      "Paris",
+      "Toskana",
+      "Loire",
+      "Santorini"
+    ]
+  },
+  {
+    "slug": "havuzlu-villa-seckisi",
+    "title": "Özel Havuzlu Villa Seçkisi",
+    "subtitle": "Tropik ve Akdeniz villalarında %22’ye varan fırsat",
+    "description": "Bali, Tulum, Bodrum ve Santorini’de yalnızca size ait havuzlu villalarda uzun konaklama avantajı.",
+    "discountRate": 0.22,
+    "icon": "WavesLadder",
+    "category": "pools",
+    "cities": [
+      "Bali",
+      "Tulum",
+      "Bodrum",
+      "Santorini"
+    ]
+  }
+]

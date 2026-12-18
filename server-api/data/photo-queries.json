@@ -1,0 +1,119 @@
+{
+  "interior": {
+    "urban": [
+      "apartment interior",
+      "living room interior",
+      "kitchen interior",
+      "bedroom interior"
+    ],
+    "seaside": [
+      "holiday home interior",
+      "holiday villa",
+      "swimming pool villa",
+      "balcony view sea",
+      "villa interior"
+    ],
+    "aegean": [
+      "stone house",
+      "villa interior",
+      "holiday home interior",
+      "bedroom interior"
+    ],
+    "cave": [
+      "cave hotel",
+      "Cappadocia hotel",
+      "hotel room interior",
+      "stone house"
+    ],
+    "chalet": [
+      "chalet",
+      "ski chalet",
+      "log cabin",
+      "cottage interior"
+    ],
+    "wooden": [
+      "log cabin",
+      "wooden house",
+      "cottage interior",
+      "bungalow"
+    ],
+    "castle": [
+      "manor house interior",
+      "dining room interior",
+      "bedroom interior",
+      "Château Loire hotel"
+    ],
+    "farmhouse": [
+      "farmhouse Tuscany",
+      "cottage interior",
+      "kitchen interior",
+      "villa interior"
+    ],
+    "tropical": [
+      "Bali villa",
+      "Ubud hotel",
+      "bungalow",
+      "swimming pool villa"
+    ]
+  },
+  "generic": [
+    "hotel room interior",
+    "bedroom interior",
+    "bathroom interior",
+    "kitchen interior",
+    "living room interior",
+    "hotel interior"
+  ],
+  "experiences": {
+    "e1": [
+      "hot air balloons Cappadocia sunrise",
+      "Cappadocia hot air balloons",
+      "Göreme balloons"
+    ],
+    "e2": [
+      "Kadıköy market Istanbul",
+      "Kadıköy Istanbul street",
+      "Turkish street food"
+    ],
+    "e3": [
+      "Turkish meze olive oil dishes",
+      "Turkish meze",
+      "olive oil Aegean"
+    ],
+    "e4": [
+      "scuba diving Kaş",
+      "scuba diving Turkey",
+      "Kaş underwater"
+    ],
+    "e5": [
+      "Place du Tertre painters Montmartre",
+      "Montmartre street",
+      "Sacré-Cœur Montmartre"
+    ],
+    "e6": [
+      "Chianti vineyard",
+      "Tuscany vineyard",
+      "Chianti"
+    ],
+    "e7": [
+      "gulet Bodrum",
+      "Bodrum boat",
+      "Bodrum bay"
+    ],
+    "e8": [
+      "Jatiluwih rice terraces",
+      "Tegallalang rice terrace",
+      "Bali rice field"
+    ],
+    "e9": [
+      "Bosphorus sunset",
+      "Bosphorus kayak",
+      "Bosphorus Istanbul view"
+    ],
+    "e10": [
+      "Ayder yaylası",
+      "Ayder plateau",
+      "Rize tea plantation"
+    ]
+  }
+}

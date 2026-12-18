@@ -1,0 +1,34 @@
+[
+  {
+    "id": "b1",
+    "title": "Ege & Akdeniz’de %15 erken rezervasyon",
+    "text": "Bodrum, Kaş, Alaçatı ve Fethiye’de yazın en sevilen sahil evlerini şimdiden ayırtın.",
+    "cta": "Fırsatları incele",
+    "to": "/s?campaign=ege-erken-rezervasyon",
+    "icon": "Sun"
+  },
+  {
+    "id": "b2",
+    "title": "Şömineli dağ evleriyle kışa hazır olun",
+    "text": "Uludağ ve Zermatt’ta pist kenarı kulübeler ve kayakla giriş-çıkış imkanı sunan şaleler.",
+    "cta": "Kayak evlerini gör",
+    "to": "/s?category=skiing",
+    "icon": "MountainSnow"
+  },
+  {
+    "id": "b3",
+    "title": "Yerel rehberlerle özgün deneyimler",
+    "text": "Kapadokya balon turundan Kadıköy lezzet yürüyüşüne kadar unutulmaz etkinlikler.",
+    "cta": "Deneyimleri keşfet",
+    "to": "/experiences",
+    "icon": "Compass"
+  },
+  {
+    "id": "b4",
+    "title": "Hafta sonu göl kenarı kaçamağı",
+    "text": "Sapanca ve Rize’de doğayla iç içe ahşap bungalovlar ve jakuzili mini evler.",
+    "cta": "Kulübeleri incele",
+    "to": "/s?campaign=doga-ve-gol-huzuru",
+    "icon": "TreePine"
+  }
+]

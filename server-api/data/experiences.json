@@ -1,0 +1,344 @@
+[
+  {
+    "id": "e1",
+    "title": "Kapadokya üzerinde gün doğumu balon turu",
+    "city": "Kapadokya",
+    "category": "Macera",
+    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    ],
+    "description": "Gün doğarken peri bacalarının üzerinde süzülün. Uçuş yaklaşık 1 saat sürer, iniş sonrası geleneksel kutlama yapılır.",
+    "includes": [
+      "Otelden alış ve bırakış",
+      "Uçuş öncesi hafif kahvaltı",
+      "Uçuş sertifikası",
+      "Sigorta"
+    ],
+    "meetingPoint": "Göreme kasaba merkezi (otel transferi dahil)",
+    "slots": [
+      "05:00",
+      "05:30"
+    ],
+    "maxGuests": 12,
+    "languages": [
+      "Türkçe",
+      "Almanca"
+    ],
+    "price": 3800,
+    "rating": 4.72,
+    "reviewsCount": 459,
+    "durationHours": 4,
+    "hostName": "Made"
+  },
+  {
+    "id": "e2",
+    "title": "Kadıköy sokak lezzetleri yürüyüşü",
+    "city": "İstanbul",
+    "category": "Yemek",
+    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    ],
+    "description": "Kadıköy çarşısında esnafla tanışın; midye dolmadan kokoreçe, lokumdan Türk kahvesine 10 farklı lezzet tadın.",
+    "includes": [
+      "10 tadım durağı",
+      "Türk kahvesi",
+      "Rehber"
+    ],
+    "meetingPoint": "Kadıköy iskelesi önü",
+    "slots": [
+      "11:00",
+      "17:00"
+    ],
+    "maxGuests": 12,
+    "languages": [
+      "Almanca"
+    ],
+    "price": 4900,
+    "rating": 4.71,
+    "reviewsCount": 756,
+    "durationHours": 2,
+    "hostName": "Anna"
+  },
+  {
+    "id": "e3",
+    "title": "Ege usulü zeytinyağlı yemek atölyesi",
+    "city": "Alaçatı",
+    "category": "Yemek",
+    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    ],
+    "description": "Bahçeden toplanan otlarla Ege mezeleri ve zeytinyağlıları hazırlayın, ardından hep birlikte sofraya oturun.",
+    "includes": [
+      "Tüm malzemeler",
+      "Tarif kitapçığı",
+      "Öğle yemeği ve içecek"
+    ],
+    "meetingPoint": "Alaçatı çarşı girişi",
+    "slots": [
+      "10:00",
+      "15:00"
+    ],
+    "maxGuests": 10,
+    "languages": [
+      "İngilizce",
+      "Türkçe"
+    ],
+    "price": 6000,
+    "rating": 4.9,
+    "reviewsCount": 1027,
+    "durationHours": 1.5,
+    "hostName": "Elif"
+  },
+  {
+    "id": "e4",
+    "title": "Kaş'ta tüplü dalış başlangıç dersi",
+    "city": "Kaş",
+    "category": "Spor",
+    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    ],
+    "description": "Deneyim gerektirmez. Havuzda kısa eğitimin ardından eğitmeninizle birlikte 12 metreye kadar dalış yapın.",
+    "includes": [
+      "Tüm ekipman",
+      "Sertifikalı eğitmen",
+      "Tekne ve öğle yemeği"
+    ],
+    "meetingPoint": "Kaş limanı dalış teknesi",
+    "slots": [
+      "09:00"
+    ],
+    "maxGuests": 8,
+    "languages": [
+      "Türkçe",
+      "İngilizce"
+    ],
+    "price": 2100,
+    "rating": 4.78,
+    "reviewsCount": 686,
+    "durationHours": 3,
+    "hostName": "Camille"
+  },
+  {
+    "id": "e5",
+    "title": "Montmartre'da sulu boya resim",
+    "city": "Paris",
+    "category": "Sanat",
+    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    ],
+    "description": "Ressamlar meydanında yerel bir sanatçıyla Paris çatılarını sulu boyayla resmedin.",
+    "includes": [
+      "Boya ve kağıt",
+      "Kahve ve kruvasan",
+      "Eseriniz size kalır"
+    ],
+    "meetingPoint": "Place du Tertre",
+    "slots": [
+      "10:00",
+      "14:00"
+    ],
+    "maxGuests": 10,
+    "languages": [
+      "Türkçe"
+    ],
+    "price": 1800,
+    "rating": 4.97,
+    "reviewsCount": 211,
+    "durationHours": 1.5,
+    "hostName": "Deniz"
+  },
+  {
+    "id": "e6",
+    "title": "Toskana bağlarında şarap tadımı",
+    "city": "Toskana",
+    "category": "Yemek",
+    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    ],
+    "description": "Aile işletmesi bir bağda üretim sürecini öğrenin, peynir ve zeytinyağı eşliğinde 5 farklı şarap tadın.",
+    "includes": [
+      "5 şarap tadımı",
+      "Peynir ve zeytinyağı tabağı",
+      "Bağ turu"
+    ],
+    "meetingPoint": "Greve in Chianti meydanı",
+    "slots": [
+      "11:00",
+      "16:00"
+    ],
+    "maxGuests": 10,
+    "languages": [
+      "İngilizce",
+      "Türkçe"
+    ],
+    "price": 2800,
+    "rating": 4.85,
+    "reviewsCount": 48,
+    "durationHours": 3,
+    "hostName": "Ece"
+  },
+  {
+    "id": "e7",
+    "title": "Bodrum koylarında tekne turu",
+    "city": "Bodrum",
+    "category": "Doğa",
+    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    ],
+    "description": "Geleneksel bir gulette gün boyu koy koy gezin, berrak sularda yüzün ve teknede pişen öğle yemeğinin tadını çıkarın.",
+    "includes": [
+      "Öğle yemeği",
+      "Şnorkel ekipmanı",
+      "Soft içecekler"
+    ],
+    "meetingPoint": "Bodrum Marina, iskele 3",
+    "slots": [
+      "10:00"
+    ],
+    "maxGuests": 8,
+    "languages": [
+      "Almanca"
+    ],
+    "price": 3000,
+    "rating": 4.74,
+    "reviewsCount": 667,
+    "durationHours": 4,
+    "hostName": "Mert"
+  },
+  {
+    "id": "e8",
+    "title": "Bali'de pirinç teraslarında yoga",
+    "city": "Bali",
+    "category": "Sağlık",
+    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    ],
+    "description": "Pirinç teraslarına bakan açık hava platformunda 90 dakikalık yoga ve nefes seansı.",
+    "includes": [
+      "Yoga matı",
+      "Taze hindistan cevizi",
+      "Transfer"
+    ],
+    "meetingPoint": "Ubud Saray önü",
+    "slots": [
+      "06:30",
+      "17:00"
+    ],
+    "maxGuests": 8,
+    "languages": [
+      "Almanca"
+    ],
+    "price": 3800,
+    "rating": 4.82,
+    "reviewsCount": 753,
+    "durationHours": 6,
+    "hostName": "Deniz"
+  },
+  {
+    "id": "e9",
+    "title": "Boğaz'da gün batımı kano turu",
+    "city": "İstanbul",
+    "category": "Spor",
+    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    ],
+    "description": "Rumeli Hisarı önünden başlayıp Boğaz'ın sakin koylarında gün batımına kürek çekin.",
+    "includes": [
+      "Kano ve can yeleği",
+      "Eğitmen",
+      "Çay ve simit"
+    ],
+    "meetingPoint": "Bebek sahili",
+    "slots": [
+      "17:30"
+    ],
+    "maxGuests": 12,
+    "languages": [
+      "Almanca"
+    ],
+    "price": 2500,
+    "rating": 4.94,
+    "reviewsCount": 1438,
+    "durationHours": 1.5,
+    "hostName": "Made"
+  },
+  {
+    "id": "e10",
+    "title": "Rize yaylalarında fotoğraf yürüyüşü",
+    "city": "Rize",
+    "category": "Doğa",
+    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "images": [
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    ],
+    "description": "Sis bulutları arasındaki yayla evlerini ve çay bahçelerini profesyonel bir fotoğrafçıyla keşfedin.",
+    "includes": [
+      "Fotoğraf eğitimi",
+      "Yayla kahvaltısı",
+      "Ulaşım"
+    ],
+    "meetingPoint": "Ayder Yaylası girişi",
+    "slots": [
+      "07:00"
+    ],
+    "maxGuests": 8,
+    "languages": [
+      "Almanca",
+      "Türkçe"
+    ],
+    "price": 4500,
+    "rating": 4.78,
+    "reviewsCount": 1145,
+    "durationHours": 6,
+    "hostName": "Ayşe"
+  }
+]
