@@ -92,3 +92,11 @@ Roller: **Claude Code (Opus 5.5)** mimari, görev tanımı, kod incelemesi, test
 - **Değerlendirme:** 58 testin tamamı geçerken, yorum yazılan ilanın sayfası tarayıcıda `Invalid time value` ile boş kaldı: saatli tarih, yalnızca gün bekleyen ayrıştırıcıya gidiyordu. Ayrıca ilk doğrulama testleri uygulama kodunu değil, test dosyasına kopyalanmış halini sınıyordu.
 - **Düzeltme:** Ayrıştırıcı düzeltildi, doğrulayıcılar ortak dosyaya taşındı, testler gerçek koda bağlandı.
 - **Öğrenci:**
+
+## 13. Gereksinim denetimi, yeniden — 2026-12-18 · Gemini 4 Neon
+
+- **İstem (özet):** "Projenin şu anki halini gereksinim belgesine göre yeniden denetle; hataları yumuşatma."
+- **Çıktı:** "Kısmen karşılıyor", tahmini 83/100 (ilk denetim 47/100). Eksikler: Firebase'in çalıştırılarak test edilmemesi, demo videosu, rapor, boş öğrenci notları, commit'lerin tek güne toplanması, sabit bağlantılı `Breadcrumb`.
+- **Değerlendirme:** Puan modelin tahminidir, gerçek not değildir; kodu yazan ve denetleyen aynı modeldir. Raporun doğrulayamadığı temiz kurulum ayrıca denendi: `npm ci`, 69 test, tip kontrolü, `generate` ve `build` geçti.
+- **Düzeltme:** `docs/ai/05e-atom-kullanimi.md`
+- **Öğrenci:**
