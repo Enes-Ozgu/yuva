@@ -34,3 +34,9 @@
 - `requiresAuth: true` olan sayfalar `middleware: 'auth'` kullanır; `requiresAuth` meta'sı ve `auth.global.ts` kalkar. `login` → `guest`. `stores/auth.ts` içinde `init()` tek seferlik ve tekrar çağrılabilir olsun.
 
 Son mesaj: `SİL:` listesi, değişen dosyalar, riskler.
+
+## Görev 2 incelemesinden düzeltmeler (bu görevde yap)
+
+- `pages/[...slug].vue` ve bilinmeyen `/info/<slug>` HTTP 200 dönüyor; 404 durum kodu dönmeli. `[...slug].vue` `createError({ statusCode: 404, fatal: true })` fırlatsın, 404 görünümü `error.vue`'da olsun (yardımcı bağlantıları oraya taşı).
+- h3 uyarısı: Türkçe uzun metin `statusMessage` yerine `message` alanında olsun (tüm `createError` çağrıları).
+- `pages/s.vue` içindeki sayfalama işaretlemesi yeni `PaginationNav` molecule'üne taşınsın.
