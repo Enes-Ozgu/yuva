@@ -53,3 +53,17 @@ Roller: **Claude Code (Opus 5.5)** mimari, görev tanımı, kod incelemesi, test
 - **Teşhis:** `app:mounted` kancası `await` kullanan sayfalarda erken çalışıyor; header arama sorgusunu sayfadan önce okuyor. Kanca seçimi görev tanımındaki yanlış bir varsayımdı.
 - **Düzeltme:** `docs/ai/03b-hidrasyon.md`
 - **Öğrenci:**
+
+## 8. Atomic katman, layout ve middleware — 2026-12-18 · Gemini 4 Neon
+
+- **İstem:** `docs/ai/03-atomic-layout-middleware.md`, kalanı için `03c-devam.md`
+- **Çıktı:** Saf atom/molecule'ler, 5 layout, 3 adlandırılmış middleware, özgün logo, gerçek 404 yanıtı.
+- **Değerlendirme:** Kota görevin ortasında bitti ve kod bir tip hatasıyla yarım kaldı. Gemini hatayı genel tiplerde çözmeye çalıştı; asıl neden form arayüzünün `Record<string, unknown>` genişletmesiydi. Düzeltme önce yalıtılmış kopyada denendi.
+- **Öğrenci:**
+
+## 9. Hidrasyon düzeltmesi ve tarayıcı testi — 2026-12-18 · Gemini 4 Neon
+
+- **İstem:** `docs/ai/03b-hidrasyon.md`
+- **Çıktı:** `app:suspense:resolve` kancası, arama store'unu URL'den dolduran global middleware, OpenStreetMap karoları, header taşması düzeltmesi.
+- **Değerlendirme:** Gezilen SSR/SSG sayfalarında konsolda uyuşmazlık hatası kalmadı; 375, 768, 1024 ve 1280 px'te yatay taşma ölçülmedi.
+- **Öğrenci:**
