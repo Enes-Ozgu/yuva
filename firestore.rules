@@ -1,0 +1,92 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function validReviewFields(data) {
+      return data.rating is int
+        && data.rating >= 1
+        && data.rating <= 5
+        && data.text is string
+        && data.text.size() >= 10
+        && data.text.size() <= 1000;
+    }
+
+    // Varsayılan ret
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Belge başına kullanıcı: yalnızca sahibi
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /carts/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /favorites/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    // Siparişler: sahibi okur; oluştururken uid, total >= 0, status == 'confirmed';
+    // güncellemede yalnızca status -> 'cancelled'; silme yok
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.total is number
+        && request.resource.data.total >= 0
+        && request.resource.data.status == 'confirmed';
+      allow update: if isSignedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status == 'cancelled';
+      allow delete: if false;
+    }
+
+    // Adresler: yalnızca sahibi; uid değiştirilemez
+    match /addresses/{addressId} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
+      allow update: if isSignedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid;
+      allow delete: if isSignedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Yorumlar: herkes okur; sahibi yazar; rating 1-5 tam sayı, text 10-1000 karakter;
+    // uid, listingId, orderId değiştirilemez; oluştururken reviewId == orderId (sipariş başına tek yorum)
+    // ve orders belgesi bu kullanıcıya ait, aynı ilan, kind == 'stay' ve status == 'confirmed' olmalı
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.orderId is string
+        && reviewId == request.resource.data.orderId
+        && request.resource.data.listingId is string
+        && validReviewFields(request.resource.data)
+        && exists(/databases/$(database)/documents/orders/$(request.resource.data.orderId))
+        && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.uid == request.auth.uid
+        && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.listingId == request.resource.data.listingId
+        && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.kind == 'stay'
+        && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.status == 'confirmed';
+      allow update: if isSignedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.listingId == resource.data.listingId
+        && request.resource.data.orderId == resource.data.orderId
+        && validReviewFields(request.resource.data);
+      allow delete: if isSignedIn() && resource.data.uid == request.auth.uid;
+    }
+  }
+}
