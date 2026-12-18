@@ -5,9 +5,10 @@ import CategoryBar from '~/components/organisms/CategoryBar.vue'
 import ListingGrid from '~/components/organisms/ListingGrid.vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import { useSearchStore } from '~/stores/search'
-import { useAsync } from '~/composables/useAsync'
 import { useCatalogStore } from '~/stores/catalog'
-import type { CategoryKey } from '#shared/types'
+import { usePageSeo } from '~/composables/usePageSeo'
+import { CATEGORIES } from '~/constants/catalog'
+import type { CategoryKey, Listing } from '#shared/types'
 
 definePageMeta({ name: 'home' })
 
@@ -22,15 +23,71 @@ const category = computed<CategoryKey | null>({
   set: (v) => void router.replace({ query: v ? { category: v } : {} }),
 })
 
-const { data, loading, run } = useAsync(() =>
-  catalog.search({ category: category.value, filters: search.filters }).then((r) => r.items),
+const categoryLabel = computed(() =>
+  category.value ? (CATEGORIES.find((c) => c.key === category.value)?.label ?? null) : null,
 )
-watch([category, () => search.filters], run, { immediate: true, deep: true })
 
-const visible = ref(PAGE)
-watch(category, () => (visible.value = PAGE))
-const shown = computed(() => (data.value ?? []).slice(0, visible.value))
-const hasMore = computed(() => (data.value?.length ?? 0) > visible.value)
+usePageSeo({
+  title: () =>
+    categoryLabel.value
+      ? `${categoryLabel.value} konaklama yerleri`
+      : 'Yuva | Kiralık tatil yerleri, kulübeler, sahil evleri ve daha fazlası',
+  description: () =>
+    categoryLabel.value
+      ? `${categoryLabel.value} kategorisindeki kiralık evler, villalar ve benzersiz tatil yerlerini Yuva ile keşfedin.`
+      : 'Türkiye ve dünyanın dört bir yanında kiralık tatil evleri, kulübeler, sahil evleri ve benzersiz konaklama yerlerini keşfedin.',
+})
+
+const filterKey = computed(() => JSON.stringify({ category: category.value, filters: search.filters }))
+
+const { data, status, error, refresh } = await useAsyncData(
+  () => `home:${filterKey.value}`,
+  async () => {
+    const res = await catalog.search(
+      { category: category.value, filters: search.filters },
+      { page: 1, limit: PAGE },
+    )
+    return { ids: res.items.map((l) => l.id), meta: res.meta }
+  },
+)
+
+const extraIds = ref<string[]>([])
+const currentPage = ref(1)
+const loadingMore = ref(false)
+const loadMoreError = ref<string | null>(null)
+
+watch(filterKey, () => {
+  extraIds.value = []
+  currentPage.value = 1
+  loadMoreError.value = null
+})
+
+const allIds = computed(() => [...(data.value?.ids ?? []), ...extraIds.value])
+const shown = computed<Listing[]>(() =>
+  allIds.value.map((id) => catalog.getListing(id)).filter((l): l is Listing => !!l),
+)
+const totalPages = computed(() => data.value?.meta.totalPages ?? 1)
+const hasMore = computed(() => currentPage.value < totalPages.value)
+const loading = computed(() => status.value === 'pending')
+
+async function loadMore(): Promise<void> {
+  if (loadingMore.value || !hasMore.value) return
+  loadingMore.value = true
+  loadMoreError.value = null
+  const nextPage = currentPage.value + 1
+  try {
+    const res = await catalog.search(
+      { category: category.value, filters: search.filters },
+      { page: nextPage, limit: PAGE },
+    )
+    extraIds.value = [...extraIds.value, ...res.items.map((l) => l.id)]
+    currentPage.value = nextPage
+  } catch (e) {
+    loadMoreError.value = e instanceof Error ? e.message : 'Daha fazla ilan yüklenemedi.'
+  } finally {
+    loadingMore.value = false
+  }
+}
 
 /** The floating map button must not cover footer links: hide it once the footer is on screen. */
 const footerVisible = ref(false)
@@ -52,17 +109,34 @@ onBeforeUnmount(() => observer?.disconnect())
       </div>
     </div>
     <div class="container-page pt-6 pb-16">
-      <ListingGrid :listings="shown" :loading="loading && !data" />
-      <div v-if="!loading && data && !data.length" class="py-24 text-center">
-        <AppIcon name="SearchX" :size="40" class="mx-auto text-muted" />
-        <h2 class="mt-4 text-xl font-semibold">Eşleşen sonuç yok</h2>
-        <p class="mt-1 text-muted">Filtrelerinizi değiştirmeyi veya kaldırmayı deneyin.</p>
-        <button class="btn-outline mt-6" @click="search.resetFilters(); category = null">Tüm filtreleri kaldır</button>
+      <div v-if="error && !shown.length" class="py-24 text-center">
+        <AppIcon name="TriangleAlert" :size="40" class="mx-auto text-brand" />
+        <h2 class="mt-4 text-xl font-semibold">İlanlar yüklenemedi</h2>
+        <p class="mt-1 text-muted">{{ error.message || 'Lütfen bağlantınızı kontrol edip tekrar deneyin.' }}</p>
+        <button type="button" class="btn-outline mt-6" @click="refresh()">Tekrar dene</button>
       </div>
-      <div v-if="hasMore" class="mt-14 text-center">
-        <h2 class="mb-4 text-lg font-semibold">Keşfetmeye devam edin</h2>
-        <button class="rounded-lg bg-ink px-6 py-3.5 font-semibold text-white hover:bg-black" @click="visible += PAGE">Daha fazla göster</button>
-      </div>
+
+      <template v-else>
+        <ListingGrid :listings="shown" :loading="loading && !shown.length" />
+        <div v-if="!loading && !shown.length" class="py-24 text-center">
+          <AppIcon name="SearchX" :size="40" class="mx-auto text-muted" />
+          <h2 class="mt-4 text-xl font-semibold">Eşleşen sonuç yok</h2>
+          <p class="mt-1 text-muted">Filtrelerinizi değiştirmeyi veya kaldırmayı deneyin.</p>
+          <button type="button" class="btn-outline mt-6" @click="search.resetFilters(); category = null">Tüm filtreleri kaldır</button>
+        </div>
+        <div v-if="hasMore" class="mt-14 text-center">
+          <h2 class="mb-4 text-lg font-semibold">Keşfetmeye devam edin</h2>
+          <p v-if="loadMoreError" class="mb-3 text-sm text-brand">{{ loadMoreError }}</p>
+          <button
+            type="button"
+            class="rounded-lg bg-ink px-6 py-3.5 font-semibold text-white hover:bg-black disabled:opacity-50"
+            :disabled="loadingMore"
+            @click="loadMore"
+          >
+            {{ loadingMore ? 'Yükleniyor…' : 'Daha fazla göster' }}
+          </button>
+        </div>
+      </template>
     </div>
     <RouterLink
       v-show="!footerVisible"
