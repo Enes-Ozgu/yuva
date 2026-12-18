@@ -1,0 +1,55 @@
+# AI-LOG — Yapay zekâ kullanım günlüğü
+
+Roller: **Claude Code (Opus 5.5)** mimari, görev tanımı, kod incelemesi, test ve commit; **Gemini 4 Neon** (Antigravity CLI) kod geliştirme. Hedefleri ve kararları öğrenci verdi. Görev istemlerinin tam metni `docs/ai/` altındadır.
+
+> **Öğrenci notu alanı:** Her kaydın sonundaki "Öğrenci" satırı, kodu okuyup denedikten sonra öğrenci tarafından doldurulur.
+
+## 1. Vite projesini Nuxt'a taşıma — 2026-12-09 · Claude Code
+
+- **İstem (özet):** "Nuxt TS kullanılacak, Pinia, atomic yapı, sepet store'u, Firebase ve yerel API olsun; mevcut yuva klasörünü güncelle."
+- **Çıktı:** Vue + Vite SPA, Nuxt 4'e taşındı; sepet store'u, Firebase eklentisi ve Nitro tabanlı API eklendi.
+- **Değerlendirme:** Çalıştı, ancak `ssr: false` ve Nitro API seçimleri gereksinim belgesi görülmeden yapıldı ve sonradan belgeyle çelişti.
+- **Düzeltme:** "Sepete git" sonrası açık kalan çekmece, rota izlenerek kapatıldı.
+- **Öğrenci:**
+
+## 2. Gereksinim denetimi, ilk deneme — 2026-12-18 · Gemini 4 Neon
+
+- **İstem (özet):** "Gereksinim belgesini oku, projenin karşılayıp karşılamadığını dosya kanıtıyla denetle."
+- **Çıktı:** Rapor üretilemedi; PDF metni kontrol karakterleri yüzünden açılamadı, dosya listeleme izni yoktu.
+- **Düzeltme:** Metin temizlendi, tam dosya listesi ve ham arama çıktıları verildi.
+- **Öğrenci:**
+
+## 3. Gereksinim denetimi, ikinci deneme — 2026-12-18 · Gemini 4 Neon
+
+- **Çıktı:** "Karşılamıyor", tahmini 47/100. Eksikler: SSR/SSG, Express, 100 ürün, atom/layout/middleware sayıları, sayfalar, git, belgeler, kopyalanmış logo.
+- **Değerlendirme:** Ana bulgular kodla karşılaştırıldı ve doğrulandı. "Doğrulanamadı" denen derleme ayrıca temiz kurulumla test edildi ve geçti.
+- **Öğrenci:**
+
+## 4. Express API, ilk deneme — 2026-12-18 · Gemini 4 Neon
+
+- **İstem:** `docs/ai/01-express-api.md`
+- **Çıktı:** Hiç dosya yazılmadı; ajan yasak olmasına rağmen komut çalıştırmayı denedi ve oturum kesildi.
+- **Düzeltme:** İzinler genişletilmedi; komutlar oturum düzeyinde yasaklandı, ajan dosya araçlarıyla sürdürdü.
+- **Öğrenci:**
+
+## 5. Express API, ikinci deneme — 2026-12-18 · Gemini 4 Neon
+
+- **Çıktı:** 20 GET ucu, JSON veri (119 ilan), sorgu doğrulama, sayfalama, CORS.
+- **Değerlendirme:** 40'tan fazla istekle denendi. Üç kusur bulundu: bozuk URL 500 dönüyordu, benzer ilan sayısı 8'den 4'e düşmüştü, gömülü görseller yanıtı büyütüyordu.
+- **Düzeltme:** Üçü de sonraki görevde giderildi.
+- **Öğrenci:**
+
+## 6. SSR / SSG / CSR ve SEO — 2026-12-18 · Gemini 4 Neon
+
+- **İstem:** `docs/ai/02-ssr-ssg-seo.md`
+- **Çıktı:** `routeRules`, `useAsyncData`, `usePageSeo`, sunucu taraflı sayfalama, hata sayfası.
+- **Değerlendirme:** Derleme düştü: `BaseModal` sunucuda `document`'e erişiyordu. Görev tanımında bu bileşen atlanmıştı; hata ajana değil tasarıma aitti.
+- **Düzeltme:** `docs/ai/02b-ssr-duzeltmeleri.md`
+- **Öğrenci:**
+
+## 7. Hidrasyon uyuşmazlıkları — 2026-12-18 · Claude Code (teşhis)
+
+- **Sorun:** Derleme ve tip kontrolü geçtiği hâlde tarayıcıda her SSR sayfasında uyuşmazlık hatası vardı.
+- **Teşhis:** `app:mounted` kancası `await` kullanan sayfalarda erken çalışıyor; header arama sorgusunu sayfadan önce okuyor. Kanca seçimi görev tanımındaki yanlış bir varsayımdı.
+- **Düzeltme:** `docs/ai/03b-hidrasyon.md`
+- **Öğrenci:**
