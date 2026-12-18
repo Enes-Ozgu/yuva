@@ -68,6 +68,7 @@ const logout = async (): Promise<void> => {
           <button type="button" class="menu-item font-semibold" @click="openAuth">Kaydol</button>
           <button type="button" class="menu-item" @click="openAuth">Giriş yap</button>
           <hr class="my-2 border-line" />
+          <button type="button" class="menu-item" @click="go('/kampanyalar')">Kampanyalar</button>
           <button type="button" class="menu-item" @click="go('/host')">Evinizi Yuva'ya taşıyın</button>
           <button type="button" class="menu-item" @click="go('/help')">Yardım Merkezi</button>
         </template>
@@ -80,6 +81,7 @@ const logout = async (): Promise<void> => {
           <button type="button" class="menu-item font-semibold" @click="go('/trips')">Seyahatler</button>
           <button type="button" class="menu-item font-semibold" @click="go('/wishlists')">Favoriler</button>
           <hr class="my-2 border-line" />
+          <button type="button" class="menu-item" @click="go('/kampanyalar')">Kampanyalar</button>
           <button type="button" class="menu-item" @click="go('/host')">Evinizi Yuva'ya taşıyın</button>
           <button type="button" class="menu-item" @click="go('/account-settings')">Hesap</button>
           <hr class="my-2 border-line" />

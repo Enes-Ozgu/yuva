@@ -40,9 +40,26 @@ const inspirations = computed(() => ({
 
 const info = (group: string) => INFO_PAGES.filter((p) => p.group === group).map((p) => ({ label: p.title, to: `/info/${p.slug}` }))
 const columns = [
-  { title: 'Destek', links: [{ label: 'Yardım Merkezi', to: '/help' }, ...info('Destek')] },
+  {
+    title: 'Destek',
+    links: [
+      { label: 'Yardım Merkezi', to: '/help' },
+      { label: 'İade ve iptal koşulları', to: '/iade-kosullari' },
+      { label: 'İletişim', to: '/iletisim' },
+      ...info('Destek'),
+    ],
+  },
   { title: 'Ev sahipliği', links: [{ label: "Evinizi Yuva'ya taşıyın", to: '/host' }, ...info('Ev sahipliği')] },
-  { title: 'Yuva', links: info('Yuva') },
+  {
+    title: 'Yuva',
+    links: [
+      { label: 'Hakkımızda', to: '/hakkimizda' },
+      { label: 'Kampanyalar', to: '/kampanyalar' },
+      { label: 'Sahil evleri', to: '/kategori/beach' },
+      { label: 'Kulübeler', to: '/kategori/cabins' },
+      ...info('Yuva'),
+    ],
+  },
 ]
 </script>
 
@@ -83,8 +100,9 @@ const columns = [
     <div class="container-page flex flex-col-reverse gap-4 border-t border-line py-6 text-sm lg:flex-row lg:items-center lg:justify-between">
       <div class="flex flex-wrap items-center gap-x-2">
         <span>© {{ new Date().getFullYear() }} Yuva (Demo)</span>
-        <span>·</span><RouterLink to="/info/gizlilik" class="hover:underline">Gizlilik</RouterLink>
-        <span>·</span><RouterLink to="/info/kosullar" class="hover:underline">Koşullar</RouterLink>
+        <span>·</span><RouterLink to="/gizlilik" class="hover:underline">Gizlilik</RouterLink>
+        <span>·</span><RouterLink to="/kullanim-kosullari" class="hover:underline">Koşullar</RouterLink>
+        <span>·</span><RouterLink to="/iade-kosullari" class="hover:underline">İade koşulları</RouterLink>
         <span>·</span><RouterLink to="/sitemap" class="hover:underline">Site haritası</RouterLink>
         <span>·</span><RouterLink to="/credits" class="hover:underline">Görsel kaynakları</RouterLink>
       </div>

@@ -6,6 +6,7 @@ import Logo from '~/components/atoms/Logo.vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import SearchBar from '~/components/organisms/SearchBar.vue'
 import MobileSearch from '~/components/organisms/MobileSearch.vue'
+import MobileMenuDrawer from '~/components/organisms/MobileMenuDrawer.vue'
 import UserMenu from '~/components/organisms/UserMenu.vue'
 import NavTabIcon from '~/components/atoms/NavTabIcon.vue'
 import CartButton from '~/components/molecules/CartButton.vue'
@@ -28,6 +29,7 @@ const showSearchModule = computed(() => ['home', 'search', 'experiences', 'all',
 const forcedExpanded = ref(false)
 const expanded = computed(() => showSearchModule.value && (forcedExpanded.value || (y.value < 40 && route.name !== 'search')))
 const mobileOpen = ref(false)
+const mobileMenuOpen = ref(false)
 const searchBar = ref<InstanceType<typeof SearchBar> | null>(null)
 
 watch(y, (v, old) => {
@@ -139,11 +141,26 @@ const activeTab = computed(() => tabs.find((t) => (t.match as readonly string[])
     </div>
 
     <!-- Mobile -->
-    <div v-if="showSearchModule" class="px-6 pt-3.5 pb-2 md:hidden">
-      <button type="button" class="flex w-full items-center justify-center gap-3 rounded-full bg-white px-5 py-3.5 shadow-[0_3px_10px_rgba(0,0,0,0.12)] ring-1 ring-black/5" @click="mobileOpen = true">
-        <AppIcon name="Search" :size="18" :stroke-width="2.5" />
-        <span class="text-sm font-semibold">{{ search.query.location || 'Aramaya başlayın' }}</span>
-      </button>
+    <div v-if="showSearchModule" class="px-4 pt-3.5 pb-2 md:hidden">
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#f2f2f2] transition hover:bg-[#e8e8e8]"
+          aria-label="Menüyü aç"
+          :aria-expanded="mobileMenuOpen"
+          @click="mobileMenuOpen = true"
+        >
+          <AppIcon name="Menu" :size="20" :stroke-width="2.2" />
+        </button>
+        <button
+          type="button"
+          class="flex min-w-0 flex-1 items-center justify-center gap-3 rounded-full bg-white px-5 py-3.5 shadow-[0_3px_10px_rgba(0,0,0,0.12)] ring-1 ring-black/5"
+          @click="mobileOpen = true"
+        >
+          <AppIcon name="Search" :size="18" :stroke-width="2.5" />
+          <span class="truncate text-sm font-semibold">{{ search.query.location || 'Aramaya başlayın' }}</span>
+        </button>
+      </div>
       <nav class="mt-3 flex justify-around" aria-label="Kategori">
         <RouterLink
           v-for="t in tabs"
@@ -157,15 +174,27 @@ const activeTab = computed(() => tabs.find((t) => (t.match as readonly string[])
         </RouterLink>
       </nav>
     </div>
-    <div v-else class="flex h-16 items-center justify-between px-6 md:hidden">
-      <RouterLink to="/" class="flex items-center" aria-label="Yuva ana sayfa" @click="goHome">
-        <Logo />
-      </RouterLink>
+    <div v-else class="flex h-16 items-center justify-between px-4 md:hidden">
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          class="grid h-10 w-10 place-items-center rounded-full bg-[#f2f2f2] transition hover:bg-[#e8e8e8]"
+          aria-label="Menüyü aç"
+          :aria-expanded="mobileMenuOpen"
+          @click="mobileMenuOpen = true"
+        >
+          <AppIcon name="Menu" :size="20" :stroke-width="2.2" />
+        </button>
+        <RouterLink to="/" class="flex items-center" aria-label="Yuva ana sayfa" @click="goHome">
+          <Logo />
+        </RouterLink>
+      </div>
       <div class="flex items-center gap-1">
         <CartButton :count="cart.count" @open="cart.drawerOpen = true" />
         <UserMenu />
       </div>
     </div>
     <MobileSearch :open="mobileOpen" @close="mobileOpen = false" />
+    <MobileMenuDrawer :open="mobileMenuOpen" @close="mobileMenuOpen = false" />
   </header>
 </template>
