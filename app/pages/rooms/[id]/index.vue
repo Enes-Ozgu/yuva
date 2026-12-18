@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { usePageParams } from '~/composables/usePageParams'
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import UserAvatar from '~/components/atoms/UserAvatar.vue'
@@ -10,17 +10,18 @@ import HeartButton from '~/components/atoms/HeartButton.vue'
 import ReservationCard from '~/components/organisms/ReservationCard.vue'
 import ListingCard from '~/components/molecules/ListingCard.vue'
 import ListingsMap from '~/components/organisms/ListingsMap.vue'
-import { useAsync } from '~/composables/useAsync'
 import { useCatalogStore } from '~/stores/catalog'
 import { useSearchStore } from '~/stores/search'
 import { useUiStore } from '~/stores/ui'
 import { useAuthStore } from '~/stores/auth'
 import { useUserDataStore } from '~/stores/user-data'
+import { usePageSeo } from '~/composables/usePageSeo'
+import { ApiError } from '~/services/api'
 import { AMENITIES, AMENITY_GROUP_LABELS } from '~/constants/catalog'
 import { formatPrice, formatRating } from '#shared/utils/format'
 import { formatMonthYear, formatShort } from '#shared/utils/date'
 import { priceBreakdown } from '~/utils/pricing'
-import type { Amenity, RatingBreakdown } from '#shared/types'
+import type { Amenity, Listing, RatingBreakdown } from '#shared/types'
 
 definePageMeta({ name: 'listing', compactHeader: true, hideMobileNav: true })
 
@@ -35,21 +36,60 @@ const data = useUserDataStore()
 
 search.hydrateFromRoute(route.query)
 
-const { data: detail, loading, error, run } = useAsync(() => catalog.detail(props.id))
-const { data: similar, run: runSimilar } = useAsync(() => catalog.similar(props.id))
-watch(
-  () => props.id,
-  () => {
-    void run()
-    void runSimilar()
-    data.trackView(props.id)
+const { data: roomData, status, error, refresh } = await useAsyncData(
+  () => `room:${props.id}`,
+  async () => {
+    try {
+      const [det, sim] = await Promise.all([
+        catalog.detail(props.id),
+        catalog.similar(props.id).catch(() => [] as Listing[]),
+      ])
+      return {
+        listingId: det.listing.id,
+        hostId: det.host.id,
+        reviews: det.reviews,
+        similarIds: sim.map((l) => l.id),
+      }
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 404) {
+        throw createError({ statusCode: 404, statusMessage: 'İlan bulunamadı', fatal: true })
+      }
+      throw e
+    }
   },
-  { immediate: true },
 )
 
-const listing = computed(() => detail.value?.listing)
-const host = computed(() => detail.value?.host)
-const reviews = computed(() => detail.value?.reviews ?? [])
+if (error.value?.statusCode === 404) {
+  throw createError({ statusCode: 404, statusMessage: 'İlan bulunamadı', fatal: true })
+}
+
+const loading = computed(() => status.value === 'pending')
+const listing = computed(() => (roomData.value ? catalog.getListing(roomData.value.listingId) : undefined))
+const host = computed(() => (roomData.value ? catalog.getHost(roomData.value.hostId) : undefined))
+const reviews = computed(() => roomData.value?.reviews ?? [])
+const similar = computed<Listing[]>(() =>
+  (roomData.value?.similarIds ?? []).map((id) => catalog.getListing(id)).filter((l): l is Listing => !!l),
+)
+
+usePageSeo({
+  title: () => (listing.value ? `${listing.value.title} · ${listing.value.city}` : 'İlan'),
+  description: () =>
+    listing.value
+      ? `${listing.value.subtitle} — ${listing.value.city}, ${listing.value.country}. ${listing.value.description.slice(0, 140)}`
+      : 'Yuva konaklama ilanı.',
+  image: () => listing.value?.images[0],
+  type: 'article',
+})
+
+onMounted(() => {
+  data.trackView(props.id)
+})
+watch(
+  () => props.id,
+  (id) => {
+    if (import.meta.client) data.trackView(id)
+  },
+)
 
 const showDescription = ref(false)
 const showAmenities = ref(false)
@@ -98,9 +138,14 @@ const mobileReserve = (): void => {
 </script>
 
 <template>
-  <div v-if="error" class="container-narrow py-24 text-center">
-    <h1 class="text-2xl font-semibold">Bu ilan bulunamadı</h1>
-    <RouterLink to="/" class="btn-outline mt-6">Ana sayfaya dön</RouterLink>
+  <div v-if="error && !listing" class="container-narrow py-24 text-center">
+    <AppIcon name="TriangleAlert" :size="40" class="mx-auto text-brand" />
+    <h1 class="mt-4 text-2xl font-semibold">İlan yüklenemedi</h1>
+    <p class="mt-2 text-muted">{{ error.message || 'Lütfen tekrar deneyin.' }}</p>
+    <div class="mt-6 flex justify-center gap-3">
+      <button type="button" class="btn-outline" @click="refresh()">Tekrar dene</button>
+      <RouterLink to="/" class="btn-ghost">Ana sayfaya dön</RouterLink>
+    </div>
   </div>
 
   <div v-else-if="loading || !listing || !host" class="container-narrow animate-pulse py-8">

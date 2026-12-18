@@ -11,35 +11,76 @@ import { useCartStore } from '~/stores/cart'
 import { addDays, formatLong, parseISODate, today } from '#shared/utils/date'
 import { formatPrice, formatRating } from '#shared/utils/format'
 import { useCatalogStore } from '~/stores/catalog'
-
-const catalog = useCatalogStore()
+import { usePageSeo } from '~/composables/usePageSeo'
+import { ApiError, api } from '~/services/api'
+import type { Experience } from '#shared/types'
 
 definePageMeta({ name: 'experience', compactHeader: true, hideMobileNav: true, title: 'Deneyim' })
 
 const props = usePageParams<{ id: string }>()
+const catalog = useCatalogStore()
 const router = useRouter()
 const auth = useAuthStore()
 const ui = useUiStore()
 const data = useUserDataStore()
 const cart = useCartStore()
 
-const exp = computed(() => catalog.getExperience(props.id))
-const others = computed(() => catalog.experiences.filter((e) => e.id !== props.id && (e.city === exp.value?.city || e.category === exp.value?.category)).slice(0, 4))
+const { data: expData, status, error, refresh } = await useAsyncData(
+  () => `experience:${props.id}`,
+  async () => {
+    try {
+      const [exp, all] = await Promise.all([
+        api.experience(props.id),
+        api.experiences().catch(() => [] as Experience[]),
+      ])
+      if (all.length) catalog.upsertExperiences(all)
+      catalog.upsertExperiences([exp])
+      return { id: exp.id, allIds: all.map((e) => e.id) }
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 404) {
+        throw createError({ statusCode: 404, statusMessage: 'Deneyim bulunamadı', fatal: true })
+      }
+      throw e
+    }
+  },
+)
+
+if (error.value?.statusCode === 404) {
+  throw createError({ statusCode: 404, statusMessage: 'Deneyim bulunamadı', fatal: true })
+}
+
+const loading = computed(() => status.value === 'pending')
+const exp = computed(() => (expData.value ? catalog.getExperience(expData.value.id) : undefined))
+const others = computed<Experience[]>(() =>
+  (expData.value?.allIds ?? [])
+    .map((id) => catalog.getExperience(id))
+    .filter((e): e is Experience => !!e && e.id !== props.id && (e.city === exp.value?.city || e.category === exp.value?.category))
+    .slice(0, 4),
+)
+
+usePageSeo({
+  title: () => (exp.value ? `${exp.value.title} · ${exp.value.city}` : 'Deneyim'),
+  description: () => (exp.value ? `${exp.value.city} — ${exp.value.description.slice(0, 150)}` : 'Yuva yerel deneyimleri.'),
+  image: () => exp.value?.image,
+  type: 'article',
+})
 
 const weekday = new Intl.DateTimeFormat('tr-TR', { weekday: 'short', day: 'numeric', month: 'short' })
 const days = computed(() => Array.from({ length: 10 }, (_, i) => addDays(today(), i + 1)))
-const date = ref(days.value[0]!)
+const date = ref(days.value[0] ?? today())
 const time = ref<string | null>(null)
 const guests = ref(1)
 const booking = ref(false)
 const total = computed(() => (exp.value?.price ?? 0) * guests.value)
 
 const book = (): void => {
-  if (!exp.value || !time.value) return
+  const current = exp.value
+  const selectedTime = time.value
+  if (!current || !selectedTime) return
   ui.requireAuth(auth.isLoggedIn, async () => {
     booking.value = true
     await new Promise((r) => setTimeout(r, 800))
-    data.bookExperience({ experienceId: exp.value!.id, date: date.value, time: time.value!, guests: guests.value, total: total.value })
+    data.bookExperience({ experienceId: current.id, date: date.value, time: selectedTime, guests: guests.value, total: total.value })
     booking.value = false
     ui.toast('Deneyim rezervasyonunuz onaylandı!', 'success')
     void router.push({ name: 'trips', query: { tab: 'experiences' } })
@@ -56,12 +97,28 @@ const addToCart = (): void => {
 </script>
 
 <template>
-  <div v-if="!exp" class="container-narrow py-24 text-center">
+  <div v-if="error && !exp" class="container-narrow py-24 text-center">
+    <AppIcon name="TriangleAlert" :size="40" class="mx-auto text-brand" />
+    <h1 class="mt-4 text-2xl font-semibold">Deneyim yüklenemedi</h1>
+    <p class="mt-2 text-muted">{{ error.message || 'Lütfen tekrar deneyin.' }}</p>
+    <div class="mt-6 flex justify-center gap-3">
+      <button type="button" class="btn-outline" @click="refresh()">Tekrar dene</button>
+      <RouterLink to="/experiences" class="btn-ghost">Deneyimlere dön</RouterLink>
+    </div>
+  </div>
+
+  <div v-else-if="loading && !exp" class="container-narrow animate-pulse py-8">
+    <div class="h-8 w-2/3 rounded bg-line/60" />
+    <div class="mt-6 h-[360px] rounded-xl bg-line/60" />
+  </div>
+
+  <div v-else-if="!exp" class="container-narrow py-24 text-center">
     <h1 class="text-2xl font-semibold">Deneyim bulunamadı</h1>
     <RouterLink to="/experiences" class="btn-outline mt-6">Deneyimlere dön</RouterLink>
   </div>
+
   <article v-else class="container-narrow py-8 pb-28 md:pb-12">
-    <button class="mb-4 flex items-center gap-1 text-sm font-semibold hover:underline" @click="router.push('/experiences')">
+    <button type="button" class="mb-4 flex items-center gap-1 text-sm font-semibold hover:underline" @click="router.push('/experiences')">
       <AppIcon name="ChevronLeft" :size="16" /> Tüm deneyimler
     </button>
     <h1 class="text-[26px] font-semibold md:text-[32px]">{{ exp.title }}</h1>
@@ -109,6 +166,7 @@ const addToCart = (): void => {
             <button
               v-for="d in days"
               :key="d"
+              type="button"
               class="shrink-0 rounded-xl border px-3 py-2 text-sm"
               :class="date === d ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink'"
               @click="date = d; time = null"
@@ -122,6 +180,7 @@ const addToCart = (): void => {
             <button
               v-for="s in exp.slots"
               :key="s"
+              type="button"
               class="rounded-xl border px-3 py-3 text-left text-sm"
               :class="time === s ? 'border-ink ring-1 ring-ink' : 'border-line hover:border-ink'"
               @click="time = s"
@@ -132,11 +191,11 @@ const addToCart = (): void => {
 
           <div class="mt-2 border-t border-line"><CounterRow v-model="guests" label="Kişi" :min="1" :max="exp.maxGuests" /></div>
 
-          <button class="btn-brand mt-2 w-full" :disabled="!time || booking" @click="book">
+          <button type="button" class="btn-brand mt-2 w-full" :disabled="!time || booking" @click="book">
             <span v-if="booking" class="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
             <span v-else>{{ time ? `${formatPrice(total)} · Rezervasyon yapın` : 'Saat seçin' }}</span>
           </button>
-          <button class="btn-outline mt-3 w-full gap-2" :disabled="!time" @click="addToCart">
+          <button type="button" class="btn-outline mt-3 w-full gap-2" :disabled="!time" @click="addToCart">
             <AppIcon name="ShoppingBag" :size="18" /> Sepete ekle
           </button>
           <p v-if="time" class="mt-3 text-center text-sm text-muted">{{ formatLong(date) }} · {{ time }}</p>

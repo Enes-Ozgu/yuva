@@ -4,24 +4,43 @@ import { useRoute } from 'vue-router'
 import { themedPhoto } from '~/services/hydratePhotos'
 import { PLACEHOLDER } from '~/services/photos'
 import AppIcon from '~/components/atoms/AppIcon.vue'
-import { useAsync } from '~/composables/useAsync'
 import { api } from '~/services/api'
+import { useCatalogStore } from '~/stores/catalog'
+import { usePageSeo } from '~/composables/usePageSeo'
 import { formatPrice, formatRating } from '#shared/utils/format'
+import type { Experience } from '#shared/types'
 
 definePageMeta({ name: 'experiences', title: 'Deneyimler' })
 
-const { data, loading, run } = useAsync(() => api.experiences())
+const route = useRoute()
+const catalog = useCatalogStore()
+const cat = ref<string | null>(null)
+const city = computed(() => (typeof route.query.city === 'string' ? route.query.city : null))
+
+usePageSeo({
+  title: () => (city.value ? `${city.value} deneyimleri` : 'Deneyimler'),
+  description: 'Yerel uzmanlarla yemek atölyeleri, balon turları, tekne gezileri ve benzersiz etkinlikler.',
+})
+
+const { data, status, error, refresh } = await useAsyncData('experiences', async () => {
+  const exps = await api.experiences()
+  return catalog.upsertExperiences(exps).map((e) => e.id)
+})
+
+const loading = computed(() => status.value === 'pending')
+const allExperiences = computed<Experience[]>(() =>
+  (data.value ?? []).map((id) => catalog.getExperience(id)).filter((e): e is Experience => !!e),
+)
+
 const hero = ref(PLACEHOLDER)
 onMounted(async () => {
-  void run()
   hero.value = (await themedPhoto(['hot air balloons Cappadocia sunrise'])) ?? PLACEHOLDER
 })
 
-const route = useRoute()
-const cat = ref<string | null>(null)
-const city = computed(() => (typeof route.query.city === 'string' ? route.query.city : null))
-const categories = computed(() => [...new Set((data.value ?? []).map((e) => e.category))])
-const items = computed(() => (data.value ?? []).filter((e) => (!cat.value || e.category === cat.value) && (!city.value || e.city === city.value)))
+const categories = computed(() => [...new Set(allExperiences.value.map((e) => e.category))])
+const items = computed(() =>
+  allExperiences.value.filter((e) => (!cat.value || e.category === cat.value) && (!city.value || e.city === city.value)),
+)
 </script>
 
 <template>
@@ -35,15 +54,28 @@ const items = computed(() => (data.value ?? []).filter((e) => (!cat.value || e.c
     </section>
 
     <div class="hide-scrollbar mb-8 flex gap-3 overflow-x-auto">
-      <button class="chip" :class="!cat && 'chip-active'" @click="cat = null">Tümü</button>
-      <button v-for="c in categories" :key="c" class="chip shrink-0" :class="cat === c && 'chip-active'" @click="cat = c">{{ c }}</button>
+      <button type="button" class="chip" :class="!cat && 'chip-active'" @click="cat = null">Tümü</button>
+      <button v-for="c in categories" :key="c" type="button" class="chip shrink-0" :class="cat === c && 'chip-active'" @click="cat = c">{{ c }}</button>
     </div>
 
-    <div class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-5">
-      <template v-if="loading && !data">
-        <div v-for="i in 8" :key="i" class="aspect-[4/5] animate-pulse rounded-xl bg-line/60" />
-      </template>
-      <RouterLink v-for="e in items" v-else :key="e.id" :to="{ name: 'experience', params: { id: e.id } }" class="group">
+    <div v-if="error && !allExperiences.length" class="py-20 text-center">
+      <AppIcon name="TriangleAlert" :size="40" class="mx-auto text-brand" />
+      <h2 class="mt-4 text-xl font-semibold">Deneyimler yüklenemedi</h2>
+      <p class="mt-1 text-muted">{{ error.message || 'Lütfen tekrar deneyin.' }}</p>
+      <button type="button" class="btn-outline mt-6" @click="refresh()">Tekrar dene</button>
+    </div>
+
+    <div v-else-if="loading && !allExperiences.length" class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-5">
+      <div v-for="i in 8" :key="i" class="aspect-[4/5] animate-pulse rounded-xl bg-line/60" />
+    </div>
+
+    <div v-else-if="!items.length" class="py-20 text-center">
+      <h2 class="text-xl font-semibold">Eşleşen deneyim bulunamadı</h2>
+      <button v-if="cat" type="button" class="btn-outline mt-6" @click="cat = null">Tüm deneyimleri göster</button>
+    </div>
+
+    <div v-else class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-5">
+      <RouterLink v-for="e in items" :key="e.id" :to="{ name: 'experience', params: { id: e.id } }" class="group">
         <div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-soft">
           <img :src="e.image" :alt="e.title" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
           <span class="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-xs font-semibold">{{ e.category }}</span>
