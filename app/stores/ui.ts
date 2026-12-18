@@ -21,6 +21,7 @@ export const useUiStore = defineStore('ui', () => {
     modalPayload.value = {}
   }
   function toast(message: string, kind: Toast['kind'] = 'info', ms = 3500): void {
+    if (toasts.value.some((t) => t.kind === kind && t.message === message)) return
     const id = ++seq
     toasts.value.push({ id, message, kind })
     setTimeout(() => dismiss(id), ms)
