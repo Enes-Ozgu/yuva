@@ -39,6 +39,8 @@ export default defineNuxtConfig({
    */
   runtimeConfig: {
     public: {
+      /** Express API adresi (server-api). NUXT_PUBLIC_API_BASE ile değişir. */
+      apiBase: 'http://localhost:3001/api',
       firebase: {
         apiKey: '',
         authDomain: '',
