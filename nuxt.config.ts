@@ -39,17 +39,34 @@ export default defineNuxtConfig({
     '/experiences': { ssr: true },
     '/experiences/**': { ssr: true },
     '/users/show/**': { ssr: true },
+    '/kampanyalar': { ssr: true },
+    '/kampanyalar/**': { ssr: true },
+    '/kategori/**': { ssr: true },
 
     // SSG — statik bilgi sayfaları
     '/help': { prerender: true },
     '/host': { prerender: true },
     '/sitemap': { prerender: true },
+    '/hakkimizda': { prerender: true },
+    '/iletisim': { prerender: true },
+    '/gizlilik': { prerender: true },
+    '/iade-kosullari': { prerender: true },
+    '/kullanim-kosullari': { prerender: true },
     ...Object.fromEntries(INFO_PAGES.map((p) => [`/info/${p.slug}`, { prerender: true }])),
+
+    // Eski bilgi sayfalarından yeni SSG rotalarına yönlendirmeler
+    '/info/gizlilik': { redirect: '/gizlilik' },
+    '/info/kosullar': { redirect: '/kullanim-kosullari' },
+    '/info/iptal-secenekleri': { redirect: '/iade-kosullari' },
 
     // CSR — kullanıcıya özel sayfalar
     '/cart': { ssr: false },
+    '/checkout': { ssr: false },
+    '/order-confirmation/**': { ssr: false },
     '/book/**': { ssr: false },
     '/login': { ssr: false },
+    '/register': { ssr: false },
+    '/forgot-password': { ssr: false },
     '/credits': { ssr: false },
     '/wishlists': { ssr: false },
     '/wishlists/**': { ssr: false },

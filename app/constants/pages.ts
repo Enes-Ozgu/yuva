@@ -42,20 +42,6 @@ export const INFO_PAGES: InfoPage[] = [
     ],
   },
   {
-    slug: 'iptal-secenekleri',
-    group: 'Destek',
-    title: 'İptal seçenekleri',
-    icon: 'CalendarX',
-    intro: 'Her ilanın iptal politikası ilan sayfasında ve ödeme ekranında açıkça gösterilir.',
-    sections: [
-      { heading: 'Esnek', body: 'Girişten 24 saat öncesine kadar ücretsiz iptal. Sonrasında ilk gece ücreti iade edilmez.' },
-      { heading: 'Orta', body: 'Girişten 5 gün öncesine kadar ücretsiz iptal. Sonrasında ilk gece ve hizmet bedeli iade edilmez.' },
-      { heading: 'Katı', body: 'Rezervasyondan sonraki 48 saat içinde ücretsiz iptal. Sonrasında toplam tutarın %50\'si iade edilir.' },
-      { heading: 'Nasıl iptal ederim?', body: 'Seyahatler sayfasından rezervasyonu açın ve "Rezervasyonu iptal et" düğmesine dokunun. İade tutarı iptal anında hesaplanır.' },
-    ],
-    cta: { label: 'Seyahatlerime git', to: '/trips' },
-  },
-  {
     slug: 'komsuluk-sorunu',
     group: 'Destek',
     title: 'Komşuluk sorunu bildirin',
@@ -170,30 +156,6 @@ export const INFO_PAGES: InfoPage[] = [
     sections: [
       { heading: 'Nasıl çalışır?', body: 'Hediye kartları konaklamalarda ve deneyimlerde kullanılabilir, son kullanma tarihi yoktur (demo).', bullets: ['250 ₺ ile 25.000 ₺ arası tutar seçin', 'E-posta ile anında gönderin', 'Alıcı ödeme ekranında kodu girer'] },
     ],
-  },
-  // ---------------- Yasal ----------------
-  {
-    slug: 'gizlilik',
-    group: 'Yasal',
-    title: 'Gizlilik politikası',
-    icon: 'Lock',
-    intro: 'Bu demo hiçbir kişisel veriyi sunucuya göndermez.',
-    sections: [
-      { heading: 'Hangi veriler saklanır?', body: 'Hesap, favori, seyahat ve mesaj verileri yalnızca tarayıcınızın localStorage alanında tutulur. Tarayıcı verilerini sildiğinizde veya Giriş ve güvenlik sayfasından "Demo verilerini sıfırla" seçtiğinizde silinir.' },
-      { heading: 'Üçüncü taraflar', body: 'Fotoğraflar Wikimedia Commons\'tan, avatarlar pravatar.cc\'den, harita karoları CARTO/OpenStreetMap\'ten yüklenir. Bu servisler standart web istekleri alır.' },
-    ],
-  },
-  {
-    slug: 'kosullar',
-    group: 'Yasal',
-    title: 'Hizmet koşulları',
-    icon: 'FileText',
-    intro: 'Yuva eğitim amaçlı bir arayüz demosudur; gerçek rezervasyon veya ödeme yapılmaz.',
-    sections: [
-      { heading: 'Kullanım', body: 'İlanlar, fiyatlar, ev sahipleri ve yorumlar uydurma demo verilerdir.' },
-      { heading: 'Görseller', body: 'Fotoğraflar ilgili lisanslar (çoğunlukla CC BY / CC BY-SA) kapsamında kullanılır; yazar ve lisans bilgileri Görsel kaynakları sayfasındadır.' },
-    ],
-    cta: { label: 'Görsel kaynakları', to: '/credits' },
   },
 ]
 
