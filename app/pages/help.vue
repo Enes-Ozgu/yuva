@@ -1,8 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
+import { usePageSeo } from '~/composables/usePageSeo'
 
 definePageMeta({ name: 'help', compactHeader: true, title: 'Yardım Merkezi' })
+
+usePageSeo({
+  title: 'Yardım Merkezi',
+  description: 'Rezervasyon, iptal, ödeme ve ev sahipliği hakkında sık sorulan sorular ve rehberler.',
+})
 
 const audience = ref<'guest' | 'host'>('guest')
 const q = ref('')

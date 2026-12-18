@@ -3,12 +3,19 @@ import { usePageParams } from '~/composables/usePageParams'
 import { computed } from 'vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import { getInfoPage, INFO_PAGES } from '~/constants/pages'
+import { usePageSeo } from '~/composables/usePageSeo'
 
 definePageMeta({ name: 'info', compactHeader: true, title: 'Yardım' })
 
 const props = usePageParams<{ slug: string }>()
 const page = computed(() => getInfoPage(props.slug))
 const siblings = computed(() => INFO_PAGES.filter((p) => p.group === page.value?.group && p.slug !== props.slug))
+
+usePageSeo({
+  title: () => page.value?.title ?? 'Bilgi',
+  description: () => page.value?.intro ?? 'Yuva bilgilendirme sayfası.',
+  type: 'article',
+})
 </script>
 
 <template>

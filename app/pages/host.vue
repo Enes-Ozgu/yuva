@@ -1,22 +1,41 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { themedPhoto } from '~/services/hydratePhotos'
 import { PLACEHOLDER } from '~/services/photos'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import { formatPrice } from '#shared/utils/format'
-import { useCatalogStore } from '~/stores/catalog'
-
-const catalog = useCatalogStore()
+import { usePageSeo } from '~/composables/usePageSeo'
+import { api } from '~/services/api'
 
 definePageMeta({ name: 'host-landing', compactHeader: true, title: 'Ev sahibi olun' })
 
-const cities = [...new Set(catalog.listings.map((l) => l.city))]
-const city = ref(cities[0] ?? 'İstanbul')
-const nights = ref(7)
-const avgNight = computed(() => {
-  const ls = catalog.listings.filter((l) => l.city === city.value)
-  return ls.reduce((s, l) => s + l.pricePerNight, 0) / Math.max(1, ls.length)
+usePageSeo({
+  title: 'Ev sahibi olun',
+  description: 'Evinizi Yuva\'ya taşıyın, şehrinize göre tahmini kazancınızı hesaplayın ve kolayca ilan verin.',
 })
+
+const { data: cityPrices, error, refresh } = await useAsyncData('host-city-prices', async () => {
+  const ls = await api.listings()
+  const map = new Map<string, { sum: number; count: number }>()
+  for (const l of ls) {
+    const entry = map.get(l.city) ?? { sum: 0, count: 0 }
+    entry.sum += l.pricePerNight
+    entry.count += 1
+    map.set(l.city, entry)
+  }
+  return Array.from(map.entries()).map(([name, { sum, count }]) => ({
+    city: name,
+    avgNight: Math.round(sum / Math.max(1, count)),
+  }))
+})
+
+const cities = computed(() => (cityPrices.value ?? []).map((c) => c.city))
+const city = ref(cities.value[0] ?? 'İstanbul')
+watch(cities, (list) => {
+  if (list.length && !list.includes(city.value)) city.value = list[0] ?? 'İstanbul'
+})
+const nights = ref(7)
+const avgNight = computed(() => cityPrices.value?.find((c) => c.city === city.value)?.avgNight ?? 0)
 const estimate = computed(() => Math.round(avgNight.value * nights.value))
 
 const faqs = [
@@ -39,17 +58,23 @@ onMounted(async () => {
         <h1 class="text-5xl leading-tight font-bold">
           Yerinizi Yuva'ya taşıyın.<br /><span class="text-brand">Kazanmaya başlayın.</span>
         </h1>
-        <p class="mt-6 text-lg">
-          <b>{{ city }}</b> bölgesinde <b>{{ nights }} gece</b> için tahmini kazanç
-        </p>
-        <p class="mt-2 text-6xl font-bold">{{ formatPrice(estimate) }}</p>
-        <label class="mx-auto mt-8 block max-w-sm md:mx-0">
-          <input v-model.number="nights" type="range" min="1" max="30" class="w-full accent-ink" aria-label="Gece sayısı" />
-          <span class="text-sm text-muted">Ortalama {{ formatPrice(avgNight) }} gecelik fiyatla</span>
-        </label>
-        <select v-model="city" class="mt-6 rounded-full border border-line px-6 py-3 font-semibold outline-none">
-          <option v-for="c in cities" :key="c">{{ c }}</option>
-        </select>
+        <template v-if="error && !cities.length">
+          <p class="mt-6 text-muted">Şehir fiyat verileri yüklenemedi.</p>
+          <button type="button" class="btn-outline mt-4" @click="refresh()">Tekrar dene</button>
+        </template>
+        <template v-else>
+          <p class="mt-6 text-lg">
+            <b>{{ city }}</b> bölgesinde <b>{{ nights }} gece</b> için tahmini kazanç
+          </p>
+          <p class="mt-2 text-6xl font-bold">{{ formatPrice(estimate) }}</p>
+          <label class="mx-auto mt-8 block max-w-sm md:mx-0">
+            <input v-model.number="nights" type="range" min="1" max="30" class="w-full accent-ink" aria-label="Gece sayısı" />
+            <span class="text-sm text-muted">Ortalama {{ formatPrice(avgNight) }} gecelik fiyatla</span>
+          </label>
+          <select v-if="cities.length" v-model="city" class="mt-6 rounded-full border border-line px-6 py-3 font-semibold outline-none">
+            <option v-for="c in cities" :key="c">{{ c }}</option>
+          </select>
+        </template>
       </div>
       <div class="overflow-hidden rounded-3xl">
         <img :src="hero" alt="Tatil evi terası" class="aspect-square w-full object-cover" />
@@ -78,7 +103,7 @@ onMounted(async () => {
       <h2 class="mb-8 text-4xl font-bold">Sıkça sorulan sorular</h2>
       <div class="divide-y divide-line border-y border-line">
         <div v-for="([q, a], i) in faqs" :key="q">
-          <button class="flex w-full items-center justify-between py-6 text-left text-lg font-semibold" :aria-expanded="open === i" @click="open = open === i ? null : i">
+          <button type="button" class="flex w-full items-center justify-between py-6 text-left text-lg font-semibold" :aria-expanded="open === i" @click="open = open === i ? null : i">
             {{ q }} <AppIcon :name="open === i ? 'ChevronUp' : 'ChevronDown'" :size="20" />
           </button>
           <p v-if="open === i" class="pb-6 text-muted">{{ a }}</p>

@@ -1,12 +1,19 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { INFO_PAGES } from '~/constants/pages'
 import { useCatalogStore } from '~/stores/catalog'
+import { usePageSeo } from '~/composables/usePageSeo'
 
 const catalog = useCatalogStore()
 
 definePageMeta({ name: 'sitemap', compactHeader: true, title: 'Site haritası' })
 
-const groups = [
+usePageSeo({
+  title: 'Site haritası',
+  description: 'Yuva üzerindeki tüm sayfalar, bilgi rehberleri ve popüler destinasyonlar.',
+})
+
+const groups = computed(() => [
   {
     title: 'Keşfet',
     links: [
@@ -29,7 +36,7 @@ const groups = [
     ],
   })),
   { title: 'Destinasyonlar', links: catalog.cities.map((c) => ({ label: `${c.city}, ${c.country}`, to: `/s?location=${encodeURIComponent(c.city)}` })) },
-]
+])
 </script>
 
 <template>
