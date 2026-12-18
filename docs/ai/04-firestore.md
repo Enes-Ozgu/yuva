@@ -25,5 +25,6 @@ Altı koleksiyon. Belge başına kullanıcı: `users/{uid}`, `carts/{uid}`, `fav
    - `addresses`: sahibi; `uid` değiştirilemez
    - `reviews`: herkes okur; sahibi yazar; `rating` 1–5 tam sayı, `text` 10–1000 karakter; `uid`, `listingId`, `orderId` değiştirilemez; oluştururken ilgili `orders` belgesi bu kullanıcıya ait ve aynı ilan olmalı
 7. `auth.ts`: `resetPassword(email)` (Firebase `sendPasswordResetEmail`; yerelde simülasyon). Hesabın var olup olmadığını açığa vurma.
+8. `auth.ts` `init()`: çevrimdışıyken `setDoc` sonuçlanmadığı için `loadProfile` içindeki `await saveProfile` ilk açılışı (dolayısıyla `auth` middleware'ini) süresiz bekletebilir. Profil yazması `init()`'i bekletmesin; hata yine bildirilsin.
 
 Son mesaj: `SİL:` listesi, değişen dosyalar, riskler.

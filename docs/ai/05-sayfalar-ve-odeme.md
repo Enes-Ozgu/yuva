@@ -29,6 +29,7 @@
 - `account-settings/addresses.vue`: liste, ekle, düzenle, sil, varsayılan yap.
 - `account-settings/reviews.vue`: yorumlarım (düzenle, sil) ve yorum bekleyen konaklamalar.
 - `trips/[id].vue`: tamamlanan konaklamada "Yorum yaz". İlan detayındaki yorumlar = Express yorumları + `reviews` store'undan kullanıcı yorumları.
+- `notifications.vue`, `trips/index.vue`, `wishlists/index.vue`: `layout: 'account'`. Hesap menüsünde bağlantıları var, şu an tıklayınca menü kayboluyor. `AccountNav`'a adresler ve yorumlar eklensin.
 
 ## E. Bilgi sayfaları (SSG, kendi dosyaları)
 
