@@ -297,6 +297,7 @@ export interface CitySeed {
   /** Location-only amenities that are plausible here */
   locationAmenities: AmenityKey[]
   blurb: string
+  listingCount?: number
 }
 
 export interface Service {

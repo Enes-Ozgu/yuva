@@ -106,7 +106,15 @@ export function createCatalogRouter(repo: CatalogRepository): Router {
   })
 
   router.get('/cities', (_req, res) => {
-    sendOk(res, repo.getCities())
+    const counts = new Map<string, number>()
+    for (const l of repo.getListings()) {
+      counts.set(l.city, (counts.get(l.city) ?? 0) + 1)
+    }
+    const cities = repo.getCities().map((c) => ({
+      ...c,
+      listingCount: counts.get(c.city) ?? 0,
+    }))
+    sendOk(res, cities)
   })
 
   router.get('/services', (req, res) => {

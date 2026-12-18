@@ -191,6 +191,27 @@ export function errorMiddleware(
     return
   }
 
+  if (err && typeof err === 'object') {
+    const statusLike = err as { status?: unknown; statusCode?: unknown }
+    const status =
+      typeof statusLike.status === 'number'
+        ? statusLike.status
+        : typeof statusLike.statusCode === 'number'
+          ? statusLike.statusCode
+          : undefined
+    if (status !== undefined && status >= 400 && status <= 499) {
+      const body: ApiErrorBody = {
+        error: {
+          code: 'BAD_REQUEST',
+          message: 'Geçersiz istek.',
+        },
+      }
+      res.status(400).json(body)
+      return
+    }
+  }
+
+  console.error('[server-api] Internal error:', err)
   const body: ApiErrorBody = {
     error: {
       code: 'INTERNAL',

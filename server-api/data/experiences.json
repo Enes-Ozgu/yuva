@@ -4,13 +4,13 @@
     "title": "Kapadokya üzerinde gün doğumu balon turu",
     "city": "Kapadokya",
     "category": "Macera",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "image": "/placeholder.svg",
     "images": [
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg"
     ],
     "description": "Gün doğarken peri bacalarının üzerinde süzülün. Uçuş yaklaşık 1 saat sürer, iniş sonrası geleneksel kutlama yapılır.",
     "includes": [
@@ -40,13 +40,13 @@
     "title": "Kadıköy sokak lezzetleri yürüyüşü",
     "city": "İstanbul",
     "category": "Yemek",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "image": "/placeholder.svg",
     "images": [
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg"
     ],
     "description": "Kadıköy çarşısında esnafla tanışın; midye dolmadan kokoreçe, lokumdan Türk kahvesine 10 farklı lezzet tadın.",
     "includes": [
@@ -74,13 +74,13 @@
     "title": "Ege usulü zeytinyağlı yemek atölyesi",
     "city": "Alaçatı",
     "category": "Yemek",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "image": "/placeholder.svg",
     "images": [
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg"
     ],
     "description": "Bahçeden toplanan otlarla Ege mezeleri ve zeytinyağlıları hazırlayın, ardından hep birlikte sofraya oturun.",
     "includes": [
@@ -109,13 +109,13 @@
     "title": "Kaş'ta tüplü dalış başlangıç dersi",
     "city": "Kaş",
     "category": "Spor",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "image": "/placeholder.svg",
     "images": [
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg"
     ],
     "description": "Deneyim gerektirmez. Havuzda kısa eğitimin ardından eğitmeninizle birlikte 12 metreye kadar dalış yapın.",
     "includes": [
@@ -143,13 +143,13 @@
     "title": "Montmartre'da sulu boya resim",
     "city": "Paris",
     "category": "Sanat",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "image": "/placeholder.svg",
     "images": [
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg"
     ],
     "description": "Ressamlar meydanında yerel bir sanatçıyla Paris çatılarını sulu boyayla resmedin.",
     "includes": [
@@ -177,13 +177,13 @@
     "title": "Toskana bağlarında şarap tadımı",
     "city": "Toskana",
     "category": "Yemek",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "image": "/placeholder.svg",
     "images": [
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg"
     ],
     "description": "Aile işletmesi bir bağda üretim sürecini öğrenin, peynir ve zeytinyağı eşliğinde 5 farklı şarap tadın.",
     "includes": [
@@ -212,13 +212,13 @@
     "title": "Bodrum koylarında tekne turu",
     "city": "Bodrum",
     "category": "Doğa",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "image": "/placeholder.svg",
     "images": [
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg"
     ],
     "description": "Geleneksel bir gulette gün boyu koy koy gezin, berrak sularda yüzün ve teknede pişen öğle yemeğinin tadını çıkarın.",
     "includes": [
@@ -245,13 +245,13 @@
     "title": "Bali'de pirinç teraslarında yoga",
     "city": "Bali",
     "category": "Sağlık",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "image": "/placeholder.svg",
     "images": [
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg"
     ],
     "description": "Pirinç teraslarına bakan açık hava platformunda 90 dakikalık yoga ve nefes seansı.",
     "includes": [
@@ -279,13 +279,13 @@
     "title": "Boğaz'da gün batımı kano turu",
     "city": "İstanbul",
     "category": "Spor",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "image": "/placeholder.svg",
     "images": [
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg"
     ],
     "description": "Rumeli Hisarı önünden başlayıp Boğaz'ın sakin koylarında gün batımına kürek çekin.",
     "includes": [
@@ -312,13 +312,13 @@
     "title": "Rize yaylalarında fotoğraf yürüyüşü",
     "city": "Rize",
     "category": "Doğa",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "image": "/placeholder.svg",
     "images": [
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-      "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg",
+      "/placeholder.svg"
     ],
     "description": "Sis bulutları arasındaki yayla evlerini ve çay bahçelerini profesyonel bir fotoğrafçıyla keşfedin.",
     "includes": [

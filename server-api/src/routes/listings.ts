@@ -180,7 +180,7 @@ export function createListingsRouter(repo: CatalogRepository): Router {
         return { listing: l, score: sameCity + sharedCats }
       })
       .sort((a, b) => b.score - a.score || b.listing.rating - a.listing.rating)
-      .slice(0, 4)
+      .slice(0, 8)
       .map((item) => item.listing)
 
     sendOk(res, scored)

@@ -10,7 +10,7 @@
     "reviewsCount": 128,
     "provider": "Şef Derya",
     "query": "Turkish meze",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    "image": "/placeholder.svg"
   },
   {
     "id": "s2",
@@ -23,7 +23,7 @@
     "reviewsCount": 342,
     "provider": "Mehmet",
     "query": "Cappadocia hot air balloons",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    "image": "/placeholder.svg"
   },
   {
     "id": "s3",
@@ -36,7 +36,7 @@
     "reviewsCount": 87,
     "provider": "Ayşe",
     "query": "massage spa",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    "image": "/placeholder.svg"
   },
   {
     "id": "s4",
@@ -49,7 +49,7 @@
     "reviewsCount": 64,
     "provider": "Ece",
     "query": "yoga beach",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    "image": "/placeholder.svg"
   },
   {
     "id": "s5",
@@ -62,7 +62,7 @@
     "reviewsCount": 211,
     "provider": "Luca",
     "query": "pizza oven",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    "image": "/placeholder.svg"
   },
   {
     "id": "s6",
@@ -75,7 +75,7 @@
     "reviewsCount": 503,
     "provider": "Camille",
     "query": "Eiffel Tower Paris",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    "image": "/placeholder.svg"
   },
   {
     "id": "s7",
@@ -88,7 +88,7 @@
     "reviewsCount": 45,
     "provider": "Kerem",
     "query": "Uludağ ski resort",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    "image": "/placeholder.svg"
   },
   {
     "id": "s8",
@@ -101,6 +101,6 @@
     "reviewsCount": 389,
     "provider": "Made",
     "query": "Bali villa pool",
-    "image": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20fill%3D%22%23f0f0f0%22%2F%3E%3Cpath%20d%3D%22M48%2050%2060%2039l12%2011v12H64v-7h-8v7h-8z%22%20fill%3D%22none%22%20stroke%3D%22%23c8c8c8%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+    "image": "/placeholder.svg"
   }
 ]
