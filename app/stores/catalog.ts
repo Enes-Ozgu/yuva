@@ -152,6 +152,7 @@ export const useCatalogStore = defineStore('catalog', () => {
   const getListing = (id: ID): Listing | undefined => listingsById.value[id]
   const getHost = (id: ID): Host | undefined => hostsById.value[id]
   const getExperience = (id: ID): Experience | undefined => experiences.value.find((e) => e.id === id)
+  const getCampaign = (slug: string): Campaign | undefined => campaigns.value.find((c) => c.slug === slug)
 
   /** GET /api/listings */
   async function search(
@@ -196,6 +197,7 @@ export const useCatalogStore = defineStore('catalog', () => {
     getListing,
     getHost,
     getExperience,
+    getCampaign,
     search,
     detail,
     similar,

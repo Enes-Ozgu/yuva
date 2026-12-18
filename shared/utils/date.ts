@@ -9,6 +9,16 @@ export const toISODate = (d: Date): string => {
 }
 
 export const parseISODate = (s: string): Date => {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    const [y, m, d] = s.split('-').map(Number)
+    return new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1)
+  }
+  if (s.includes('T')) {
+    const parsed = new Date(s)
+    if (!Number.isNaN(parsed.getTime())) {
+      return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate())
+    }
+  }
   const [y, m, d] = s.split('-').map(Number)
   return new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1)
 }

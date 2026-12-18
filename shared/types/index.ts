@@ -231,6 +231,24 @@ export interface Trip {
 
 export type OrderStatus = 'confirmed' | 'cancelled'
 
+export type CheckInMethod = 'smart-lock' | 'host-greets' | 'reception'
+
+export interface CheckInPreference {
+  method: CheckInMethod
+  arrivalWindow: string
+  note?: string
+}
+
+export interface OrderAddressSnapshot {
+  title: string
+  fullName: string
+  phone: string
+  city: string
+  district: string
+  line: string
+  postalCode: string
+}
+
 export interface StayOrder {
   id: ID
   uid: ID
@@ -244,6 +262,12 @@ export interface StayOrder {
   createdAt: string
   confirmationCode: string
   messageToHost?: string
+  campaignSlug?: string
+  checkoutId?: ID
+  addressId?: ID
+  addressSnapshot?: OrderAddressSnapshot
+  checkInPreference?: CheckInPreference
+  cardLast4?: string
 }
 
 export interface ExperienceOrder {
@@ -258,6 +282,11 @@ export interface ExperienceOrder {
   status: OrderStatus
   createdAt: string
   confirmationCode: string
+  checkoutId?: ID
+  addressId?: ID
+  addressSnapshot?: OrderAddressSnapshot
+  checkInPreference?: CheckInPreference
+  cardLast4?: string
 }
 
 export type Order = StayOrder | ExperienceOrder
@@ -323,6 +352,10 @@ export interface PriceBreakdown {
   serviceFee: number
   taxes: number
   total: number
+  weeklyDiscount?: number
+  campaignDiscount?: number
+  campaignRate?: number
+  campaignTitle?: string
 }
 
 export type Toast = { id: number; message: string; kind: 'info' | 'success' | 'error' }
@@ -392,6 +425,7 @@ export interface StayCartItem {
   checkIn: string
   checkOut: string
   guests: GuestCounts
+  campaignSlug?: string
   addedAt: string
 }
 
@@ -415,7 +449,9 @@ export interface CartLine {
   image: string
   detail: string
   total: number
-  to: { name: string; params: { id: string } }
+  campaignDiscount?: number
+  campaignTitle?: string
+  to: { name: string; params: { id: string }; query?: Record<string, string> }
   /** Tarihi geçmiş / dolu tarih vb. — ödeme öncesi kullanıcı uyarılır. */
   problem: string | null
 }
