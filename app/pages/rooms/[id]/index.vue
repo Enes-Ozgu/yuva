@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { usePageParams } from '~/composables/usePageParams'
 import { computed, onMounted, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import UserAvatar from '~/components/atoms/UserAvatar.vue'
 import BaseModal from '~/components/molecules/BaseModal.vue'
 import DateRangePicker from '~/components/molecules/DateRangePicker.vue'
-import HeartButton from '~/components/atoms/HeartButton.vue'
+import SaveButton from '~/components/organisms/SaveButton.vue'
 import ReservationCard from '~/components/organisms/ReservationCard.vue'
-import ListingCard from '~/components/molecules/ListingCard.vue'
+import ListingTile from '~/components/organisms/ListingTile.vue'
 import ListingsMap from '~/components/organisms/ListingsMap.vue'
 import { useCatalogStore } from '~/stores/catalog'
 import { useSearchStore } from '~/stores/search'
@@ -27,14 +27,11 @@ definePageMeta({ name: 'listing', compactHeader: true, hideMobileNav: true })
 
 const props = usePageParams<{ id: string }>()
 const catalog = useCatalogStore()
-const route = useRoute()
 const router = useRouter()
 const search = useSearchStore()
 const ui = useUiStore()
 const auth = useAuthStore()
 const data = useUserDataStore()
-
-search.hydrateFromRoute(route.query)
 
 const { data: roomData, status, error, refresh } = await useAsyncData(
   () => `room:${props.id}`,
@@ -52,7 +49,7 @@ const { data: roomData, status, error, refresh } = await useAsyncData(
       }
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) {
-        throw createError({ statusCode: 404, statusMessage: 'İlan bulunamadı', fatal: true })
+        throw createError({ statusCode: 404, message: 'İlan bulunamadı', fatal: true })
       }
       throw e
     }
@@ -60,7 +57,7 @@ const { data: roomData, status, error, refresh } = await useAsyncData(
 )
 
 if (error.value?.statusCode === 404) {
-  throw createError({ statusCode: 404, statusMessage: 'İlan bulunamadı', fatal: true })
+  throw createError({ statusCode: 404, message: 'İlan bulunamadı', fatal: true })
 }
 
 const loading = computed(() => status.value === 'pending')
@@ -168,7 +165,7 @@ const mobileReserve = (): void => {
         <button class="grid h-9 w-9 place-items-center rounded-full bg-white shadow" aria-label="Paylaş" @click="ui.open('share', { listingId: listing.id })">
           <AppIcon name="Share" :size="16" />
         </button>
-        <span class="grid h-9 w-9 place-items-center rounded-full bg-white shadow"><HeartButton :listing-id="listing.id" /></span>
+        <span class="grid h-9 w-9 place-items-center rounded-full bg-white shadow"><SaveButton :listing-id="listing.id" /></span>
       </div>
       <RouterLink :to="{ name: 'listing-photos', params: { id: listing.id } }" class="absolute right-4 bottom-4 rounded bg-black/60 px-2 py-0.5 text-xs text-white">
         1 / {{ listing.images.length }}
@@ -183,7 +180,7 @@ const mobileReserve = (): void => {
           <button class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold underline hover:bg-soft" @click="ui.open('share', { listingId: listing.id })">
             <AppIcon name="Share" :size="16" /> Paylaş
           </button>
-          <HeartButton :listing-id="listing.id" variant="inline" />
+          <SaveButton :listing-id="listing.id" variant="inline" />
         </div>
       </div>
 
@@ -417,7 +414,7 @@ const mobileReserve = (): void => {
       <section v-if="similar?.length" class="border-t border-line py-12">
         <h2 class="mb-6 text-[22px] font-semibold">{{ listing.city }} bölgesindeki diğer yerler</h2>
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <ListingCard v-for="s in similar.slice(0, 4)" :key="s.id" :listing="s" />
+          <ListingTile v-for="s in similar.slice(0, 4)" :key="s.id" :listing="s" />
         </div>
       </section>
     </div>

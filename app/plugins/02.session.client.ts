@@ -4,8 +4,8 @@ import { hydratePhotos } from '~/services/hydratePhotos'
 /**
  * İstemci oturum ve fotoğraf eklentisi:
  * - CSR başlangıcında oturumu hemen geri yükler (`await auth.init()`).
- * - SSR/SSG hidrasyonunda `app:mounted` sonrasına erteler, hidrasyonu bekletmez.
- * - `hydratePhotos()` her durumda `app:mounted` sonrası çağrılır.
+ * - SSR/SSG hidrasyonunda `app:suspense:resolve` sonrasına erteler, hidrasyonu bekletmez.
+ * - `hydratePhotos()` SSR/SSG'de `app:suspense:resolve`, CSR'da `app:mounted` sonrası çağrılır.
  */
 export default defineNuxtPlugin({
   name: 'yuva-session',
@@ -14,13 +14,17 @@ export default defineNuxtPlugin({
     const auth = useAuthStore()
     const isHydrating = nuxtApp.isHydrating && nuxtApp.payload.serverRendered
 
+    if (isHydrating) {
+      nuxtApp.hooks.hookOnce('app:suspense:resolve', () => {
+        void auth.init()
+        void hydratePhotos()
+      })
+      return
+    }
+
     nuxtApp.hooks.hookOnce('app:mounted', () => {
-      if (isHydrating) void auth.init()
       void hydratePhotos()
     })
-
-    if (!isHydrating) {
-      await auth.init()
-    }
+    await auth.init()
   },
 })

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { usePageParams } from '~/composables/usePageParams'
 import { computed, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import BaseModal from '~/components/molecules/BaseModal.vue'
 import DateRangePicker from '~/components/molecules/DateRangePicker.vue'
@@ -21,17 +21,15 @@ import { useCatalogReady } from '~/composables/useCatalogReady'
 const catalog = useCatalogStore()
 const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 
-definePageMeta({ name: 'checkout', compactHeader: true, hideMobileNav: true, title: 'Onayla ve öde' })
+definePageMeta({ name: 'checkout', layout: 'checkout', compactHeader: true, hideMobileNav: true, title: 'Onayla ve öde' })
 
 const props = usePageParams<{ id: string }>()
-const route = useRoute()
 const router = useRouter()
 const search = useSearchStore()
 const auth = useAuthStore()
 const data = useUserDataStore()
 const ui = useUiStore()
 
-search.hydrateFromRoute(route.query)
 const listing = computed(() => catalog.getListing(props.id))
 
 const checkIn = ref(search.query.checkIn)
