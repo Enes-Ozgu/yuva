@@ -8,6 +8,8 @@ const route = useRoute()
 const items = [
   { to: '/account-settings', label: 'Hesap özeti', icon: 'CircleUserRound', exact: true },
   { to: '/account-settings/personal-info', label: 'Kişisel bilgiler', icon: 'IdCard', exact: false },
+  { to: '/account-settings/addresses', label: 'Adreslerim', icon: 'MapPin', exact: false },
+  { to: '/account-settings/reviews', label: 'Yorumlarım', icon: 'Star', exact: false },
   { to: '/account-settings/login-and-security', label: 'Giriş ve güvenlik', icon: 'Shield', exact: false },
   { to: '/account-settings/preferences', label: 'Genel tercihler', icon: 'SlidersHorizontal', exact: false },
   { to: '/notifications', label: 'Bildirimler', icon: 'Bell', exact: false },

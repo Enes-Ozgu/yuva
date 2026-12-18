@@ -12,6 +12,8 @@ const router = useRouter()
 
 const cards = [
   { to: '/account-settings/personal-info', icon: 'IdCard', title: 'Kişisel bilgiler', desc: 'Kişisel bilgilerinizi ve size nasıl ulaşabileceğimizi belirtin' },
+  { to: '/account-settings/addresses', icon: 'MapPin', title: 'Adreslerim', desc: 'Ödeme ve iletişim adreslerinizi ekleyin, düzenleyin veya varsayılan yapın' },
+  { to: '/account-settings/reviews', icon: 'Star', title: 'Yorumlarım', desc: 'Tamamlanan konaklamalarınızı değerlendirin ve yorumlarınızı yönetin' },
   { to: '/account-settings/login-and-security', icon: 'Shield', title: 'Giriş ve güvenlik', desc: 'Şifrenizi güncelleyin ve hesabınızı güvenceye alın' },
   { to: '/account-settings/preferences', icon: 'SlidersHorizontal', title: 'Genel tercihler', desc: 'Varsayılan dilinizi, para biriminizi ve saat diliminizi ayarlayın' },
   { to: '/notifications', icon: 'Bell', title: 'Bildirimler', desc: 'Bildirim tercihlerinizi ve sizinle nasıl iletişim kurmak istediğinizi seçin' },

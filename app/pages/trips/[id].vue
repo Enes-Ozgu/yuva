@@ -6,7 +6,9 @@ import AppIcon from '~/components/atoms/AppIcon.vue'
 import BaseModal from '~/components/molecules/BaseModal.vue'
 import UserAvatar from '~/components/atoms/UserAvatar.vue'
 import ListingsMap from '~/components/organisms/ListingsMap.vue'
+import ReviewModal from '~/components/organisms/modals/ReviewModal.vue'
 import { useOrdersStore } from '~/stores/orders'
+import { useReviewsStore } from '~/stores/reviews'
 import { useInboxStore } from '~/stores/inbox'
 import { useUiStore } from '~/stores/ui'
 import { formatLong } from '#shared/utils/date'
@@ -23,6 +25,7 @@ const props = usePageParams<{ id: string }>()
 const route = useRoute()
 const router = useRouter()
 const orders = useOrdersStore()
+const reviews = useReviewsStore()
 const inbox = useInboxStore()
 const ui = useUiStore()
 const trip = computed(() => orders.trips.find((t) => t.id === props.id))
@@ -30,6 +33,10 @@ const listing = computed(() => (trip.value ? catalog.getListing(trip.value.listi
 const host = computed(() => (listing.value ? catalog.getHost(listing.value.hostId) : undefined))
 const isNew = computed(() => route.query.new === '1')
 const confirmCancel = ref(false)
+const reviewModalOpen = ref(false)
+
+const canReview = computed(() => (trip.value ? reviews.canReviewOrder(trip.value.id) : false))
+const existingReview = computed(() => (trip.value ? reviews.byOrder(trip.value.id) ?? null : null))
 
 const message = (): void => {
   if (!listing.value) return
@@ -91,11 +98,36 @@ const cancel = async (): Promise<void> => {
         <div><div class="font-semibold">Ev sahibiniz {{ host.name }}</div><div class="text-sm text-muted">{{ host.yearsHosting }} yıldır ev sahibi</div></div>
       </div>
 
+      <div v-if="canReview" class="mt-6 rounded-xl border border-line bg-soft/40 p-5">
+        <template v-if="existingReview">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-semibold">Değerlendirmeniz</div>
+            <span class="text-sm tracking-widest text-brand">{{ '★'.repeat(existingReview.rating) }}{{ '☆'.repeat(5 - existingReview.rating) }}</span>
+          </div>
+          <p class="mt-2 text-sm text-muted">{{ existingReview.text }}</p>
+          <button type="button" class="btn-outline mt-4 text-sm" @click="reviewModalOpen = true">Yorumu düzenle</button>
+        </template>
+        <template v-else>
+          <div class="font-semibold">Konaklamanız nasıldı?</div>
+          <p class="mt-1 text-sm text-muted">Diğer misafirlere yardımcı olmak için deneyiminizi paylaşın.</p>
+          <button type="button" class="btn-brand mt-4 text-sm" @click="reviewModalOpen = true">Yorum yaz</button>
+        </template>
+      </div>
+
       <button v-if="trip.status === 'upcoming'" class="btn-outline mt-8 w-full" @click="confirmCancel = true">Rezervasyonu iptal et</button>
     </section>
     <aside class="sticky top-20 hidden h-[calc(100vh-80px)] lg:block">
       <ListingsMap :listings="[listing]" single :zoom="12" />
     </aside>
+
+    <ReviewModal
+      :open="reviewModalOpen"
+      :listing-id="listing.id"
+      :order-id="trip.id"
+      :listing-title="listing.title"
+      :review="existingReview"
+      @close="reviewModalOpen = false"
+    />
 
     <BaseModal :open="confirmCancel" title="Rezervasyonu iptal et" size="sm" :full-on-mobile="false" @close="confirmCancel = false">
       <p class="p-6 text-muted">İptal politikası kapsamında iade tutarı belirlenecektir. Devam etmek istiyor musunuz?</p>

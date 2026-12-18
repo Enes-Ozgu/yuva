@@ -4,14 +4,14 @@ import AppIcon from '~/components/atoms/AppIcon.vue'
 import { useInboxStore } from '~/stores/inbox'
 import { relativeTime } from '#shared/utils/date'
 
-definePageMeta({ name: 'notifications', middleware: 'auth', compactHeader: true, title: 'Bildirimler' })
+definePageMeta({ name: 'notifications', layout: 'account', middleware: 'auth', compactHeader: true, title: 'Bildirimler' })
 
 const inbox = useInboxStore()
 onMounted(() => setTimeout(() => inbox.markAllNotificationsRead(), 1500))
 </script>
 
 <template>
-  <div class="container-narrow max-w-[760px]! py-10">
+  <div class="max-w-[760px]">
     <h1 class="mb-8 text-[32px] font-semibold">Bildirimler</h1>
     <p v-if="!inbox.notifications.length" class="text-muted">Yeni bildiriminiz yok.</p>
     <ul class="divide-y divide-line">

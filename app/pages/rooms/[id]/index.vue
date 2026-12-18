@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { usePageParams } from '~/composables/usePageParams'
 import { computed, onUnmounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import UserAvatar from '~/components/atoms/UserAvatar.vue'
 import BaseModal from '~/components/molecules/BaseModal.vue'
@@ -15,40 +15,53 @@ import { useSearchStore } from '~/stores/search'
 import { useUiStore } from '~/stores/ui'
 import { useAuthStore } from '~/stores/auth'
 import { useFavoritesStore } from '~/stores/favorites'
+import { useReviewsStore } from '~/stores/reviews'
 import { useInboxStore } from '~/stores/inbox'
 import { usePageSeo } from '~/composables/usePageSeo'
 import { useAfterHydration } from '~/composables/useAfterHydration'
-import { ApiError } from '~/services/api'
+import { api, ApiError } from '~/services/api'
 import { AMENITIES, AMENITY_GROUP_LABELS } from '~/constants/catalog'
 import { formatPrice, formatRating } from '#shared/utils/format'
-import { formatMonthYear, formatShort } from '#shared/utils/date'
-import { priceBreakdown } from '~/utils/pricing'
-import type { Amenity, Listing, RatingBreakdown } from '#shared/types'
+import { formatMonthYear, formatShort, toISODate } from '#shared/utils/date'
+import { priceBreakdown, isListingEligibleForCampaign } from '~/utils/pricing'
+import type { Amenity, Campaign, Listing, RatingBreakdown, Review } from '#shared/types'
 
 definePageMeta({ name: 'listing', compactHeader: true, hideMobileNav: true })
 
 const props = usePageParams<{ id: string }>()
+const route = useRoute()
 const catalog = useCatalogStore()
 const router = useRouter()
 const search = useSearchStore()
 const ui = useUiStore()
 const auth = useAuthStore()
 const favorites = useFavoritesStore()
+const reviewsStore = useReviewsStore()
 const inbox = useInboxStore()
 
+const campaignSlug = computed(() => {
+  const raw = route.query.campaign
+  return typeof raw === 'string' && raw.length > 0 ? raw : null
+})
+
 const { data: roomData, status, error, refresh } = await useAsyncData(
-  () => `room:${props.id}`,
+  () => `room:${props.id}:${campaignSlug.value ?? ''}`,
   async () => {
     try {
-      const [det, sim] = await Promise.all([
+      const slug = campaignSlug.value
+      const [det, sim, cmp] = await Promise.all([
         catalog.detail(props.id),
         catalog.similar(props.id).catch(() => [] as Listing[]),
+        slug
+          ? Promise.resolve(catalog.getCampaign(slug)).then((cached) => cached ?? api.campaign(slug).catch(() => null))
+          : Promise.resolve<Campaign | null>(null),
       ])
       return {
         listingId: det.listing.id,
         hostId: det.host.id,
         reviews: det.reviews,
         similarIds: sim.map((l) => l.id),
+        campaign: cmp,
       }
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) {
@@ -66,7 +79,28 @@ if (error.value?.statusCode === 404) {
 const loading = computed(() => status.value === 'pending')
 const listing = computed(() => (roomData.value ? catalog.getListing(roomData.value.listingId) : undefined))
 const host = computed(() => (roomData.value ? catalog.getHost(roomData.value.hostId) : undefined))
-const reviews = computed(() => roomData.value?.reviews ?? [])
+const userListingReviews = computed<Review[]>(() =>
+  reviewsStore.forListing(props.id).map((r) => ({
+    id: r.id,
+    listingId: r.listingId,
+    author: r.authorName,
+    avatar: '',
+    location: 'Yuva misafiri',
+    date: toISODate(new Date(r.createdAt)),
+    rating: r.rating,
+    text: r.text,
+  })),
+)
+const reviews = computed<Review[]>(() => {
+  const apiReviews = roomData.value?.reviews ?? []
+  const userIds = new Set(userListingReviews.value.map((r) => r.id))
+  return [...userListingReviews.value, ...apiReviews.filter((r) => !userIds.has(r.id))].sort((a, b) =>
+    b.date.localeCompare(a.date),
+  )
+})
+const displayReviewsCount = computed(() =>
+  Math.max(reviews.value.length, (listing.value?.reviewsCount ?? 0) + userListingReviews.value.length),
+)
 const similar = computed<Listing[]>(() =>
   (roomData.value?.similarIds ?? []).map((id) => catalog.getListing(id)).filter((l): l is Listing => !!l),
 )
@@ -103,13 +137,17 @@ if (import.meta.client) {
   useAfterHydration(() => {
     if (!active) return
     void recordView(props.id)
+    void reviewsStore.loadForListing(props.id)
   })
 }
 
 watch(
   () => props.id,
   (id) => {
-    if (import.meta.client) void recordView(id)
+    if (import.meta.client) {
+      void recordView(id)
+      void reviewsStore.loadForListing(id)
+    }
   },
 )
 
@@ -141,7 +179,15 @@ const cancellationText = computed(
       strict: 'Rezervasyondan sonraki 48 saat içinde ücretsiz iptal. Sonrasında %50 iade.',
     })[listing.value?.cancellationPolicy ?? 'flexible'],
 )
-const breakdown = computed(() => (listing.value ? priceBreakdown(listing.value, search.query.checkIn, search.query.checkOut) : null))
+const activeCampaign = computed<Campaign | null>(() => {
+  const cmp = roomData.value?.campaign ?? (campaignSlug.value ? catalog.getCampaign(campaignSlug.value) ?? null : null)
+  if (!listing.value || !cmp) return null
+  return isListingEligibleForCampaign(listing.value, cmp) ? cmp : null
+})
+
+const breakdown = computed(() =>
+  listing.value ? priceBreakdown(listing.value, search.query.checkIn, search.query.checkOut, activeCampaign.value) : null,
+)
 
 const contactHost = (): void => {
   ui.requireAuth(auth.isLoggedIn, () => {
@@ -155,7 +201,14 @@ const mobileReserve = (): void => {
     document.getElementById('availability')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     return
   }
-  void router.push({ name: 'checkout', params: { id: props.id }, query: search.toRouteQuery() })
+  void router.push({
+    name: 'book',
+    params: { id: props.id },
+    query: {
+      ...search.toRouteQuery(),
+      ...(activeCampaign.value ? { campaign: activeCampaign.value.slug } : {}),
+    },
+  })
 }
 </script>
 
@@ -335,15 +388,27 @@ const mobileReserve = (): void => {
         </div>
 
         <aside class="hidden md:block">
-          <div class="sticky top-28"><ReservationCard :listing="listing" /></div>
+          <div class="sticky top-28 space-y-3">
+            <div
+              v-if="activeCampaign"
+              class="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
+            >
+              <AppIcon :name="activeCampaign.icon" :size="20" class="shrink-0 text-emerald-700" />
+              <div class="min-w-0">
+                <p class="font-semibold">{{ activeCampaign.title }} · %{{ Math.round(activeCampaign.discountRate * 100) }} indirim</p>
+                <p class="text-xs text-emerald-800">Tarih seçtiğinizde indirim fiyat dökümüne otomatik uygulanır.</p>
+              </div>
+            </div>
+            <ReservationCard :listing="listing" :campaign="activeCampaign" />
+          </div>
         </aside>
       </div>
 
       <!-- Reviews -->
       <section id="reviews" class="scroll-mt-24 border-t border-line py-12">
-        <template v-if="listing.reviewsCount">
+        <template v-if="displayReviewsCount">
           <h2 class="flex items-center gap-2 text-[22px] font-semibold">
-            <AppIcon name="Star" :size="18" class="fill-ink" /> {{ formatRating(listing.rating) }} · {{ listing.reviewsCount }} değerlendirme
+            <AppIcon name="Star" :size="18" class="fill-ink" /> {{ formatRating(listing.rating) }} · {{ displayReviewsCount }} değerlendirme
           </h2>
           <div class="mt-8 grid grid-cols-2 gap-6 md:grid-cols-6">
             <div v-for="(v, k) in listing.ratingBreakdown" :key="k" class="md:border-r md:border-line md:pr-4 md:last:border-0">
@@ -364,7 +429,7 @@ const mobileReserve = (): void => {
               <p class="mt-1 line-clamp-3">{{ r.text }}</p>
             </article>
           </div>
-          <button v-if="reviews.length > 6" class="btn-outline mt-10" @click="showReviews = true">{{ listing.reviewsCount }} değerlendirmenin tümünü göster</button>
+          <button v-if="reviews.length > 6" class="btn-outline mt-10" @click="showReviews = true">{{ displayReviewsCount }} değerlendirmenin tümünü göster</button>
         </template>
         <h2 v-else class="text-[22px] font-semibold">Henüz değerlendirme yok</h2>
       </section>
@@ -467,7 +532,7 @@ const mobileReserve = (): void => {
         </section>
       </div>
     </BaseModal>
-    <BaseModal :open="showReviews" :title="`${listing.reviewsCount} değerlendirme`" size="xl" @close="showReviews = false">
+    <BaseModal :open="showReviews" :title="`${displayReviewsCount} değerlendirme`" size="xl" @close="showReviews = false">
       <div class="space-y-10 p-6">
         <article v-for="r in reviews" :key="r.id">
           <div class="flex items-center gap-3">

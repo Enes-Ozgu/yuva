@@ -8,7 +8,7 @@ import { useCatalogReady } from '~/composables/useCatalogReady'
 const catalog = useCatalogStore()
 const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 
-definePageMeta({ name: 'wishlists', middleware: 'auth', compactHeader: true, title: 'Favoriler' })
+definePageMeta({ name: 'wishlists', layout: 'account', middleware: 'auth', compactHeader: true, title: 'Favoriler' })
 
 const favorites = useFavoritesStore()
 const covers = (ids: string[]) => ids.slice(0, 3).map((id) => catalog.getListing(id)?.images[0]).filter(Boolean) as string[]
@@ -16,7 +16,7 @@ const recent = computed(() => favorites.recentlyViewed.map((id) => catalog.getLi
 </script>
 
 <template>
-  <div class="container-page py-10">
+  <div>
     <h1 class="mb-8 text-[32px] font-semibold">Favoriler</h1>
     <div v-if="catalogError && !catalogReady" class="py-16 text-center">
       <AppIcon name="TriangleAlert" :size="40" class="mx-auto text-brand" />

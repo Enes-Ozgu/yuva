@@ -13,7 +13,7 @@ import { useCatalogReady } from '~/composables/useCatalogReady'
 const catalog = useCatalogStore()
 const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 
-definePageMeta({ name: 'trips', middleware: 'auth', compactHeader: true, title: 'Seyahatler' })
+definePageMeta({ name: 'trips', layout: 'account', middleware: 'auth', compactHeader: true, title: 'Seyahatler' })
 
 const orders = useOrdersStore()
 const route = useRoute()
@@ -44,7 +44,7 @@ const items = computed(() =>
 </script>
 
 <template>
-  <div class="container-page py-10">
+  <div>
     <h1 class="mb-6 text-[32px] font-semibold">Seyahatler</h1>
     <div class="mb-8 flex gap-6 border-b border-line">
       <button
