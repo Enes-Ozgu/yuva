@@ -1,22 +1,25 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useWindowScroll } from '@vueuse/core'
 import Logo from '~/components/atoms/Logo.vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import SearchBar from '~/components/organisms/SearchBar.vue'
 import MobileSearch from '~/components/organisms/MobileSearch.vue'
-import UserMenu from '~/components/molecules/UserMenu.vue'
+import UserMenu from '~/components/organisms/UserMenu.vue'
 import NavTabIcon from '~/components/atoms/NavTabIcon.vue'
 import CartButton from '~/components/molecules/CartButton.vue'
 import { useSearchStore } from '~/stores/search'
 import { useUiStore } from '~/stores/ui'
+import { useCartStore } from '~/stores/cart'
 import { formatRange } from '#shared/utils/date'
 import { guestsLabel } from '#shared/utils/format'
 
 const route = useRoute()
+const router = useRouter()
 const search = useSearchStore()
 const ui = useUiStore()
+const cart = useCartStore()
 const { y } = useWindowScroll()
 
 const compactByRoute = computed(() => !!route.meta.compactHeader)
@@ -31,6 +34,22 @@ watch(y, (v, old) => {
   if (forcedExpanded.value && Math.abs(v - old) > 20) forcedExpanded.value = false
 })
 watch(() => route.fullPath, () => (forcedExpanded.value = false))
+
+async function goHome(e: MouseEvent): Promise<void> {
+  // Ctrl/Cmd + tık ile yeni sekmede açma davranışını bozma
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+  e.preventDefault()
+
+  search.resetAll()
+  ui.close()
+
+  const alreadyHome = route.name === 'home' && Object.keys(route.query).length === 0
+  if (!alreadyHome) await router.push({ name: 'home' })
+
+  if (import.meta.client) {
+    window.scrollTo({ top: 0, behavior: alreadyHome ? 'smooth' : 'auto' })
+  }
+}
 
 const openFrom = async (panel: 'where' | 'checkin' | 'who'): Promise<void> => {
   forcedExpanded.value = true
@@ -58,31 +77,35 @@ const activeTab = computed(() => tabs.find((t) => (t.match as readonly string[])
   >
     <!-- Desktop -->
     <div class="hidden md:block" :class="compactByRoute ? 'container-narrow max-w-[1280px]!' : 'container-page'">
-      <div class="flex h-[88px] items-center justify-between gap-4">
-        <div class="flex flex-1 basis-0"><Logo /></div>
+      <div class="flex h-[88px] items-center justify-between gap-2 lg:gap-4">
+        <div class="flex flex-1 basis-0">
+          <RouterLink to="/" class="flex items-center" aria-label="Yuva ana sayfa" @click="goHome">
+            <Logo />
+          </RouterLink>
+        </div>
 
         <!-- Sekmeler (büyük arama açıkken veya arama olmayan sayfalarda küçük) -->
-        <nav v-if="expanded" class="flex items-end gap-6 lg:gap-10" aria-label="Kategori">
+        <nav v-if="expanded" class="flex items-end gap-3 lg:gap-5 xl:gap-8" aria-label="Kategori">
           <RouterLink
             v-for="t in tabs"
             :key="t.key"
             :to="t.to"
-            class="group flex items-center gap-2 border-b-[3px] pt-1 pb-2 text-[17px] transition-colors"
+            class="group flex items-center gap-1.5 whitespace-nowrap border-b-[3px] pt-1 pb-2 text-[15px] transition-colors lg:gap-2 lg:text-base xl:text-[17px]"
             :class="activeTab === t.key ? 'border-ink font-semibold text-ink' : 'border-transparent text-muted hover:text-ink'"
           >
-            <NavTabIcon :name="t.key" :active="activeTab === t.key" />
+            <NavTabIcon :name="t.key" :active="activeTab === t.key" class="hidden lg:block" />
             {{ t.label }}
           </RouterLink>
         </nav>
 
         <div v-else-if="showSearchModule" class="flex h-12 items-center rounded-full border border-line bg-white text-sm shadow-search transition hover:shadow-card">
-          <button class="flex items-center gap-2 truncate pr-4 pl-2 font-semibold" @click="openFrom('where')">
+          <button type="button" class="flex items-center gap-2 truncate pr-4 pl-2 font-semibold" @click="openFrom('where')">
             <NavTabIcon :name="activeTab ?? 'homes'" class="h-8! w-8!" /> {{ pillWhere }}
           </button>
           <span class="h-6 w-px bg-line" />
-          <button class="truncate px-5 font-semibold" @click="openFrom('checkin')">{{ pillWhen }}</button>
+          <button type="button" class="truncate px-5 font-semibold" @click="openFrom('checkin')">{{ pillWhen }}</button>
           <span class="h-6 w-px bg-line" />
-          <button class="flex items-center gap-3 truncate pr-2 pl-5" :class="guestsLabel(search.query.guests) ? 'font-semibold' : 'text-muted'" @click="openFrom('who')">
+          <button type="button" class="flex items-center gap-3 truncate pr-2 pl-5" :class="guestsLabel(search.query.guests) ? 'font-semibold' : 'text-muted'" @click="openFrom('who')">
             {{ pillWho }}
             <span class="grid h-8 w-8 place-items-center rounded-full bg-brand text-white">
               <AppIcon name="Search" :size="14" :stroke-width="3" />
@@ -97,11 +120,16 @@ const activeTab = computed(() => tabs.find((t) => (t.match as readonly string[])
         </nav>
 
         <div class="flex flex-1 basis-0 items-center justify-end gap-2">
-          <RouterLink to="/host" class="hidden whitespace-nowrap rounded-full px-4 py-3 text-[15px] font-semibold hover:bg-soft lg:block" active-class="bg-soft">Ev Sahipliği Yapın</RouterLink>
-          <button class="grid h-12 w-12 place-items-center rounded-full bg-[#f2f2f2] transition hover:bg-[#e8e8e8]" aria-label="Dil ve para birimi" @click="ui.open('locale')">
+          <RouterLink
+            to="/host"
+            class="hidden whitespace-nowrap rounded-full px-4 py-3 text-[15px] font-semibold hover:bg-soft"
+            :class="expanded ? 'xl:block' : 'lg:block'"
+            active-class="bg-soft"
+          >Ev Sahipliği Yapın</RouterLink>
+          <button type="button" class="grid h-12 w-12 place-items-center rounded-full bg-[#f2f2f2] transition hover:bg-[#e8e8e8]" aria-label="Dil ve para birimi" @click="ui.open('locale')">
             <AppIcon name="Globe" :size="20" />
           </button>
-          <CartButton />
+          <CartButton :count="cart.count" @open="cart.drawerOpen = true" />
           <UserMenu />
         </div>
       </div>
@@ -112,7 +140,7 @@ const activeTab = computed(() => tabs.find((t) => (t.match as readonly string[])
 
     <!-- Mobile -->
     <div v-if="showSearchModule" class="px-6 pt-3.5 pb-2 md:hidden">
-      <button class="flex w-full items-center justify-center gap-3 rounded-full bg-white px-5 py-3.5 shadow-[0_3px_10px_rgba(0,0,0,0.12)] ring-1 ring-black/5" @click="mobileOpen = true">
+      <button type="button" class="flex w-full items-center justify-center gap-3 rounded-full bg-white px-5 py-3.5 shadow-[0_3px_10px_rgba(0,0,0,0.12)] ring-1 ring-black/5" @click="mobileOpen = true">
         <AppIcon name="Search" :size="18" :stroke-width="2.5" />
         <span class="text-sm font-semibold">{{ search.query.location || 'Aramaya başlayın' }}</span>
       </button>
@@ -130,8 +158,13 @@ const activeTab = computed(() => tabs.find((t) => (t.match as readonly string[])
       </nav>
     </div>
     <div v-else class="flex h-16 items-center justify-between px-6 md:hidden">
-      <Logo />
-      <div class="flex items-center gap-1"><CartButton /><UserMenu /></div>
+      <RouterLink to="/" class="flex items-center" aria-label="Yuva ana sayfa" @click="goHome">
+        <Logo />
+      </RouterLink>
+      <div class="flex items-center gap-1">
+        <CartButton :count="cart.count" @open="cart.drawerOpen = true" />
+        <UserMenu />
+      </div>
     </div>
     <MobileSearch :open="mobileOpen" @close="mobileOpen = false" />
   </header>
