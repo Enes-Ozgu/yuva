@@ -35,7 +35,7 @@ const syncLabel = computed(() => {
       <span>Toplam (TRY)</span><PriceText :value="cart.total" />
     </div>
     <p class="mt-1 text-xs text-muted">Vergiler, temizlik ve hizmet bedelleri dahildir.</p>
-    <BaseButton class="mt-6" block :loading="loading" :disabled="cart.isEmpty || cart.hasProblems" @click="emit('checkout')">
+    <BaseButton class="mt-6" block :loading="loading" :disabled="!cart.ready || cart.isEmpty || cart.hasProblems" @click="emit('checkout')">
       {{ auth.isLoggedIn ? 'Hepsini onayla ve rezerve et' : 'Devam etmek için giriş yapın' }}
     </BaseButton>
     <p class="mt-4 flex items-center gap-2 text-xs text-muted">

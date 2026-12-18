@@ -4,7 +4,7 @@ import PriceText from '~/components/atoms/PriceText.vue'
 import type { CartLine } from '#shared/types'
 
 /** MOLECULE — sepetteki tek bir kalem: görsel, başlık, tarih/misafir, fiyat, adet ve sil. */
-withDefaults(defineProps<{ line: CartLine; compact?: boolean }>(), { compact: false })
+withDefaults(defineProps<{ line: CartLine; compact?: boolean; disabled?: boolean }>(), { compact: false, disabled: false })
 const emit = defineEmits<{ remove: []; guests: [n: number]; navigate: [] }>()
 </script>
 
@@ -21,7 +21,7 @@ const emit = defineEmits<{ remove: []; guests: [n: number]; navigate: [] }>()
           </p>
           <NuxtLink :to="line.to" class="line-clamp-2 font-semibold hover:underline" @click="emit('navigate')">{{ line.title }}</NuxtLink>
         </div>
-        <button class="rounded-full p-1.5 text-muted hover:bg-soft hover:text-ink" aria-label="Sepetten çıkar" @click="emit('remove')">
+        <button class="rounded-full p-1.5 text-muted hover:bg-soft hover:text-ink disabled:opacity-30" :disabled="disabled" aria-label="Sepetten çıkar" @click="emit('remove')">
           <AppIcon name="Trash2" :size="18" />
         </button>
       </div>
@@ -32,7 +32,7 @@ const emit = defineEmits<{ remove: []; guests: [n: number]; navigate: [] }>()
           <span class="text-muted">{{ line.item.kind === 'stay' ? 'Yetişkin' : 'Kişi' }}</span>
           <button
             class="grid h-7 w-7 place-items-center rounded-full border border-[#b0b0b0] disabled:opacity-30"
-            :disabled="(line.item.kind === 'stay' ? line.item.guests.adults : line.item.guests) <= 1"
+            :disabled="disabled || (line.item.kind === 'stay' ? line.item.guests.adults : line.item.guests) <= 1"
             aria-label="Azalt"
             @click="emit('guests', (line.item.kind === 'stay' ? line.item.guests.adults : line.item.guests) - 1)"
           >
@@ -40,7 +40,8 @@ const emit = defineEmits<{ remove: []; guests: [n: number]; navigate: [] }>()
           </button>
           <span class="w-5 text-center">{{ line.item.kind === 'stay' ? line.item.guests.adults : line.item.guests }}</span>
           <button
-            class="grid h-7 w-7 place-items-center rounded-full border border-[#b0b0b0]"
+            class="grid h-7 w-7 place-items-center rounded-full border border-[#b0b0b0] disabled:opacity-30"
+            :disabled="disabled"
             aria-label="Artır"
             @click="emit('guests', (line.item.kind === 'stay' ? line.item.guests.adults : line.item.guests) + 1)"
           >

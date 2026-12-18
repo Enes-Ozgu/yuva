@@ -71,13 +71,14 @@ const checkout = (): void => {
       <section>
         <div class="flex items-center justify-between">
           <h2 class="text-[22px] font-semibold">{{ cart.count }} kalem</h2>
-          <BaseButton variant="ghost" class="text-sm" @click="cart.clear()">Sepeti boşalt</BaseButton>
+          <BaseButton variant="ghost" class="text-sm" :disabled="!cart.ready" @click="cart.clear()">Sepeti boşalt</BaseButton>
         </div>
         <div class="divide-y divide-line">
           <CartItemRow
             v-for="l in cart.lines"
             :key="l.item.id"
             :line="l"
+            :disabled="!cart.ready"
             @remove="cart.remove(l.item.id)"
             @guests="(n) => cart.updateGuests(l.item.id, n)"
           />

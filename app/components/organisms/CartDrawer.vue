@@ -20,6 +20,7 @@ const route = useRoute()
 watch(() => route.fullPath, close)
 
 const remove = (id: string): void => {
+  if (!cart.ready) return
   cart.remove(id)
   ui.toast('Sepetten çıkarıldı')
 }
@@ -50,7 +51,7 @@ const remove = (id: string): void => {
         </div>
 
         <div v-else class="flex-1 divide-y divide-line overflow-y-auto px-6">
-          <CartItemRow v-for="l in cart.lines" :key="l.item.id" :line="l" compact @remove="remove(l.item.id)" @navigate="close" />
+          <CartItemRow v-for="l in cart.lines" :key="l.item.id" :line="l" compact :disabled="!cart.ready" @remove="remove(l.item.id)" @navigate="close" />
         </div>
 
         <footer v-if="!cart.isEmpty" class="border-t border-line px-6 py-5">

@@ -41,6 +41,7 @@ const reserve = (): void => {
 
 /** Sepet store'una konaklama ekler (tarih + misafir). Aynı ilan zaten sepetteyse günceller. */
 const addToCart = (): void => {
+  if (!cart.ready) return
   if (!breakdown.value || !search.query.checkIn || !search.query.checkOut) {
     panel.value = 'dates'
     return
@@ -112,7 +113,7 @@ const addToCart = (): void => {
     </div>
 
     <button class="btn-brand mt-4 w-full" @click="reserve">{{ breakdown ? 'Rezervasyon yapın' : 'Uygunluk durumunu kontrol edin' }}</button>
-    <button v-if="breakdown" class="btn-outline mt-3 w-full gap-2" @click="addToCart">
+    <button v-if="breakdown" class="btn-outline mt-3 w-full gap-2" :disabled="!cart.ready" @click="addToCart">
       <AppIcon name="ShoppingBag" :size="18" /> {{ cart.hasListing(listing.id) ? 'Sepeti güncelle' : 'Sepete ekle' }}
     </button>
 
