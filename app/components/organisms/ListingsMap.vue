@@ -73,9 +73,8 @@ onMounted(async () => {
   })
   map.value = leaflet.map(el.value, { zoomControl: false, scrollWheelZoom: !props.single, attributionControl: true }).setView([39, 35], 5)
   leaflet.control.zoom({ position: 'topright' }).addTo(map.value)
-  leaflet.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    subdomains: 'abcd',
+  leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıda bulunanlar',
     maxZoom: 19,
   }).addTo(map.value)
   render()
