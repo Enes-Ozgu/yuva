@@ -37,13 +37,22 @@ export const photoCredits = reactive(new Map<string, Photo>())
 
 // ---------------- cache ----------------
 type CacheShape = Record<string, { at: number; photos: Photo[] }>
-let cache: CacheShape = {}
-try {
-  cache = JSON.parse(localStorage.getItem(CACHE_KEY) ?? '{}') as CacheShape
-} catch {
-  cache = {}
+let cache: CacheShape | null = null
+const getCache = (): CacheShape => {
+  if (cache) return cache
+  if (typeof localStorage === 'undefined') {
+    cache = {}
+    return cache
+  }
+  try {
+    cache = JSON.parse(localStorage.getItem(CACHE_KEY) ?? '{}') as CacheShape
+  } catch {
+    cache = {}
+  }
+  return cache
 }
 const persist = (): void => {
+  if (typeof localStorage === 'undefined' || !cache) return
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify(cache))
   } catch {
@@ -128,13 +137,14 @@ const inflight = new Map<string, Promise<Photo[]>>()
 
 /** Photos for a single Commons search query (cached, deduped, rate-limited). */
 export function searchPhotos(query: string): Promise<Photo[]> {
-  const hit = cache[query]
+  const store = getCache()
+  const hit = store[query]
   if (hit && Date.now() - hit.at < TTL) return Promise.resolve(hit.photos)
   const pending = inflight.get(query)
   if (pending) return pending
   const p = limit(() => fetchQuery(query))
     .then((photos) => {
-      cache[query] = { at: Date.now(), photos }
+      store[query] = { at: Date.now(), photos }
       persist()
       return photos
     })

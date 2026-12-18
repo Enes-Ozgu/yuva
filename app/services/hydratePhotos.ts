@@ -78,42 +78,47 @@ function assign(city: string, pools: Pools): void {
 
 let started: Promise<void> | null = null
 
-/** Fire-and-forget: sayfalar gerçek fotoğraflar gelene kadar yer tutucu gösterir. Katalog yüklendikten sonra çağrılır. */
+/** Fire-and-forget: sayfalar gerçek fotoğraflar gelene kadar yer tutucu gösterir. */
 export function hydratePhotos(): Promise<void> {
   if (started) return started
-  const catalog = useCatalogStore()
-  const pq = catalog.photoQueries
-  if (!pq) return Promise.resolve()
-  const CITIES = catalog.cities
-  const EXPERIENCES = catalog.experiences
-  const INTERIOR_QUERIES = pq.interior
-  const EXPERIENCE_QUERIES = pq.experiences
-  const interiorPools = new Map<InteriorKind, Promise<Photo[]>>(
-    (Object.keys(INTERIOR_QUERIES) as InteriorKind[]).map((k) => [k, photoPool(INTERIOR_QUERIES[k])]),
-  )
-  const generic = photoPool(pq.generic)
-
-  // Fetch in parallel, but allocate sequentially in a fixed city order so the
-  // global usage counter (and therefore the result) is deterministic.
-  const fetched = CITIES.map((c) =>
-    Promise.all([photoPool(c.photoQueries), photoPool(c.stayQueries), interiorPools.get(c.interior)!, generic]),
-  )
-  const cities = (async () => {
-    for (let i = 0; i < CITIES.length; i++) {
-      const [place, stay, interior, gen] = await fetched[i]!
-      assign(CITIES[i]!.city, { place, stay, interior, generic: gen })
+  started = (async () => {
+    const catalog = useCatalogStore()
+    await catalog.init()
+    const pq = catalog.photoQueries
+    if (!pq) {
+      started = null
+      return
     }
-  })()
+    const CITIES = catalog.cities
+    const EXPERIENCES = catalog.experiences
+    const INTERIOR_QUERIES = pq.interior
+    const EXPERIENCE_QUERIES = pq.experiences
+    const interiorPools = new Map<InteriorKind, Promise<Photo[]>>(
+      (Object.keys(INTERIOR_QUERIES) as InteriorKind[]).map((k) => [k, photoPool(INTERIOR_QUERIES[k])]),
+    )
+    const generic = photoPool(pq.generic)
 
-  const experiences = EXPERIENCES.map(async (e) => {
-    const pool = await photoPool(EXPERIENCE_QUERIES[e.id] ?? [e.city])
-    if (pool[0]) e.image = pool[0].src
-    if (pool.length) e.images = pool.slice(0, 5).map((p) => p.src)
-  })
+    // Fetch in parallel, but allocate sequentially in a fixed city order so the
+    // global usage counter (and therefore the result) is deterministic.
+    const fetched = CITIES.map((c) =>
+      Promise.all([photoPool(c.photoQueries), photoPool(c.stayQueries), interiorPools.get(c.interior)!, generic]),
+    )
+    const cities = (async () => {
+      for (let i = 0; i < CITIES.length; i++) {
+        const [place, stay, interior, gen] = await fetched[i]!
+        assign(CITIES[i]!.city, { place, stay, interior, generic: gen })
+      }
+    })()
 
-  started = Promise.allSettled([cities, ...experiences]).then(() => {
+    const experiences = EXPERIENCES.map(async (e) => {
+      const pool = await photoPool(EXPERIENCE_QUERIES[e.id] ?? [e.city])
+      if (pool[0]) e.image = pool[0].src
+      if (pool.length) e.images = pool.slice(0, 5).map((p) => p.src)
+    })
+
+    await Promise.allSettled([cities, ...experiences])
     photosReady.value = true
-  })
+  })()
   return started
 }
 

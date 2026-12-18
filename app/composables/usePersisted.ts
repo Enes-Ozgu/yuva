@@ -1,21 +1,36 @@
 import { ref, watch, type Ref } from 'vue'
+import { useAfterHydration } from './useAfterHydration'
 
 const PREFIX = 'yuva:'
+
+function cloneInitial<T>(value: T): T {
+  if (value === null || typeof value !== 'object') return value
+  return structuredClone(value)
+}
 
 /** localStorage-backed ref; tolerant of private mode / quota / corrupt JSON. */
 export function usePersisted<T>(key: string, initial: T): Ref<T> {
   const storageKey = PREFIX + key
-  let value = initial
-  try {
-    const raw = localStorage.getItem(storageKey)
-    if (raw !== null) value = JSON.parse(raw) as T
-  } catch {
-    /* ignore */
-  }
-  const state = ref(value) as Ref<T>
+  const state = ref(cloneInitial(initial)) as Ref<T>
+
+  if (import.meta.server) return state
+
+  let hydrated = false
+  useAfterHydration(() => {
+    try {
+      const raw = localStorage.getItem(storageKey)
+      if (raw !== null) state.value = JSON.parse(raw) as T
+    } catch {
+      /* ignore */
+    } finally {
+      hydrated = true
+    }
+  })
+
   watch(
     state,
     (v) => {
+      if (!hydrated) return
       try {
         localStorage.setItem(storageKey, JSON.stringify(v))
       } catch {
@@ -24,10 +39,12 @@ export function usePersisted<T>(key: string, initial: T): Ref<T> {
     },
     { deep: true },
   )
+
   return state
 }
 
 export function clearPersisted(): void {
+  if (import.meta.server) return
   try {
     Object.keys(localStorage)
       .filter((k) => k.startsWith(PREFIX))
