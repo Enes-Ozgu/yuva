@@ -6,7 +6,7 @@ import UserAvatar from '~/components/atoms/UserAvatar.vue'
 import { useAuthStore } from '~/stores/auth'
 import { useUiStore } from '~/stores/ui'
 
-definePageMeta({ name: 'account-personal', requiresAuth: true, compactHeader: true, title: 'Kişisel bilgiler' })
+definePageMeta({ name: 'account-personal', layout: 'account', middleware: 'auth', compactHeader: true, title: 'Kişisel bilgiler' })
 
 const auth = useAuthStore()
 const ui = useUiStore()

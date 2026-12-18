@@ -5,7 +5,7 @@ import { useUiStore } from '~/stores/ui'
 import { LANGUAGES, CURRENCIES } from '~/constants/catalog'
 import { computed } from 'vue'
 
-definePageMeta({ name: 'account-preferences', requiresAuth: true, compactHeader: true, title: 'Genel tercihler' })
+definePageMeta({ name: 'account-preferences', layout: 'account', middleware: 'auth', compactHeader: true, title: 'Genel tercihler' })
 
 const settings = useSettingsStore()
 const ui = useUiStore()

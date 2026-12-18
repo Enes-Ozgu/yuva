@@ -4,7 +4,7 @@ import AppIcon from '~/components/atoms/AppIcon.vue'
 import { useUserDataStore } from '~/stores/user-data'
 import { relativeTime } from '#shared/utils/date'
 
-definePageMeta({ name: 'notifications', requiresAuth: true, compactHeader: true, title: 'Bildirimler' })
+definePageMeta({ name: 'notifications', middleware: 'auth', compactHeader: true, title: 'Bildirimler' })
 
 const data = useUserDataStore()
 onMounted(() => setTimeout(() => data.markAllNotificationsRead(), 1500))

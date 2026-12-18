@@ -16,7 +16,7 @@ import { useCatalogReady } from '~/composables/useCatalogReady'
 const catalog = useCatalogStore()
 const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 
-definePageMeta({ name: 'trip', requiresAuth: true, compactHeader: true })
+definePageMeta({ name: 'trip', middleware: 'auth', compactHeader: true })
 
 const props = usePageParams<{ id: string }>()
 const route = useRoute()

@@ -1,7 +1,6 @@
-/** definePageMeta ile sayfalara eklenen özel alanlar (header/footer davranışı, giriş zorunluluğu, başlık). */
+/** definePageMeta ile sayfalara eklenen özel alanlar (header/footer davranışı, başlık). */
 declare module '#app' {
   interface PageMeta {
-    requiresAuth?: boolean
     /** Büyük arama çubuğu yerine kompakt header */
     compactHeader?: boolean
     hideFooter?: boolean
@@ -12,7 +11,6 @@ declare module '#app' {
 
 declare module 'vue-router' {
   interface RouteMeta {
-    requiresAuth?: boolean
     compactHeader?: boolean
     hideFooter?: boolean
     hideMobileNav?: boolean

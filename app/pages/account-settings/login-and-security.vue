@@ -7,7 +7,7 @@ import { useAuthStore } from '~/stores/auth'
 import { useUiStore } from '~/stores/ui'
 import { clearPersisted } from '~/composables/usePersisted'
 
-definePageMeta({ name: 'account-security', requiresAuth: true, compactHeader: true, title: 'Giriş ve güvenlik' })
+definePageMeta({ name: 'account-security', layout: 'account', middleware: 'auth', compactHeader: true, title: 'Giriş ve güvenlik' })
 
 const auth = useAuthStore()
 const ui = useUiStore()

@@ -4,7 +4,7 @@ import AppIcon from '~/components/atoms/AppIcon.vue'
 import { useAuthStore } from '~/stores/auth'
 import { useUiStore } from '~/stores/ui'
 
-definePageMeta({ name: 'account', requiresAuth: true, compactHeader: true, title: 'Hesap' })
+definePageMeta({ name: 'account', layout: 'account', middleware: 'auth', compactHeader: true, title: 'Hesap' })
 
 const auth = useAuthStore()
 const ui = useUiStore()

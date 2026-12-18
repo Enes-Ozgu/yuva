@@ -130,10 +130,16 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  /** Uygulama açılışında oturumu geri yükler (plugins/01.init.client.ts). */
-  async function init(): Promise<void> {
-    if (mode === 'local') return ensureDemoAccount()
-    await new Promise<void>((resolve) => {
+  let initPromise: Promise<void> | null = null
+
+  /** Uygulama açılışında oturumu geri yükler; tek seferliktir, tekrar çağrılabilir. */
+  function init(): Promise<void> {
+    if (initPromise) return initPromise
+    if (mode === 'local') {
+      initPromise = ensureDemoAccount()
+      return initPromise
+    }
+    initPromise = new Promise<void>((resolve) => {
       let first = true
       onAuthStateChanged(firebase!.auth, async (u) => {
         fbUser.value = u ? await loadProfile(u) : null
@@ -143,6 +149,7 @@ export const useAuthStore = defineStore('auth', () => {
         }
       })
     })
+    return initPromise
   }
 
   async function ensureDemoAccount(): Promise<void> {

@@ -12,7 +12,7 @@ import { formatPrice } from '#shared/utils/format'
 import { photoPool } from '~/services/photos'
 import type { AmenityKey, PropertyType } from '#shared/types'
 
-definePageMeta({ name: 'become-host', layout: 'focus', requiresAuth: true, compactHeader: true, hideFooter: true, hideMobileNav: true, title: 'Yerinizi listeleyin' })
+definePageMeta({ name: 'become-host', layout: 'focus', middleware: 'auth', compactHeader: true, hideFooter: true, hideMobileNav: true, title: 'Yerinizi listeleyin' })
 
 const router = useRouter()
 const settings = useSettingsStore()

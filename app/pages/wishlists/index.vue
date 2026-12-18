@@ -8,7 +8,7 @@ import { useCatalogReady } from '~/composables/useCatalogReady'
 const catalog = useCatalogStore()
 const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 
-definePageMeta({ name: 'wishlists', requiresAuth: true, compactHeader: true, title: 'Favoriler' })
+definePageMeta({ name: 'wishlists', middleware: 'auth', compactHeader: true, title: 'Favoriler' })
 
 const data = useUserDataStore()
 const covers = (ids: string[]) => ids.slice(0, 3).map((id) => catalog.getListing(id)?.images[0]).filter(Boolean) as string[]
