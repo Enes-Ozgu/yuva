@@ -9,6 +9,9 @@ definePageMeta({ name: 'info', compactHeader: true, title: 'Yardım' })
 
 const props = usePageParams<{ slug: string }>()
 const page = computed(() => getInfoPage(props.slug))
+if (!page.value) {
+  throw createError({ statusCode: 404, message: 'Bilgi sayfası bulunamadı.', fatal: true })
+}
 const siblings = computed(() => INFO_PAGES.filter((p) => p.group === page.value?.group && p.slug !== props.slug))
 
 usePageSeo({
