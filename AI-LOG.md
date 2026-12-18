@@ -67,3 +67,12 @@ Roller: **Claude Code (Opus 5.5)** mimari, görev tanımı, kod incelemesi, test
 - **Çıktı:** `app:suspense:resolve` kancası, arama store'unu URL'den dolduran global middleware, OpenStreetMap karoları, header taşması düzeltmesi.
 - **Değerlendirme:** Gezilen SSR/SSG sayfalarında konsolda uyuşmazlık hatası kalmadı; 375, 768, 1024 ve 1280 px'te yatay taşma ölçülmedi.
 - **Öğrenci:**
+
+## 10. Firestore store'ları — 2026-12-18 · Gemini 4 Neon
+
+- **İstem:** `docs/ai/04-firestore.md`
+- **Çıktı:** Altı koleksiyon, güvenlik kuralları, `useUserDoc` / `useUserCollection`, parçalanmış store'lar, eski verinin taşınması.
+- **Değerlendirme:** Tip kontrolü ve derleme geçti, ama kod incelemesinde sorun çıktı: yükleme bitmeden yazma kayıtlı siparişleri ezebiliyor, bulut yazması başarısızken onay gösteriliyor, çevrimdışı ödeme sonsuza kadar bekleyebiliyordu. Tarayıcıda ayrıca doğrudan açılan ilanın "son görüntülenenler"e eklenmediği görüldü.
+- **Düzeltme:** `docs/ai/04b-firestore-duzeltmeleri.md`, `docs/ai/04c-yukleme-sirasi.md`
+- **Sınır:** Akışlar yerel modda (localStorage) denendi. Firebase modu ve güvenlik kuralları bu aşamada çalıştırılarak test edilmedi.
+- **Öğrenci:**
