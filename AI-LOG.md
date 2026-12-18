@@ -117,3 +117,13 @@ Roller: **Claude Code (Opus 5.5)** mimari, görev tanımı, kod incelemesi, test
 - **Değerlendirme:** Zaman aşımı önerilmedi, çünkü kuyruktaki yazma sonradan gerçekleşip çift sipariş doğurabilirdi. Yazmalar `runTransaction`, okumalar sunucudan okuma ile değiştirildi. Aynı senaryoda adres ve sepet korundu, ödeme hata verip sipariş oluşturmadı. 101 test geçti.
 - **Sınır:** Güvenlik kuralları ve başarılı Firestore yazması henüz denenmedi.
 - **Öğrenci:**
+
+## 16. Firestore açıkken deneme ve güvenlik kuralları — 2026-12-18 · Gemini 4 Neon
+
+- **İstem:** `docs/ai/04g-yeni-cihazda-giris.md`
+- **Yöntem:** Auth ve Firestore emülatörleri birlikte açıldı. Kurallar 53 izin/ret denemesiyle sınandı; ayrıca 14 kural koşulu tek tek bozularak testin bunu yakalayıp yakalamadığına bakıldı.
+- **Bulgu:** Kurallarda hata çıkmadı, ama testte bir boşluk vardı: iptal ederken tutarı değiştirme denemesi eksikti, eklendi. Tarayıcıda gerçek bir hata bulundu: hesabı olan biri yeni bir cihazda giriş sayfasından kayıt formuna düşüyordu, çünkü Firebase modunda "bu cihazda görülmemiş e-posta", "hesap yok" sayılıyordu.
+- **Değerlendirme:** Kayıt, misafir sepetinin hesaba taşınması, ödeme, iptal, adres, yorum ve favori sunucudaki belgelerden doğrulandı; sipariş kaydında kartın yalnızca son 4 hanesi var. Tarayıcı verisi silinip yeniden girilince hepsi geri geldi. Bağlantı kesilip geri gelince yerel ve uzak veri kayıpsız birleşti.
+- **Düzeltme:** Giriş penceresi Firebase modunda önce şifre soruyor; giriş ve kayıt adımları arasında bağlantı var. 101 test geçti.
+- **Sınır:** Gerçek bir Firebase projesine karşı denenmedi. Kural testi emülatör gerektirdiği için `npm run test` içinde değil.
+- **Öğrenci:**
