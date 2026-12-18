@@ -7,6 +7,7 @@ import LocationSuggestions from '~/components/molecules/LocationSuggestions.vue'
 import { useSearchStore, emptyGuests } from '~/stores/search'
 import { useSearchSubmit } from '~/composables/useSearchSubmit'
 import { useClickOutside } from '~/composables/useClickOutside'
+import { useLocationSuggestions } from '~/composables/useLocationSuggestions'
 import { formatRange } from '#shared/utils/date'
 import { guestsLabel } from '#shared/utils/format'
 
@@ -18,6 +19,7 @@ const submit = useSearchSubmit()
 const panel = ref<Panel>(null)
 const root = ref<HTMLElement | null>(null)
 const locationInput = ref<HTMLInputElement | null>(null)
+const { matches: locationMatches } = useLocationSuggestions(() => search.query.location)
 
 useClickOutside(root, () => (panel.value = null))
 
@@ -108,7 +110,7 @@ defineExpose({ open })
         class="absolute top-[calc(100%+12px)] z-50 overflow-hidden rounded-[32px] bg-white p-8 shadow-card ring-1 ring-black/5"
         :class="{ 'left-0 w-[440px]': panel === 'where', 'left-0 right-0': panel === 'when', 'right-0 w-[440px]': panel === 'who' }"
       >
-        <LocationSuggestions v-if="panel === 'where'" :term="search.query.location" @select="pickLocation" />
+        <LocationSuggestions v-if="panel === 'where'" :term="search.query.location" :matches="locationMatches" @select="pickLocation" />
         <div v-else-if="panel === 'when'">
           <DateRangePicker v-model:check-in="search.query.checkIn" v-model:check-out="checkOut" />
           <div class="mt-4 flex justify-end">

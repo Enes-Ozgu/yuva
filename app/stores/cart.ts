@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import { doc, getDoc, setDoc, addDoc, collection, serverTimestamp } from 'firebase/firestore'
-import type { CartItem, ExperienceBooking, GuestCounts, ID, Trip } from '#shared/types'
+import type { CartItem, CartLine, ExperienceBooking, GuestCounts, ID, Trip } from '#shared/types'
 import { usePersisted } from '~/composables/usePersisted'
 import { useFirebase } from '~/composables/useFirebase'
 import { useAuthStore } from './auth'
@@ -12,18 +12,7 @@ import { nightsBetween, overlaps, today, formatRange, formatShort } from '#share
 import { guestsLabel } from '#shared/utils/format'
 import { uid } from '#shared/utils/random'
 
-/** Sepette ekranda gösterilen, katalogla zenginleştirilmiş satır. */
-export interface CartLine {
-  item: CartItem
-  title: string
-  subtitle: string
-  image: string
-  detail: string
-  total: number
-  to: { name: string; params: { id: string } }
-  /** Tarihi geçmiş / dolu tarih vb. — ödeme öncesi kullanıcı uyarılır. */
-  problem: string | null
-}
+export type { CartLine }
 
 const SERVICE_FEE_RATE = 0.12
 

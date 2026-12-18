@@ -3,7 +3,7 @@ import { usePageParams } from '~/composables/usePageParams'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppIcon from '~/components/atoms/AppIcon.vue'
-import HeartButton from '~/components/atoms/HeartButton.vue'
+import SaveButton from '~/components/organisms/SaveButton.vue'
 import { useUiStore } from '~/stores/ui'
 import { photoCredits } from '~/services/photos'
 import { useCatalogStore } from '~/stores/catalog'
@@ -25,7 +25,7 @@ const { data: photoData, status, error, refresh } = await useAsyncData(
       return { listingId: det.listing.id }
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) {
-        throw createError({ statusCode: 404, statusMessage: 'İlan bulunamadı', fatal: true })
+        throw createError({ statusCode: 404, message: 'İlan bulunamadı', fatal: true })
       }
       throw e
     }
@@ -33,7 +33,7 @@ const { data: photoData, status, error, refresh } = await useAsyncData(
 )
 
 if (error.value?.statusCode === 404) {
-  throw createError({ statusCode: 404, statusMessage: 'İlan bulunamadı', fatal: true })
+  throw createError({ statusCode: 404, message: 'İlan bulunamadı', fatal: true })
 }
 
 const loading = computed(() => status.value === 'pending')
@@ -103,7 +103,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         <button type="button" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold underline hover:bg-soft" @click="ui.open('share', { listingId: props.id })">
           <AppIcon name="Share" :size="16" /> Paylaş
         </button>
-        <HeartButton :listing-id="props.id" variant="inline" />
+        <SaveButton :listing-id="props.id" variant="inline" />
       </div>
     </div>
     <div class="mx-auto max-w-[760px] space-y-2 px-6 pb-16">

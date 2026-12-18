@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import ListingCard from '~/components/molecules/ListingCard.vue'
+import ListingTile from '~/components/organisms/ListingTile.vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import { formatPrice } from '#shared/utils/format'
 import { useCatalogStore } from '~/stores/catalog'
@@ -80,7 +80,7 @@ const isEmpty = computed(() => !rows.value.length && !experiences.value.length &
           {{ r.city }} bölgesindeki popüler evler ›
         </RouterLink>
         <div class="hide-scrollbar flex snap-x gap-4 overflow-x-auto pb-2">
-          <div v-for="l in r.items" :key="l.id" class="w-[220px] shrink-0 snap-start"><ListingCard :listing="l" /></div>
+          <div v-for="l in r.items" :key="l.id" class="w-[220px] shrink-0 snap-start"><ListingTile :listing="l" /></div>
         </div>
       </section>
       <section v-if="experiences.length">

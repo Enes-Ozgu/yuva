@@ -38,7 +38,7 @@ const { data: expData, status, error, refresh } = await useAsyncData(
       return { id: exp.id, allIds: all.map((e) => e.id) }
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) {
-        throw createError({ statusCode: 404, statusMessage: 'Deneyim bulunamadı', fatal: true })
+        throw createError({ statusCode: 404, message: 'Deneyim bulunamadı', fatal: true })
       }
       throw e
     }
@@ -46,7 +46,7 @@ const { data: expData, status, error, refresh } = await useAsyncData(
 )
 
 if (error.value?.statusCode === 404) {
-  throw createError({ statusCode: 404, statusMessage: 'Deneyim bulunamadı', fatal: true })
+  throw createError({ statusCode: 404, message: 'Deneyim bulunamadı', fatal: true })
 }
 
 const loading = computed(() => status.value === 'pending')

@@ -6,6 +6,7 @@ import GuestPicker from '~/components/molecules/GuestPicker.vue'
 import LocationSuggestions from '~/components/molecules/LocationSuggestions.vue'
 import { useSearchStore } from '~/stores/search'
 import { useSearchSubmit } from '~/composables/useSearchSubmit'
+import { useLocationSuggestions } from '~/composables/useLocationSuggestions'
 import { formatRange } from '#shared/utils/date'
 import { guestsLabel } from '#shared/utils/format'
 
@@ -14,6 +15,7 @@ const emit = defineEmits<{ close: [] }>()
 const search = useSearchStore()
 const submit = useSearchSubmit()
 const step = ref<'where' | 'when' | 'who'>('where')
+const { matches: locationMatches } = useLocationSuggestions(() => search.query.location)
 
 const clearAll = (): void => {
   search.resetQuery()
@@ -49,7 +51,7 @@ const pick = (v: string): void => {
                 <AppIcon name="Search" :size="18" :stroke-width="2.5" />
                 <input v-model="search.query.location" class="w-full text-sm outline-none" placeholder="Destinasyon arayın" @keydown.enter="step = 'when'" />
               </label>
-              <LocationSuggestions :term="search.query.location" @select="pick" />
+              <LocationSuggestions :term="search.query.location" :matches="locationMatches" @select="pick" />
             </template>
           </section>
 

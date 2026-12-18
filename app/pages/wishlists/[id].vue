@@ -4,7 +4,7 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import BaseModal from '~/components/molecules/BaseModal.vue'
-import ListingCard from '~/components/molecules/ListingCard.vue'
+import ListingTile from '~/components/organisms/ListingTile.vue'
 import ListingsMap from '~/components/organisms/ListingsMap.vue'
 import { useUserDataStore } from '~/stores/user-data'
 import { useUiStore } from '~/stores/ui'
@@ -15,7 +15,7 @@ import { useCatalogReady } from '~/composables/useCatalogReady'
 const catalog = useCatalogStore()
 const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 
-definePageMeta({ name: 'wishlist', requiresAuth: true, compactHeader: true, hideFooter: true })
+definePageMeta({ name: 'wishlist', middleware: 'auth', compactHeader: true, hideFooter: true })
 
 const props = usePageParams<{ id: string }>()
 const router = useRouter()
@@ -74,7 +74,7 @@ const remove = (): void => {
       <h1 class="mb-8 text-[32px] font-semibold">{{ title }}</h1>
       <div v-if="listings.length" class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
         <div v-for="l in listings" :key="l.id" class="relative">
-          <ListingCard :listing="l" :active="activeId === l.id" @hover="activeId = $event" />
+          <ListingTile :listing="l" :active="activeId === l.id" @hover="activeId = $event" />
           <button
             v-if="!isRecent"
             class="absolute top-3 left-3 grid h-8 w-8 place-items-center rounded-full bg-white/90 shadow hover:bg-white"

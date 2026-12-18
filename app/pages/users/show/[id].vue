@@ -5,7 +5,7 @@ import type { Listing } from '#shared/types'
 import { ApiError, api } from '~/services/api'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import UserAvatar from '~/components/atoms/UserAvatar.vue'
-import ListingCard from '~/components/molecules/ListingCard.vue'
+import ListingTile from '~/components/organisms/ListingTile.vue'
 import { useAuthStore } from '~/stores/auth'
 import { useUserDataStore } from '~/stores/user-data'
 import { formatMonthYear } from '#shared/utils/date'
@@ -36,7 +36,7 @@ const { data: hostData, status, error, refresh } = await useAsyncData(
       }
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) {
-        throw createError({ statusCode: 404, statusMessage: 'Ev sahibi bulunamadı', fatal: true })
+        throw createError({ statusCode: 404, message: 'Ev sahibi bulunamadı', fatal: true })
       }
       throw e
     }
@@ -44,7 +44,7 @@ const { data: hostData, status, error, refresh } = await useAsyncData(
 )
 
 if (error.value?.statusCode === 404) {
-  throw createError({ statusCode: 404, statusMessage: 'Ev sahibi bulunamadı', fatal: true })
+  throw createError({ statusCode: 404, message: 'Ev sahibi bulunamadı', fatal: true })
 }
 
 const loading = computed(() => status.value === 'pending')
@@ -131,7 +131,7 @@ usePageSeo({
         <hr class="my-10 border-line" />
         <h2 class="mb-6 text-[22px] font-semibold">{{ profile.name }} adlı kullanıcının ilanları</h2>
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <ListingCard v-for="l in listings.slice(0, 6)" :key="l.id" :listing="l" />
+          <ListingTile v-for="l in listings.slice(0, 6)" :key="l.id" :listing="l" />
         </div>
       </template>
     </section>

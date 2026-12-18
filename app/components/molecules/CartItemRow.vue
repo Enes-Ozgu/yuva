@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import PriceText from '~/components/atoms/PriceText.vue'
-import type { CartLine } from '~/stores/cart'
+import type { CartLine } from '#shared/types'
 
 /** MOLECULE — sepetteki tek bir kalem: görsel, başlık, tarih/misafir, fiyat, adet ve sil. */
 withDefaults(defineProps<{ line: CartLine; compact?: boolean }>(), { compact: false })

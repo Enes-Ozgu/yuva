@@ -351,6 +351,19 @@ export interface ExperienceCartItem {
 
 export type CartItem = StayCartItem | ExperienceCartItem
 
+/** Sepette ekranda gösterilen, katalogla zenginleştirilmiş satır. */
+export interface CartLine {
+  item: CartItem
+  title: string
+  subtitle: string
+  image: string
+  detail: string
+  total: number
+  to: { name: string; params: { id: string } }
+  /** Tarihi geçmiş / dolu tarih vb. — ödeme öncesi kullanıcı uyarılır. */
+  problem: string | null
+}
+
 // ---------- Kampanya, banner ve Express API zarf tipleri ----------
 
 export interface Campaign {

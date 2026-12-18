@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import type { Toast } from '#shared/types'
 
-export type ModalKey = 'auth' | 'filters' | 'locale' | 'wishlist-picker' | 'share' | null
+export type ModalKey = 'auth' | 'filters' | 'locale' | 'wishlist-picker' | 'share' | 'quick-view' | null
 
 export const useUiStore = defineStore('ui', () => {
   const modal = ref<ModalKey>(null)

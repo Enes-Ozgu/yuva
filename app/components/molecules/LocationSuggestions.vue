@@ -1,20 +1,13 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
 import AppIcon from '~/components/atoms/AppIcon.vue'
 import { POPULAR_DESTINATIONS } from '~/constants/catalog'
-import { api } from '~/services/api'
 
-const props = defineProps<{ term: string }>()
+/** MOLECULE — konum arama önerileri listesi (istek atmaz, eşleşmeler prop olarak gelir). */
+defineProps<{
+  term: string
+  matches: string[]
+}>()
 const emit = defineEmits<{ select: [value: string] }>()
-const matches = ref<string[]>([])
-
-watch(
-  () => props.term,
-  async (t) => {
-    matches.value = t.trim() ? await api.locations(t) : []
-  },
-  { immediate: true },
-)
 </script>
 
 <template>
