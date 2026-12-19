@@ -10,8 +10,14 @@ import { useAuthRedirect } from '~/composables/useAuthRedirect'
 import { useFormValidation, validationRules } from '~/composables/useFormValidation'
 import { useAuthStore, AuthError } from '~/stores/auth'
 import { useUiStore } from '~/stores/ui'
+import { usePageSeo } from '~/composables/usePageSeo'
 
 definePageMeta({ name: 'register', layout: 'auth', middleware: 'guest', title: 'Kaydol' })
+
+usePageSeo({
+  title: 'Kaydol',
+  description: 'Yeni bir Yuva hesabı oluşturarak konaklama yerleri ve deneyimler için rezervasyon yapın.',
+})
 
 const router = useRouter()
 const auth = useAuthStore()

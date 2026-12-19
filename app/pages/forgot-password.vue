@@ -8,8 +8,14 @@ import AppIcon from '~/components/atoms/AppIcon.vue'
 import { useAuthRedirect } from '~/composables/useAuthRedirect'
 import { useFormValidation, validationRules } from '~/composables/useFormValidation'
 import { useAuthStore } from '~/stores/auth'
+import { usePageSeo } from '~/composables/usePageSeo'
 
 definePageMeta({ name: 'forgot-password', layout: 'auth', middleware: 'guest', title: 'Şifremi unuttum' })
+
+usePageSeo({
+  title: 'Şifremi unuttum',
+  description: 'Yuva hesabınızın şifresini sıfırlamak için e-posta adresinize bağlantı isteyin.',
+})
 
 const route = useRoute()
 const auth = useAuthStore()

@@ -5,8 +5,14 @@ import CartItemRow from '~/components/molecules/CartItemRow.vue'
 import CartSummary from '~/components/organisms/CartSummary.vue'
 import { useCartStore } from '~/stores/cart'
 import { useCatalogReady } from '~/composables/useCatalogReady'
+import { usePageSeo } from '~/composables/usePageSeo'
 
 definePageMeta({ name: 'cart', compactHeader: true, title: 'Sepetim' })
+
+usePageSeo({
+  title: 'Sepetim',
+  description: 'Sepetinize eklediğiniz konaklama ve deneyim rezervasyonlarını inceleyip ödemeye geçin.',
+})
 
 const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 const cart = useCartStore()
