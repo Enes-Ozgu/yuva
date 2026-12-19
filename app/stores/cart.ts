@@ -46,7 +46,7 @@ function parseGuestCart(raw: unknown): CartDoc | null {
  * - Konaklama (tarih + misafir) ve deneyim (gün + saat + kişi) kalemleri tutar.
  * - `useUserDoc('carts', ...)` ile yönetilir: misafirken localStorage'da durur, giriş yapınca
  *   `carts/{uid}` belgesiyle birleştirilir.
- * - `checkout()` tüm siparişleri tek Firestore `writeBatch` ile yazar; yazma başarısız olursa
+ * - `checkout()` tüm siparişleri tek Firestore işlemiyle (`runTransaction`) yazar; yazma başarısız olursa
  *   sepet boşaltılmaz ve hata fırlatılır.
  */
 export const useCartStore = defineStore('cart', () => {
@@ -189,7 +189,7 @@ export const useCartStore = defineStore('cart', () => {
   }
 
   /**
-   * Sepetteki her kalemi tek `writeBatch` ile siparişe dönüştürür.
+   * Sepetteki her kalemi tek Firestore işlemiyle siparişe dönüştürür.
    * Yazma başarısızsa sepet boşaltılmaz ve hata fırlatılır.
    */
   async function checkout(
