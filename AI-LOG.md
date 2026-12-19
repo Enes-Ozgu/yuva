@@ -127,3 +127,11 @@ Roller: **Claude Code (Opus 5.5)** mimari, görev tanımı, kod incelemesi, test
 - **Düzeltme:** Giriş penceresi Firebase modunda önce şifre soruyor; giriş ve kayıt adımları arasında bağlantı var. 101 test geçti.
 - **Sınır:** Gerçek bir Firebase projesine karşı denenmedi. Kural testi emülatör gerektirdiği için `npm run test` içinde değil.
 - **Öğrenci:**
+
+## 17. Gerçek Firebase projesine bağlama — 2026-12-19 · Claude Code
+
+- **İstem (özet):** "Firebase için gerekenleri yap."
+- **Çıktı:** Öğrencinin hesabında ücretsiz planda Firebase projesi açıldı; e-posta/şifre girişi, Frankfurt bölgesinde Firestore ve depodaki `firestore.rules` yayımlandı. Ayar değerlerini `.env` dosyasına öğrenci yazdı; değerler ajana gösterilmedi, `.env` git dışında.
+- **Değerlendirme:** Demo girişi, sepet, adres, ödeme, iptal ve favori gerçek projede çalıştı. Yerel kopyalar silinince veriler buluttan geri geldi. Giriş yapmadan sipariş, adres, sepet, favori ve kullanıcı okuma ile sipariş yazma 403 ile reddedildi; yalnızca yorumlar okunabildi.
+- **Sınır:** E-posta ile yeni kayıt, şifre sıfırlama ve yorum yazma gerçek projede denenmedi.
+- **Öğrenci:**
