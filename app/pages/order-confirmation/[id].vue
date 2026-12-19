@@ -20,7 +20,7 @@ definePageMeta({
 const route = useRoute()
 const ordersStore = useOrdersStore()
 const catalog = useCatalogStore()
-const { ready: catalogReady } = useCatalogReady()
+const { ready: catalogReady, error: catalogError, retry: retryCatalog } = useCatalogReady()
 
 const checkoutId = computed(() => String(route.params.id ?? ''))
 const groupOrders = computed<Order[]>(() => ordersStore.getByCheckoutId(checkoutId.value))
@@ -46,7 +46,14 @@ function orderDetail(o: Order): string {
 
 <template>
   <div class="container-narrow max-w-[820px] py-10 pb-20">
-    <div v-if="!ordersStore.ready || !catalogReady" class="animate-pulse space-y-6">
+    <div v-if="catalogError && !catalogReady" class="py-24 text-center">
+      <AppIcon name="TriangleAlert" :size="40" class="mx-auto text-brand" />
+      <h1 class="mt-4 text-2xl font-semibold">Sipariş bilgileri yüklenemedi</h1>
+      <p class="mt-2 text-muted">{{ catalogError }}</p>
+      <button type="button" class="btn-outline mt-6" @click="retryCatalog()">Tekrar dene</button>
+    </div>
+
+    <div v-else-if="!ordersStore.ready || !catalogReady" class="animate-pulse space-y-6">
       <div class="h-32 rounded-2xl bg-line/60" />
       <div class="h-48 rounded-2xl bg-line/60" />
     </div>
