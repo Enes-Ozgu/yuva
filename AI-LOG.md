@@ -136,3 +136,11 @@ Roller: **Claude Code (Opus 5.5)** mimari, görev tanımı, kod incelemesi, test
 - **Ek deneme:** Öğrenci e-posta ile yeni hesap açtı; bu hesapla verilen sipariş Firestore konsolunda görüldü.
 - **Şifre sıfırlama ve yorum:** Sıfırlama e-postası gelen kutusuna ulaştı; bağlantıyla yeni şifre belirleme denenmedi. Yorumun ilk denemesi Firestore'a yazılmadı: yorum ekranda hemen görünüyor, sunucu kaydı ise yaklaşık 1 saniye sürüyor ve test bu sürede sayfayı yeniledi. Kayıt beklenince yorum Firestore'da ve ilan sayfasında görüldü.
 - **Öğrenci:** Firebase'e kendi hesabımla girdim, kullanım şartlarını onayladım, ayar değerlerini .env dosyasına kendim yazdım ve siteden kendi e-postamla kayıt oldum.
+
+## 18. Teslim öncesi son denetim — 2026-12-19 · Gemini 4 Neon
+
+- **İstem:** `docs/ai/07-son-denetim.md`
+- **Yöntem:** Gereksinim belgesi madde madde okundu; 27 rota 375, 768 ve 1280 px genişlikte tarayıcıda ölçüldü.
+- **Bulgu:** Ev sahibi profili ve görsel kaynakları sayfaları yana taşıyordu. Beş sayfada Open Graph etiketi, üç sayfada `h1` başlığı yoktu. API hata verince sipariş onayı sonsuza kadar yükleniyor görünüyordu.
+- **Değerlendirme:** Önceki taşma ölçümleri bu iki sayfayı kapsamadığı için hata kaçmıştı. Düzeltmeden sonra etkilenen sayfalar yeniden ölçüldü; API istekleri kesilip açılarak hata ekranı ve "Tekrar dene" düğmesi denendi. 101 test, tip kontrolü ve derleme geçti.
+- **Öğrenci:** Gereksinim belgesinin baştan incelenmesini ve bulunan eksiklerin giderilmesini ben istedim.
