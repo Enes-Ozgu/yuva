@@ -133,5 +133,6 @@ Roller: **Claude Code (Opus 5.5)** mimari, görev tanımı, kod incelemesi, test
 - **İstem (özet):** "Firebase için gerekenleri yap."
 - **Çıktı:** Öğrencinin hesabında ücretsiz planda Firebase projesi açıldı; e-posta/şifre girişi, Frankfurt bölgesinde Firestore ve depodaki `firestore.rules` yayımlandı. Ayar değerlerini `.env` dosyasına öğrenci yazdı; değerler ajana gösterilmedi, `.env` git dışında.
 - **Değerlendirme:** Demo girişi, sepet, adres, ödeme, iptal ve favori gerçek projede çalıştı. Yerel kopyalar silinince veriler buluttan geri geldi. Giriş yapmadan sipariş, adres, sepet, favori ve kullanıcı okuma ile sipariş yazma 403 ile reddedildi; yalnızca yorumlar okunabildi.
-- **Sınır:** E-posta ile yeni kayıt, şifre sıfırlama ve yorum yazma gerçek projede denenmedi.
+- **Ek deneme:** Öğrenci e-posta ile yeni hesap açtı; bu hesapla verilen sipariş Firestore konsolunda görüldü.
+- **Sınır:** Şifre sıfırlama ve yorum yazma gerçek projede denenmedi.
 - **Öğrenci:**

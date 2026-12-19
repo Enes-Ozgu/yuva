@@ -181,4 +181,4 @@ Kodun büyük bölümünü Gemini 4 Neon yazdı; görev tanımları, inceleme ve
 - Dil seçimi arayüzü çevirmez; metinler yalnızca Türkçedir.
 - Fiyat tarayıcıda hesaplanır. Gerçek bir üründe tutar sunucuda doğrulanmalıdır.
 - `npm run generate` yalnızca SSG sayfalarını HTML'e çevirir; SSR sayfaları için Nuxt sunucusu ve Express gerekir.
-- `firestore.rules` için ayrıntılı izin/ret denemeleri yerel Firebase emülatöründe yapıldı. Gerçek Firebase projesinde demo girişi, adres, sipariş, iptal ve favori akışları denendi; e-posta ile yeni kayıt, şifre sıfırlama ve yorum yazma yalnızca emülatörde ya da yerel modda denendi.
+- `firestore.rules` için ayrıntılı izin/ret denemeleri yerel Firebase emülatöründe yapıldı. Gerçek Firebase projesinde e-posta ile kayıt, demo girişi, çıkış, adres, sipariş, iptal ve favori akışları denendi; şifre sıfırlama ve yorum yazma yalnızca emülatörde ya da yerel modda denendi.
