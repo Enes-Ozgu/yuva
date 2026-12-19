@@ -77,7 +77,7 @@ usePageSeo({
     <button type="button" class="btn-outline mt-6" @click="refresh()">Tekrar dene</button>
   </div>
 
-  <div v-else-if="loading && !profile" class="container-narrow grid animate-pulse gap-16 py-12 md:grid-cols-[340px_1fr]">
+  <div v-else-if="loading && !profile" class="container-narrow grid grid-cols-1 animate-pulse gap-16 py-12 md:grid-cols-[340px_minmax(0,1fr)]">
     <div class="h-72 rounded-3xl bg-line/60" />
     <div class="space-y-4">
       <div class="h-9 w-1/2 rounded bg-line/60" />
@@ -91,8 +91,8 @@ usePageSeo({
     <RouterLink to="/" class="btn-outline mt-6">Ana sayfaya dön</RouterLink>
   </div>
 
-  <div v-else class="container-narrow grid gap-16 py-12 md:grid-cols-[340px_1fr]">
-    <aside>
+  <div v-else class="container-narrow grid grid-cols-1 gap-16 py-12 md:grid-cols-[340px_minmax(0,1fr)]">
+    <aside class="min-w-0">
       <div class="sticky top-28 rounded-3xl p-8 text-center shadow-[0_6px_20px_rgba(0,0,0,0.2)]">
         <UserAvatar :src="profile.avatar" :first-name="profile.name" :last-name="profile.last" :size="104" :badge="host?.isSuperhost" />
         <h1 class="mt-3 text-[32px] font-bold">{{ profile.name }}</h1>
@@ -104,7 +104,7 @@ usePageSeo({
       </div>
       <RouterLink v-if="isMe" to="/account-settings/personal-info" class="btn-outline mt-6 w-full">Profili düzenle</RouterLink>
     </aside>
-    <section>
+    <section class="min-w-0">
       <h2 class="text-[32px] font-bold">{{ profile.name }} hakkında</h2>
       <ul v-if="host" class="mt-6 space-y-3">
         <li v-if="host.work" class="flex items-center gap-3"><AppIcon name="Briefcase" :size="20" /> Mesleğim: {{ host.work }}</li>
