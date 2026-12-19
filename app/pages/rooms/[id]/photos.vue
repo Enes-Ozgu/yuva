@@ -95,6 +95,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   </div>
 
   <div v-else class="bg-white">
+    <h1 class="sr-only">{{ listing.title }} fotoğrafları</h1>
     <div class="sticky top-0 z-10 flex items-center justify-between bg-white px-6 py-4 md:top-20">
       <button type="button" class="rounded-full p-2 hover:bg-soft" aria-label="Geri" @click="router.push({ name: 'listing', params: { id: props.id } })">
         <AppIcon name="ChevronLeft" :size="20" />

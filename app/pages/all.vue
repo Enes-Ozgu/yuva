@@ -50,9 +50,10 @@ const isEmpty = computed(() => !rows.value.length && !experiences.value.length &
 
 <template>
   <div class="container-page space-y-12 pt-8 pb-16">
+    <h1 class="sr-only">Tüm evler, deneyimler ve hizmetler</h1>
     <div v-if="error && isEmpty" class="py-24 text-center">
       <AppIcon name="TriangleAlert" :size="40" class="mx-auto text-brand" />
-      <h1 class="mt-4 text-xl font-semibold">Katalog yüklenemedi</h1>
+      <h2 class="mt-4 text-xl font-semibold">Katalog yüklenemedi</h2>
       <p class="mt-1 text-muted">{{ error.message || 'Lütfen tekrar deneyin.' }}</p>
       <button type="button" class="btn-outline mt-6" @click="refresh()">Tekrar dene</button>
     </div>
@@ -70,7 +71,7 @@ const isEmpty = computed(() => !rows.value.length && !experiences.value.length &
     </div>
 
     <div v-else-if="isEmpty" class="py-24 text-center">
-      <h1 class="text-xl font-semibold">Şu an gösterilecek içerik yok</h1>
+      <h2 class="text-xl font-semibold">Şu an gösterilecek içerik yok</h2>
       <RouterLink to="/" class="btn-outline mt-6">Ana sayfaya dön</RouterLink>
     </div>
 

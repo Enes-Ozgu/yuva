@@ -103,6 +103,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <template>
   <div>
+    <h1 class="sr-only">Yuva'da konaklama yerlerini keşfedin</h1>
     <div class="z-30 bg-white md:sticky md:top-[88px]">
       <div class="container-page pt-2 md:pt-4">
         <CategoryBar v-model="category" show-filters />
